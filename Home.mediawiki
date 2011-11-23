@@ -3,7 +3,7 @@ This wiki orients developers to CellProfiler-related resources, the structure of
 
 = News =
 <!-- When placing new news items here, be sure to also place the information elsewhere on the page, as news items go away eventually.  Please remove news items over 1 year old -->
-* 2011-10-20: A [[CellProfiler_Roadmap|Roadmap]] was launched to plot future development of CellProfiler as a community.
+* 2011-10-20: A [[CellProfiler Roadmap|Roadmap]] was launched to plot future development of CellProfiler as a community.
 
 = Developer resources =
 
@@ -26,14 +26,14 @@ There are development lists for the CellProfiler ([https://imap.broadinstitute.o
 
 == Release notes==
 
-Release note [[CellProfiler_release_notes|summaries]] and [[fixes_by_version|detailed descriptions]] are available for each version of CellProfiler.
+Release note [[CellProfiler release notes|summaries]] and [[fixes by version|detailed descriptions]] are available for each version of CellProfiler.
 
 == Bugs and Feature Requests ==
 
 Bug reports and feature requests can be submitted through the [http://cellprofiler.org/forum forum]. Our bug tracking is unfortunately not yet visible to users outside the Broad Institute.
 
 == Roadmap==
-The developer community contributes to a [[CellProfiler_Roadmap|Roadmap]] for future development of CellProfiler.
+The developer community contributes to a [[CellProfiler Roadmap|Roadmap]] for future development of CellProfiler.
 
 = Installation =
 *[[CellProfiler Developer's version installation for Linux]]<br>
@@ -65,10 +65,10 @@ If you are contributing code, keep these considerations in mind:
 
 We also recommend the following:
 
-* During implementation, try to mimic the style already present in the CellProfiler project source code. See our [[Writing_a_CellProfiler_module#Style_Guide |style guide]] for more details.
-* Provide test code and test cases. The new functionality should pass current and new tests or give expected results. See the section on [[Writing_a_CellProfiler_module#Tests |tests]] for more details.
+* During implementation, try to mimic the style already present in the CellProfiler project source code. See our [[Writing a CellProfiler module#Style_Guide |style guide]] for more details.
+* Provide test code and test cases. The new functionality should pass current and new tests or give expected results. See the section on [[Writing a CellProfiler module#Debugging#Tests |tests]] for more details.
 * If possible, test the code on more than one platform. It is good to combine testing on Windows with testing on Linux, Mac OS X or another Unix platform.
-* Please refer to the [[Writing_a_CellProfiler_module |Writing a CellProfiler module]] section of the developer wiki for more details on how to write compatible code for the CellProfiler project.
+* Please refer to the [[Writing a CellProfiler module |Writing a CellProfiler module]] section of the developer wiki for more details on how to write compatible code for the CellProfiler project.
 
 == Writing a CellProfiler module ==
 *[[Writing a CellProfiler module]]<br>
