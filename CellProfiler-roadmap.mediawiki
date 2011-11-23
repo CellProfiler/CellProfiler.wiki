@@ -224,7 +224,7 @@ Some modules aggregate the results from several image sets, producing results th
 ==== Make LoadImages/LoadData/Metadata functionalities easier to understand and use ====
 It's not clear that LoadImages should (almost always) be the first module, metadata definition/extraction is confusing, the existence of two modules (LoadImages, LoadData) is perplexing.
 *'''Plan:''' Split/merge the functionality of LoadImages, LoadData, GroupMovieFrames, etc. 
-* Final decision about names of the new modules (with headings in bold): '''Input:''' Images, Metadata, Channels, Groups; '''Analysis''' <insert analysis modules here.; '''Output:''' Images, Data
+* Final decision about names of the new modules (with headings in bold): '''Input:''' Images, Metadata, Channels, Groups; '''Analysis''' &lt;insert analysis modules here.; '''Output:''' Images, Data
 * We are assuming a conventional module approach (but see 'To decide' below), with the following modules:
 ===== "Module" #1: Images =====
 * '''Function:''' The location of all files to be used in the pipeline is specified based on rules or based on manual selection of folders/subfolders or based on a user-provided text/csv file of image locations or by dragging and dropping. 
