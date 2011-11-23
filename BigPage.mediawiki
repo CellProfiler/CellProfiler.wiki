@@ -337,7 +337,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * Individual modules' results windows should be undockable as well, so users can view the results of two different modules side by side.
 
 === Provide user with regexp builder for pattern matching of filenames/paths===
-'''Problem:'''  Regular expressions are often important but hard to understand for novice users (ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5288 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5325 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5377 here] and [http://cellprofiler.org/forum/viewtopic.php?f=16&amp;t=1329#p5940 here]).&lt;br&gt;
+'''Problem:'''  Regular expressions are often important but hard to understand for novice users (ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5288 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5325 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5377 here] and [http://cellprofiler.org/forum/viewtopic.php?f=16&amp;t=1329#p5940 here]).<br>
 '''Plan:''' Suggestions:
 * Vebjorn: Use a builder: http://txt2re.com/
 * Lee: Line up a bunch of example files and try to find the smallest edit distance between each. Use that information to discern a pattern of variability between the files to find the fields that need to be extracted.
@@ -345,7 +345,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * Lean on BioFormats to knows the naming conventions/channel IDs for some microscopes and will extract metadata using those conventions
 
 === Allow users to add notes to pipeline window ===
-'''Problem:'''  Users are sometimes disoriented when skimming through their list of modules in a pipeline.  &lt;br&gt;
+'''Problem:'''  Users are sometimes disoriented when skimming through their list of modules in a pipeline.  <br>
 '''Plan:''' Allow them to add headers above sets of module, like this:
  -- Setup
  LoadImages
@@ -356,18 +356,18 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 Alternately, allow insertion of some sort of visual divider (ref. user suggestion [http://cellprofiler.org/forum/viewtopic.php?f=16&amp;t=1329#p5940 here])
 
 === Allow users to enable/disable modules ===
-'''Problem:'''  Users may want to avoid certain module operations temporarily, but would want to do so later (e.g., saving images, object tracking. Ref. user request [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p6130 here]).  &lt;br&gt;
+'''Problem:'''  Users may want to avoid certain module operations temporarily, but would want to do so later (e.g., saving images, object tracking. Ref. user request [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p6130 here]).  <br>
 * The dependency graph should help with resolving issue here?
 
 === Create more informative image/object display===
-'''Problem:''' Users have trouble finding which module generated a particular output image or object.&lt;br&gt;
+'''Problem:''' Users have trouble finding which module generated a particular output image or object.<br>
 '''Plan:'''
 * Discreetly highlight the module when the user mouses over the image/object subscriber
 ** Ray says: This is going to be difficult or impossible on the Mac, at least via WX, and not that nice on Windows, even (it will have to be via the idle event, I think).
 * Display the originating module in the drop-down image/object subscriber list or as a display next to the drop-down
 
 === Disable re-use of image/object names in pipeline ===
-'''Problem:''' Users sometimes re-use names ostensibly to save memory. This is not a big deal, except in test mode, when things break down.&lt;br&gt;
+'''Problem:''' Users sometimes re-use names ostensibly to save memory. This is not a big deal, except in test mode, when things break down.<br>
 '''Plan:''' Do one of the following
 # (a) Warning to reuse names, (b) deprecate reusing names (possibly indefinitely), (c) fix the test mode bug above
 # (a) Error to reuse names (b) make pipeline.load() fix up old pipelines that reuse names
