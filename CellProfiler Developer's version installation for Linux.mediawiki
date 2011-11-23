@@ -63,28 +63,28 @@ CellProfiler 2.0 requires that you install the following:
 # [http://www.lfd.uci.edu/~gohlke/pythonlibs/#wxPython wx]:provides bindings to the wxWidgets cross-platform toolkit. '''Install wxPython-common first, then wxPython'''
 
 
-This is one user's log of getting CP running on Ubuntu 9.10 (note that much of step 9 could be handed via pip/virtualenv, instead):
-  1 - Install Ubuntu 9.10 Karmic amd64
-  2 - Change /etc/apt/sources.list (see below) (must use sudo to change)
-  3 - Now, update the packages from sources:
+This is one user's log of getting CP running on Ubuntu 9.10 (note that much of step 9 could be handed via pip/virtualenv, instead):<br> 
+1 - Install Ubuntu 9.10 Karmic amd64
+<br> 2 - Change /etc/apt/sources.list (see below) (must use sudo to change)
+<br> 3 - Now, update the packages from sources:
        $ sudo aptitude update
-  4 - Update the system:
+4 - Update the system:
        $ sudo aptitude dist-upgrade
-  5 - Install C/C++ and make packages:
+<br> 5 - Install C/C++ and make packages:
        $ sudo aptitude install build-essential
-  6 - Install svn client:
+<br> 6 - Install svn client:
        $ sudo aptitude install subversion
-  7 - Get CellProfiler:
+<br> 7 - Get CellProfiler:
        $ svn co https://svnrepos.broadinstitute.org/CellProfiler/trunk/CellProfiler/ <CellProfiler path location>/CellProfiler
-  8 - Install and configure Java:
+<br> 8 - Install and configure Java:
        $ sudo aptitude install java-package sun-java6-bin sun-java6-demo sun-java6-fonts sun-java6-jdk sun-java6-jre sun-java6-plugin sun-java6-source
        $ sudo echo "JAVA_HOME="/usr/lib/jvm/java-6-sun"" >> /etc/environment
        $ sudo echo "LD_LIBRARY_PATH=/usr/lib/jvm/java-6-sun/jre/lib/amd64/server" >> /etc/bash.bashrc
        $ sudo echo "export LD_LIBRARY_PATH" >> /etc/bash.bashrc
-  9 - Install Cython, numpy, scipy, setuptools, numeric, matplotlib, wxgtk, decorator, mysql, nose and development librarys for Python 
+<br> 9 - Install Cython, numpy, scipy, setuptools, numeric, matplotlib, wxgtk, decorator, mysql, nose and development librarys for Python 
        $ sudo aptitude install cython python-numpy python-scipy python-setuptools python-numeric python-matplotlib python-wxgtk2.8 python-decorator python-mysqldb python-nose python-dev
-  10 - Restart system
-  11 - Running CellProfiler:
+<br> 10 - Restart system
+<br> 11 - Running CellProfiler:
         $ cd <CellProfiler path location>/CellProfiler
         $ python CellProfiler.py
   
