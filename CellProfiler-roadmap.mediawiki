@@ -10,8 +10,7 @@ The roadmap is not intended to replace our detailed bug-tracking/feature request
 ==== '''Problem:''' CellProfiler's developer community lacks good mechanisms for input and contributions ====
 
 * '''Plans ''(mostly settled)'':'''
-** Encourage people to write and distribute modules ''(any suggestions for how?)''
-** Create a public repository for contributed modules and pipelines (TODO: Peggy Anthony)
+** Encourage people to write and distribute modules, by hosting hackathons and creating a public repository for contributed modules and pipelines (TODO: Peggy Anthony)
 *** We will use Drupal, linked from cp.org
 *** As modules become popular, vet them, and include them in the main distribution of CellProfiler
 *** As pipelines become popular, include them as example pipelines on cellprofiler.org
