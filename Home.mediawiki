@@ -21,8 +21,8 @@ The source code for the CellProfiler project is hosted in a [https://crucible.br
 
 There are development lists for the CellProfiler ([https://imap.broadinstitute.org/archive/cellprofiler-dev/ archive]) and CellProfiler Analyst tools ([https://imap.broadinstitute.org/archive/cpa-dev/ archive]). These are not high-traffic lists and are intended for discussions or questions ranging from code details to long-term plans for the projects.To subscribe, send mail with "Subscribe" in the Subject field to:
 
-* [mailto:cellprofiler-dev-request@broadinstitute.org cellprofiler-dev-request@broadinstitute.org]
-* [mailto:cpa-dev-request@broadinstitute.org cpa-dev-request@broadinstitute.org]
+* <a href="mailto:cellprofiler-dev-request@broadinstitute.org"> cellprofiler-dev-request@broadinstitute.org</a>
+* <a href="mailto:cpa-dev-request@broadinstitute.org"> cpa-dev-request@broadinstitute.org</a>
 
 == Release notes==
 
