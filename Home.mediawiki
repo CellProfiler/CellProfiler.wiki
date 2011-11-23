@@ -77,7 +77,7 @@ We also recommend the following:
 == Producing the Manual ==
 The following procedure will create a PDF manual composed of the module and non-module help with a table of contents for each
 * Make sure you've svn updated to the head version for the most recent help text.
-* From the CellProfiler directory, run ''CellProfiler.py --html''. This command will create a folder called located at ''CellProfiler_Manual_<cp_svn_version>'' containing the HTML files of svn version ''<cp_svn_version>''. If you want a specific output directory, use ''CellProfiler.py --html -o <output_dir_path>''.
+* From the CellProfiler directory, run ''CellProfiler.py --html''. This command will create a folder called located at ''CellProfiler_Manual_(cp_svn_version)'' containing the HTML files of svn version ''(cp_svn_version)''. If you want a specific output directory, use ''CellProfiler.py --html -o (output_dir_path)''.
 * In Adobe Acrobat, goto ''File > Create PDF... > From Web Page...'' '''This step requires the professional version of Acrobat'''.
 * Point the URL to the ''index.html'' file in the ''CellProfiler_Manual'' folder. Also, make sure that ''Get entire site'' is selected (click ''Capture Multiple Levels'' for Adobe 9.0+ first to get this option)
 * In ''Settings..''
@@ -99,4 +99,4 @@ In 2009, software engineers at the Imaging Platform at the Broad Institute began
 * '''Interfaces to other imaging packages:''' Build bridges between CellProfiler and other open-source imaging tools.
 * '''Improved reliability:''' Give CellProfiler a richer and more flexible internal structure and develop a test suite to continuously validate CellProfiler's functionality.
 * '''Public development:''' Open our SVN repository and accept contributed code from the community.
-* Further summary of the features of CP 2.0 upon release were listed [[New features in CP 2.0|here]].
+* Further summary of the features of CP 2.0 upon release were listed [[Original features in CP 2.0|here]].
