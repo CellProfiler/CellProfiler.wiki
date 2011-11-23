@@ -12,7 +12,7 @@
 # [http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy NumPy]: A Python extension which provides convenient and fast N-dimensional array manipulation. '''Important note:''' You will need to download the NumPy MKL version of the package for compatibility with Scipy.
 # [http://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy SciPy]:  A library of algorithms and mathematical tools for Python; depends on Numpy.
 # [http://www.lfd.uci.edu/~gohlke/pythonlibs/#wxpython wx]:provides bindings to the wxWidgets cross-platform toolkit. '''Install wxPython-common first, then wxPython'''
-* After installing wx, create the text file wx.pth in ''<python_folder>\Lib\site-packages\''. Edit the file so that it has the single line:
+* After installing wx, create the text file wx.pth in ''[python_folder]\Lib\site-packages\''. Edit the file so that it has the single line:
 *:<pre>wx-2.8-msw-unicode</pre>
 * Continue downloading packages
 # [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pil Python Imaging Library (PIL)]: Adds support for opening, manipulating, and saving many different image file formats in Python.
