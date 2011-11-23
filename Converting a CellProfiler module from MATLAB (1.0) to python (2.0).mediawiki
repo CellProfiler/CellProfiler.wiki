@@ -1,0 +1,14 @@
+== Running MATLAB pipelines on CellProfiler 2.0 ==
+
+CellProfiler 2.0 pipelines are backwards-compatible with CellProfiler 1.0 pipelines that have been saved with the latest released version of CellProfiler 1.0. Older pipelines should be loaded using the latest version of CellProfiler 1.0 and saved before loading in CellProfiler 2.0.
+
+CellProfiler 2.0 pipelines cannot be opened using CellProfiler 1.0
+
+== Using custom MATLAB CellProfiler modules with CellProfiler 2.0 ==
+
+Modules written in MATLAB for CellProfiler 1.0 can be run in the Python-based CellProfiler 2.0. You may want to convert them however:
+* CellProfiler 2.0 uses a bridge between Python and MATLAB .
+* Data is converted to MATLAB format, transmitted across the bridge, then copied and converted back to Python after the MATLAB module has run.  This is slow.
+** In other words, all images, labels and measurements are copied twice per module per image set
+* MATLAB modules will display MATLAB figures which are inaccessible to the Python GUI
+* At some point, we will abandon MATLAB compatibility. However, the MATLAB version of CellProfiler will always be available, and we will most likely continue to fix bugs in it.  We will probably stop compiling binaries for new versions of MATLAB or new operating systems.  If you are deeply invested in the MATLAB version, you may want to continue to use CP 1.0.

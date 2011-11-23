@@ -1,0 +1,71 @@
+= Overview =
+* Current release: [http://cellprofiler.org/download.shtml  CellProfiler 2.0]
+* This page contains brief release notes; detailed descriptions of improvements and bug fixes are on our [[Fixes by version]] page.
+* We keep a listing of [http://cellprofiler.org/forum/viewtopic.php?f=14&t=806&p=3221 unimplemented modules/data tools vs. CellProfiler 1.0]
+
+= Version 10977 released on 2011-03-03 =
+We have released a new version of CellProfiler. This release includes numerous small improvements and bug fixes (details [[Fixes_by_version#Bugs_fixed_in_release_r10997 | here]]).
+
+Highlights:
+* Worm toolbox - New modules in CellProfiler representing prepublication work in our group, analyzing images of C. elegans
+** UntangleWorms - a module to train a model of worm shape and apply that model to images of worms that cross, resulting in segmentation of individual worms in clumps
+** IdentifyDeadWorms - a module to classify worms as alive or dead based on shape
+** StraightenWorms - a module that presents a gallery of straightened worms using the output of UntangleWorms. The module makes intensity measurements localized to longitudinal or transverse sections of the worm.
+* ClassifyPixels / Ilastik (available on PC platform only) - per pixel classification and integration with Ilastik (www.ilastik.org).
+* Thumbnails saved to database - ExportToDatabase can save thumbnails of images in either MySQL or SQLite databases. These are .png images which can be accessed by CellProfiler Analyst.
+* More help / improved help
+
+= Version 10415 released on 2010-08-20 =
+A new version of CellProfiler has been released. The new version provides better image handling (stability, transparancy, multi-channel TIFFs, grouping of movie frames, and loading by order). A new module for unmixing colors can be useful for histologically stained images. Granularity measurements can now be made for each object. It is now possible to call ImageJ on both Windows and Mac. There is a new metadata editor. Finally, a new splines background calculation has been added to CorrectIllumination_Calculate.
+
+Details:
+* LoadImages can now load images by order.
+* CorrectIlluminationCalculate has a new spline method for determining the background intensity across an image.
+* We've added a new module, UnmixColors, which performs color deconvolution for histologically-stained images.
+* MeasureGranularity can now measure the granularity of objects.
+* We have a metadata editor for settings that can use metadata substitution, for instance, the file names in SaveImages.
+* CellProfiler uses [http://loci.wisc.edu/software/bio-formats Bioformats] version 4.2 to load and save many file formats; this is a stable, heavily-tested version.
+* CellProfiler can run ImageJ macros on the Macintosh
+* Plugins support: Write your own module for CellProfiler
+* Many bug fixes (see [[Fixes_by_version]]).
+
+= Version 10211 released on 2010-07-16=
+* Memory leaks in UI dialogs fixed (particularly EditObjectsManually).
+* Many bug fixes (see [[Fixes_by_version]]).
+* Known bug: IMG-543 If Excel has LoadData’s text file open, LoadData’s setting check fails. CellProfiler might not operate correctly if a .csv file used by LoadData is being used by Excel or some other program simultaneously due to file sharing issues.
+
+Thank you to everyone that sent us feedback and bug reports!
+
+= Version 9978 (beta) released on 2010-05-20=
+* Many bug fixes (see [[Fixes_by_version]]).
+* Very preliminary support for ImageJ plugins (currently Windows only)
+
+= Version 9777 (beta) released on 2010-04-12 =
+* Build for 64-bit Windows system now available.
+* Module display windows use less memory.
+* Fix bug in LoadImages when trying to load flex files.
+* Fix crash on Snow Leopard when "Analyze Images" button is pushed.
+* Bundle JRE on windows to avoid install problems.
+
+= Version 9722 (beta) and 9764 (beta) =
+* Orientation screen on startup
+* Bug fixes
+* Complete rewrite in python.
+* Many new features: See [http://cellprofiler.org/wiki/index.php/New_features_in_CP_2.0 here]
+* Limitations: The 32-bit Windows release may run out of memory when run on large images, pipelines that use many images simultaneously or pipelines that open many module display windows. We've taken steps to plug memory leaks and reduce the amount of memory that module display windows take up.  However, if memory issues still occur, Windows users should use the ConserveMemory module to delete intermediate images, should only keep the windows that they need open and should consider resizing very large images before processing with their pipeline. Alternately, users with 64-bit machines may use our new 64-bit beta Windows release (r9777) which will help with some of the memory issues.
+
+= Version 9717 released on 2010-04-02=
+
+= Version 9336 released on 2010-02-22=
+* Goals
+**Load all old pipelines that use standard modules.
+**Run old pipelines without errors.
+* Known Bugs
+**<s>Version 9336: Mac build doesn't work on PPC.</s>
+*Downloads
+**Mac [http://cellprofiler.org/linked_files/Distributions/9336/CellProfiler_2.0_9336_alpha.dmg CellProfiler_2.0_9336_alpha.dmg]<br>
+**Windows: [http://cellprofiler.org/linked_files/Distributions/9336/CellProfilerSetup_2.0_9336_alpha.exe CellProfilerSetup_2.0_9336_alpha.exe]</del><br>
+**Linux: run from source (see wiki for requirements).
+* Developer info: 
+**SVN: [https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler]<br>
+**Development mailing list: Send mail with "help" in subject to cellprofiler-dev-request@broadinsitute.org<br>

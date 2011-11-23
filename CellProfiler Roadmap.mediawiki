@@ -1,7 +1,7 @@
 == Overview ==
 The CellProfiler developer community plots out its ideas and plans for future development here. 
 
-The roadmap is not intended to replace our detailed bug-tracking/feature request system (which is unfortunately not currently visible to the public; see &quot;Project improvements&quot; below).  Instead, our goal for the roadmap is to stay big-picture and prioritize plans.
+The roadmap is not intended to replace our detailed bug-tracking/feature request system (which is unfortunately not currently visible to the public; see "Project improvements" below).  Instead, our goal for the roadmap is to stay big-picture and prioritize plans.
 
 ''For Imaging Platform members, see also the [http://dev.broadinstitute.org/imaging/privatewiki/index.php/2008_09_01_CellProfiler_Software_grant_%28Imaging_Platform%29#Workplan workplan] specific to aims of the CellProfiler software grant.
 ''
@@ -40,7 +40,7 @@ The roadmap is not intended to replace our detailed bug-tracking/feature request
 *** Alternative #3 is essentially the github model: easy for people outside the core group to branch and add their improvements in the own branch, keep the branch alive, and ask for it to be merged. And #1 is the CVS/SVN model, where merging from other repositories and branches is so painful that it's easier to let a bunch of people commit to the trunk and fix any problems later. I suppose #2 is the world before version control, where people email patches to the maintainer?
 *** I like #3.
 * Ray's comments:
-** If we replace &quot;email to cp-dev&quot;  with &quot;open a pull request on github&quot; (or send a patch to cp-dev in git format, if they prefer), this is the github model.  Lee + lieutenants have write access to the github repo.
+** If we replace "email to cp-dev"  with "open a pull request on github" (or send a patch to cp-dev in git format, if they prefer), this is the github model.  Lee + lieutenants have write access to the github repo.
 ** Question: does this still use the three-branch model (release/stable/dev), or are we trying to stick to a single branch of development with less sweeping changes?
 *** (Lee) In general, I like having release branches for releases and patches to releases and a main branch which is stable. With the GIT model, extensive development could happen in a cloned repository or on a branch - I wouldn't want in any way to imply that the branch was usable and I think that stable/dev implies that the dev branch is somewhat useable. I'm in favor of having one main stable development branch (hope that is not a contradiction), one branch per release, and development that is not stable done in a cloned repository or a branch whose name makes it clear that it is completely unsupported.
 **** Ray says: This sounds a lot like GitHub's (the company's) workflow: [http://scottchacon.com/2011/08/31/github-flow.html].  I'm good with that.
@@ -49,7 +49,7 @@ The roadmap is not intended to replace our detailed bug-tracking/feature request
 *** New modules should NOT be added to CellProfiler/cellprofiler/modules/plugins: they should be submitted to the Drupal repository (with minimal review).
 *** New modules added to CellProfiler/cellprofiler/modules would be accepted after review and would have to be accompanied by unit tests, but acceptance of new modules is exceedingly rare since most often new functionality is added as options in existing modules.
 **** I think the process would be to Jira a pull request and then I would handle the Jira as I would others
-***** Ray asks: When you say &quot;Jira&quot; do you mean the actual Jira at the Broad?  Or can we use the pull requests at github to handle enhancements and proposed bugfixes, and bug reports for handling enhancement requests and bug reports?  Jira is a less-good choice for many reasons.  Same question for the next bullet.
+***** Ray asks: When you say "Jira" do you mean the actual Jira at the Broad?  Or can we use the pull requests at github to handle enhancements and proposed bugfixes, and bug reports for handling enhancement requests and bug reports?  Jira is a less-good choice for many reasons.  Same question for the next bullet.
 ***** Lee answers: sorry - we should replace Jira with that's open to viewing at the least. It's a balancing act:
 ****** users who file accurate bug reports to clear problems should be able to do that easily (see just about any Jira filed by Mark)
 ****** we don't want the bug tracking system to be used to answer questions that should be addressed in the forum. Example of what I don't want: [http://drupal.org/node/1326056] [http://drupal.org/node/1232146] [http://drupal.org/node/1325890] [http://drupal.org/node/569244]
@@ -72,7 +72,7 @@ The roadmap is not intended to replace our detailed bug-tracking/feature request
 ***** The architecture should be discussed by the group
 ***** The developer should consider alternative ways to solve the problem. For instance, if someone wants to integrate a connection to a LIMS, s/he should consider ways to run CellProfiler as a process instead.
 ***** Changes should not cause regressions in CellProfiler operation
-***** We should let people add a new morphology function, filter or imaging technique to the code base with a quick review or almost no review if test code is included. We should encourage people to add new functions to modules like &quot;Morph&quot; or to integrate more extensive techniques into plugin modules
+***** We should let people add a new morphology function, filter or imaging technique to the code base with a quick review or almost no review if test code is included. We should encourage people to add new functions to modules like "Morph" or to integrate more extensive techniques into plugin modules
 *** Nice people
 **** Writing unit tests, making high quality build scripts or contributing thoughtful, high-quality changes should get you commit privileges quickly
 **** People who write plugin modules deserve attention and encouragement. They should get checkin privileges and write access to the Wiki to document their work.
@@ -80,7 +80,7 @@ The roadmap is not intended to replace our detailed bug-tracking/feature request
 *** Ray says: I would argue for git/github.  It's a much better approach: git and github are very oriented towards attracting new developers and making it easy to contribute, creating branches for new features and pulling those changes back in is much easier, git is much faster and allows one to work offline (with full history, commits, switching between branches).  It also gives us a lot more flexibility for adding external lieutenants to the project.
 **** For similar reasons, I would argue for using the github issue tracker.  It's not perfect, but I don't think it's worse than Jira.
 **** We shouldn't try to mirror to SVN, as it's a pain and loses history from merges.
-**** We should use release branches and &quot;master&quot; for stable development in the github/CellProfiler/CellProfiler repository.  github provides SVN access [https://github.com/blog/626-announcing-svn-support],[https://github.com/blog/644-subversion-write-support] though it's still a bit limited and perhaps possibly confusing to the git history.
+**** We should use release branches and "master" for stable development in the github/CellProfiler/CellProfiler repository.  github provides SVN access [https://github.com/blog/626-announcing-svn-support],[https://github.com/blog/644-subversion-write-support] though it's still a bit limited and perhaps possibly confusing to the git history.
 ***** I also like the idea of using CruiseControl or Jenkins to run the unit tests on every named branch in the repository, as github (the company) does in their workflow.
 
 ==Infrastructure improvements==
@@ -88,8 +88,8 @@ The roadmap is not intended to replace our detailed bug-tracking/feature request
 (Secondarily, MAT-format is a poor choice, because there is poor support outside of Matlab.)
 * '''Plan:'''
 ** Change the data output format to an on-disk store
-*** '''To decide:''' HDF5 vs. sqlite vs. &lt;strike&gt;Matlab&lt;/strike&gt; vs. ImageRail/SDCubes vs. ?
-**** Mark: SciLab/Octave? (ref. user suggestion [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5528 here])
+*** '''To decide:''' HDF5 vs. sqlite vs. <strike>Matlab</strike> vs. ImageRail/SDCubes vs. ?
+**** Mark: SciLab/Octave? (ref. user suggestion [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5528 here])
 *** '''Decided: 2011_11_22:'''
 **** Stay with current HDF5 based format, with index+data arrays.
 **** If ISAC standard comes up with something better, we can move to that.  Lee will stay involved in the ISAC process.
@@ -118,7 +118,7 @@ Note also that separating the GUI from the processing would more readily enable 
 ***** Cost: complexity
 ****** Need to have a mechanism to manage failure in managed processes.
 ***** Cost: probably want to use something like 0MQ for communication, so we have a new dependency.
-***** Cost: difficult to debug subprocesses, unless we do some special hacking to manage stdin/stdout/stderr. Lee: If we structure this right, all code could be executed in-proc with a switch. Alternatively, you could start the debugger on the server process and debug there. There are some benefits here - imagine being able to package a &quot;bad&quot; example and consistently replay it into the server.
+***** Cost: difficult to debug subprocesses, unless we do some special hacking to manage stdin/stdout/stderr. Lee: If we structure this right, all code could be executed in-proc with a switch. Alternatively, you could start the debugger on the server process and debug there. There are some benefits here - imagine being able to package a "bad" example and consistently replay it into the server.
 ***** Benefit: easy to separate bioformats into its own process.
 ***** Benefit: 64-bit processing on Mac, while still using 32-bit wxpython for GUI.
 **** Cluster processing
@@ -173,9 +173,9 @@ Note also that separating the GUI from the processing would more readily enable 
 ***** For modules with display windows, pickle the contents of display_data
 ****** Only things allowed are numpy arrays and simple objects like primitive types, dictionaries, lists and tuples
 ****** Pickled contents get sent to UI with some message identifier that tells the UI which module displays the data
-****** the module &quot;display&quot; method is run using the pickled data
+****** the module "display" method is run using the pickled data
 ****** requires rewriting many modules' display() methods
-***** Interactive modules can pickle some data into a blob from within the worker process. The worker process sends the blob to the UI which runs the module's &quot;run_interactive&quot; method which returns data that can be used by the worker process (which continues when it gets the message back)
+***** Interactive modules can pickle some data into a blob from within the worker process. The worker process sends the blob to the UI which runs the module's "run_interactive" method which returns data that can be used by the worker process (which continues when it gets the message back)
 
 ==== '''Problem:'''  UI unresponsive during processing====
 * '''Plan:'''  Improve CellProfiler pipeline threading model
@@ -205,11 +205,11 @@ This issue is quite separable from the rest of the items on our list, so easy to
 ** '''Decided 2011_11_22''': Drop NarrowDB in favor of HDF5 for per-cell analysis.
 
 ==== '''Problem:''' Pipelines don't support aggregation====
-Some modules aggregate the results from several image sets, producing results that are used by each image set downstream. For instance, a user might want to train a worm model and apply it in the same pipeline or might want to create an illumination correction function and then apply it later in the pipeline. Users may want to aggregate over different metadata axes - for instance, illumination correction to time-lapse data where illumination correction might be done on an entire plate at a single time point (to account for that day's lamp intensity) and aggregation on all time points for a single site for tracking (e.g., user request [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5413 here]).  Note that there are workarounds (running a few pipelines sequentially) that have been working fairly well, making this less urgent.
+Some modules aggregate the results from several image sets, producing results that are used by each image set downstream. For instance, a user might want to train a worm model and apply it in the same pipeline or might want to create an illumination correction function and then apply it later in the pipeline. Users may want to aggregate over different metadata axes - for instance, illumination correction to time-lapse data where illumination correction might be done on an entire plate at a single time point (to account for that day's lamp intensity) and aggregation on all time points for a single site for tracking (e.g., user request [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5413 here]).  Note that there are workarounds (running a few pipelines sequentially) that have been working fairly well, making this less urgent.
 * '''Plan:'''
 ** Handling aggregation (e.g. CorrectIllumination_calculate / apply, TrackObjects) by running the part of the pipeline to the point of aggregation on all image sets being aggregated, then running the remainder using the aggregate result.
 *** This sort of pipeline will need to either store or recreate partial results that are computed prior to aggregation and used afterwards - for instance, if an image is filtered prior to aggregation and used afterwards, either all filtered images in the aggregate will have to be saved or the filtering step will have to be performed before and after aggregation.
-** '''Decided 2011_11_22:''' Table until &quot;next&quot; (after UI and multiprocessing)
+** '''Decided 2011_11_22:''' Table until "next" (after UI and multiprocessing)
 
 ==== '''Problem:''' Bioformats (and Java) do not play well with WX on Mac====
 * '''Possible Plan:'''
@@ -224,9 +224,9 @@ Some modules aggregate the results from several image sets, producing results th
 ==== Make LoadImages/LoadData/Metadata functionalities easier to understand and use ====
 It's not clear that LoadImages should (almost always) be the first module, metadata definition/extraction is confusing, the existence of two modules (LoadImages, LoadData) is perplexing.
 *'''Plan:''' Split/merge the functionality of LoadImages, LoadData, GroupMovieFrames, etc. 
-* Final decision about names of the new modules (with headings in bold): '''Input:''' Images, Metadata, Channels, Groups; '''Analysis''' &lt;insert analysis modules here.; '''Output:''' Images, Data
+* Final decision about names of the new modules (with headings in bold): '''Input:''' Images, Metadata, Channels, Groups; '''Analysis''' <insert analysis modules here.; '''Output:''' Images, Data
 * We are assuming a conventional module approach (but see 'To decide' below), with the following modules:
-===== &quot;Module&quot; #1: Images =====
+===== "Module" #1: Images =====
 * '''Function:''' The location of all files to be used in the pipeline is specified based on rules or based on manual selection of folders/subfolders or based on a user-provided text/csv file of image locations or by dragging and dropping. 
 *: [[File:FindFiles - 2011 11 15.png|500px|thumb|center|FindFiles mockup]]
 ** Visual feedback is provided to the user so they can see which image files will be processed. only BioFormats-compatible files are allowed/shown by default
@@ -234,34 +234,34 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** The file list is normally refreshed on every run of the pipeline unless the user selects a checkbox NOT to (useful for cases of large directories that have not changed). 
 *** A warning may also be given allowing the user to abort refreshing if it's taking a long time (with the refreshing continuing in the background until the user responds).
 * We can now get rid of the file list panel (lower left window in GUI for default input folder)
-** Use ''File &gt; Open Image'' and ''File &gt; Load Pipeline''
+** Use ''File > Open Image'' and ''File > Load Pipeline''
 ** Or use FindFiles to get visual feedback of what's in a folder
 * Once a selection of rules/methodology to generate the file list is made, clicking on FindFiles shows
 ** Visual feedback on the files already selected, rather than settings. By default, the same images will be processed.
-** A &quot;Change files&quot; button (or two buttons: &quot;Change selection rules&quot; and &quot;Refresh using existing selection rules&quot;  )
-*** Pushing the &quot;Change files&quot; button gives you options to:
+** A "Change files" button (or two buttons: "Change selection rules" and "Refresh using existing selection rules"  )
+*** Pushing the "Change files" button gives you options to:
 **** Refresh the image file list using the same rules as before (or perhaps just changing the parent folder)
 **** Change the rules, then refresh image file list
 **** Import a file list (and/or rules?) from another pipeline file
 * We are all agreed that we want to get rid of the default input/output folder boxes in the main GUI.  
-** Perhaps add a single question to FindFiles: &quot;Do you want to specify a default input and output folder here, for downstream modules to reference?&quot;
+** Perhaps add a single question to FindFiles: "Do you want to specify a default input and output folder here, for downstream modules to reference?"
 ***Selecting yes allows you to specify the two paths and also tells you that if you want to refer to them in downstream modules that request a pathname, just use (some string TBD) and the default input and output folder will be used each time. 
 ***The benefit of doing so is that the same pipeline can be applied to different sets of images by just changing the input/output folder in one module, FindFiles, without fear of accidentally forgetting to change the pathnames in several different modules (ExportToSpreadsheet, SaveImages, etc).
 
-===== &quot;Module&quot; #2: Metadata===== 
+===== "Module" #2: Metadata===== 
 * '''Function:''' Handles metadata that is externally stored. Enables either metadata extraction from image filenames/paths or loading a text/csv file of information that the user can match to the images from FindFiles
 *: [[File:AssociateMetadata - 2011 11 15.png|500px|thumb|center|AssociateMetadata mockup]]
 ** Alternate names: AssociateInfoWithFiles, Link/MatchInfo, AddImageInfo, AddFileInfo
 ** Visual feedback is provided to the user: Image file list from FindFiles + extracted/collected metadata per image
 ** User can either load a csv of metadata (e.g., plate layout + treatments) in which case they typically need to connect it to the original images. Or they can include the metadata in the loaded filelist used by FindFiles, in which case, AssociateMetadata needs to recognize this information automatically.
 
-===== &quot;Module&quot; #3: CreateImageSet===== 
+===== "Module" #3: CreateImageSet===== 
 * '''Function:''' The identity of different frames within and between files is associated (e.g., channels of the same field of view are defined, time or 3D relationships are defined, and groups/batches of images are defined, such as plates. 
 *: [[File:CreateImageSet - 2011 11 15.png|500px|thumb|center|CreateImageSet mockup]]
 ** Alternate names: DefineImageRelationships
 ** Visual feedback is provided to the user of the final image set list, plus any image groupings that are defined.
 ** Metadata from the image header may be extracted and used to help with image set creation or prompt for user confirmation (a la Bio-Formats) 
-** Note that this mockup does not include settings for handling the more complex cases: stacks, movies, etc. Perhaps an &quot;Advanced&quot; button that reveals more?
+** Note that this mockup does not include settings for handling the more complex cases: stacks, movies, etc. Perhaps an "Advanced" button that reveals more?
 
 ===== Simplest use case: Single folder of single-channel images=====
 * '''FindFiles:''' Select folder selection, check 'yes' to processing all image files in that location 
@@ -296,7 +296,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 *** Pipeline file (.cp) - text
 *** Image set file (.cpi) - text (csv, right?). A text file is created upon running the pipeline (or upon hitting a button within the module) that can be stored/shared/viewed outside of CP and can be loaded by FindFiles in the future if desired.  
 **** Mark: FindFiles would need to distinguish between 2 possibilities: (1) a flat list of files (e.g., output of FindFiles), or  (2) an image set list of files (e.g., output of CreateImageSet). 
-**** Anne: I assume that even for crazy-huge experiments (&gt; 1 million images), the pipeline file would not end up unmanageably large, right?
+**** Anne: I assume that even for crazy-huge experiments (> 1 million images), the pipeline file would not end up unmanageably large, right?
 ***** Mark: File paths + metadata for Crispino project (~330k images) was ~100MB
 *** Output file - which includes all the information in the above plus measurements
 
@@ -309,7 +309,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * '''Plan:''' In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process.  SaveImages probably needs similar attention.
 
 === Add module test modes and simplified views === 
-* '''Problem:''' Choosing settings for modules in CellProfiler can be overwhelming for new users (ref. user requests [http://cellprofiler.org/forum/viewtopic.php?f=16&amp;t=1329#p5940 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5288 here] and [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5377 here]).
+* '''Problem:''' Choosing settings for modules in CellProfiler can be overwhelming for new users (ref. user requests [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here] and [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here]).
 * '''Plan:''' 
 ** Allow modules to have certain settings marked as advanced, so that users can toggle between a simple and advanced view of the settings within a module. Settings will be marked as advanced (or not) by default for a particular module but a user can also change the 'advanced' status of a setting within a module in a pipeline and that status will be saved with the pipeline.  This enables creating simple pipelines with only a few visible settings (with the remaining advanced settings still readily available).
 ** Create interactive test modes specific to particular modules
@@ -337,7 +337,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * Individual modules' results windows should be undockable as well, so users can view the results of two different modules side by side.
 
 === Provide user with regexp builder for pattern matching of filenames/paths===
-'''Problem:'''  Regular expressions are often important but hard to understand for novice users (ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5288 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5325 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p5377 here] and [http://cellprofiler.org/forum/viewtopic.php?f=16&amp;t=1329#p5940 here]).<br>
+'''Problem:'''  Regular expressions are often important but hard to understand for novice users (ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5325 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here] and [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here]).<br>
 '''Plan:''' Suggestions:
 * Vebjorn: Use a builder: http://txt2re.com/
 * Lee: Line up a bunch of example files and try to find the smallest edit distance between each. Use that information to discern a pattern of variability between the files to find the fields that need to be extracted.
@@ -350,13 +350,13 @@ It's not clear that LoadImages should (almost always) be the first module, metad
  -- Setup
  LoadImages
  IllumCorrectApply 
- -- Find &amp; measure Nuclei
+ -- Find & measure Nuclei
  IdentifyPrimary 
  MeasureObjectAreaShape
-Alternately, allow insertion of some sort of visual divider (ref. user suggestion [http://cellprofiler.org/forum/viewtopic.php?f=16&amp;t=1329#p5940 here])
+Alternately, allow insertion of some sort of visual divider (ref. user suggestion [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here])
 
 === Allow users to enable/disable modules ===
-'''Problem:'''  Users may want to avoid certain module operations temporarily, but would want to do so later (e.g., saving images, object tracking. Ref. user request [http://cellprofiler.org/forum/viewtopic.php?f=14&amp;t=1328#p6130 here]).  <br>
+'''Problem:'''  Users may want to avoid certain module operations temporarily, but would want to do so later (e.g., saving images, object tracking. Ref. user request [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p6130 here]).  <br>
 * The dependency graph should help with resolving issue here?
 
 === Create more informative image/object display===
@@ -409,7 +409,7 @@ Alternately, allow insertion of some sort of visual divider (ref. user suggestio
 * If we switch to git, we need to figure out how to use git-hash based version checking.  Or just start hardcoding in versions.
 ** For batch profiler, read the GIT hash or SVN:ID from the pipeline and either find or build the appropriate CellProfiler from github:CellProfiler.
 *** Also store 12-digit timestamp.
-** For compiled versions, display a &quot;nice&quot; version number, starting at &quot;2.0.0&quot;
+** For compiled versions, display a "nice" version number, starting at "2.0.0"
 ** Compare pipelines and CP versions with 12-digit timestamp, but try to display more friendly information.
 
 * out-of-order and on-demand-processing - modules should be explicit about order of processing (e.g., TrackObjects needs image N to finish before N+1). 
