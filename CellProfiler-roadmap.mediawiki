@@ -228,24 +228,23 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ===== "Module" #1: Images =====
 * '''Function:''' The location of all files to be used in the pipeline is specified based on rules or based on manual selection of folders/subfolders or based on a user-provided text/csv file of image locations or by dragging and dropping. 
 *: [[File:FindFiles - 2011 11 15.png|500px|thumb|center|FindFiles mockup]]
-** Visual feedback is provided to the user so they can see which image files will be processed. only BioFormats-compatible files are allowed/shown by default
+** Visual feedback is provided to the user so they can see which files will be processed.
+*** Re: movies, stacks - Just the files will be shown, rather than component slices.
+*** Hover over filename: Shows tooltip/thumbnail
 ** Rules can be used to narrow down the list of files (a la iTunes smart playlist UI)
-** The file list is normally refreshed on every run of the pipeline unless the user selects a checkbox NOT to (useful for cases of large directories that have not changed). 
+** The file list is normally refreshed in a separate thread on every run of the pipeline or if files change, unless the user clicks "Pause refresh" (useful for cases of large directories that have not changed). 
 *** A warning may also be given allowing the user to abort refreshing if it's taking a long time (with the refreshing continuing in the background until the user responds).
+** Loading other input file types: Illumination correction, ilastik classifier, FilterObjects rules.
+*** All files found will be shown, not just BioFormats-compatible, because user can filter out unwanted ones
+*** Choose these files here, and have Metadata/NamesAndTypes sort them out/link to images, e.g., associate 1 rules file per plate.
 * We can now get rid of the file list panel (lower left window in GUI for default input folder)
 ** Use ''File > Open Image'' and ''File > Load Pipeline''
 ** Or use FindFiles to get visual feedback of what's in a folder
-* Once a selection of rules/methodology to generate the file list is made, clicking on FindFiles shows
-** Visual feedback on the files already selected, rather than settings. By default, the same images will be processed.
-** A "Change files" button (or two buttons: "Change selection rules" and "Refresh using existing selection rules"  )
-*** Pushing the "Change files" button gives you options to:
-**** Refresh the image file list using the same rules as before (or perhaps just changing the parent folder)
-**** Change the rules, then refresh image file list
-**** Import a file list (and/or rules?) from another pipeline file
-** Two types of files that can be imported via this module:
-**# A linear list of files (e.g., output of FindFiles)
-**# An image set list of files (e.g., output of Names And Types and/or Grouping; see below).
+** Two types of files can be imported via this module:
+**# A linear list of files (e.g., output of Images)
+**# An image set list of files (e.g., output of NamesAndTypes and/or Grouping; see below).
 *** Both of these file types can be decorated with columns so that Images can distinguish between them.
+** Someday, we may let it connect straight to an instruments's DB and grab all files and metadata.
 * We are all agreed that we want to get rid of the default input/output folder boxes in the main GUI. However, we would like to keep the default folder concept, e.g., the same pipeline can be applied to different sets of images by just changing the input folders in the Image module without fear of accidentally forgetting to change the pathnames in several different modules
 ** There seems to be no need for a default input folder, since it will be replaced by the Image module functionality.
 ** The default output folder is asked for only by the Export modules, which will have their own separate section. Therefore, the output location should be obtained at that point, and referred to by a appropriate placeholder (name TBD) if needed by the upstream analysis modules (input folder caching and rebasing will need to be dealt with)
@@ -255,6 +254,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 *: [[File:AssociateMetadata - 2011 11 15.png|500px|thumb|center|AssociateMetadata mockup]]
 ** Alternate names: AssociateInfoWithFiles, Link/MatchInfo, AddImageInfo, AddFileInfo
 ** Visual feedback is provided to the user: Image file list from FindFiles + extracted/collected metadata per image
+*** Re: movies/stacks - Individual slices from each files will be shown.
 ** User can either load a csv of metadata (e.g., plate layout + treatments) in which case they typically need to connect it to the original images. Or they can include the metadata in the loaded filelist used by FindFiles, in which case, AssociateMetadata needs to recognize this information automatically.
 
 ===== "Module" #3: CreateImageSet===== 
