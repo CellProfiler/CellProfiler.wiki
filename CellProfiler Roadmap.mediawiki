@@ -130,7 +130,7 @@ Note also that separating the GUI from the processing would more readily enable 
 *****: Ray's thought: circular job queue, jobs removed when results are returned.  Requires careful error catching and reporting to make sure failing jobs don't circulate indefinitely.
 * 'Proposed solution' The following is the solution proposed at the 2001_11_20 meeting.
 
-[[File:Multiprocessing board.JPG]]
+[[Multiprocessing board.JPG]]
 
 ** Use cases
 *** 32-bit Mac GUI, 64-bit executable, can't run Java AWT in same process as WX
