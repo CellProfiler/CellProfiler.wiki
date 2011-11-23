@@ -1,7 +1,7 @@
 == Overview ==
 The CellProfiler developer community plots out its ideas and plans for future development here. 
 
-The roadmap is not intended to replace our detailed bug-tracking/feature request system (which is unfortunately not currently visible to the public; see "Project improvements" below).  Instead, our goal for the roadmap is to stay big-picture and prioritize plans.
+The roadmap is not intended to replace our detailed bug-tracking/feature request system, which is available via Github "Issues".  Instead, our goal for the roadmap is to stay big-picture and prioritize plans.
 
 ''For Imaging Platform members, see also the [http://dev.broadinstitute.org/imaging/privatewiki/index.php/2008_09_01_CellProfiler_Software_grant_%28Imaging_Platform%29#Workplan workplan] specific to aims of the CellProfiler software grant.
 ''
@@ -20,8 +20,8 @@ The roadmap is not intended to replace our detailed bug-tracking/feature request
 *** Future session (hackathon): Invite cp-dev and cpa-dev mailing lists, hopefully bring in Ray, and people from ETH, EMBL, UToronto, etc
 *** Locations: often at the Broad Institute (Cambridge, MA, USA), but definitely hold some in Europe
 *** Frequency: perhaps every 6 months at first
-** Update content of Developer's wiki (Anne, Kate, and Mark are working on this, to bring it up to date)
-** Move Developer's wiki to github's wiki.  This makes it possible to unify contributor management and wiki access, vs. managing two separate logins.  It would also give us the ability to edit wiki pages offline and resolve conflicts, via a git repository. (TODO: Peggy Anthony will remove redirects in current Dev wiki and Ray will transfer everything)
+** Update content of Developer's wiki (TODO: Mark still working on bringing the style guide up to date)
+** Move Developer's wiki to github's wiki.  This makes it possible to unify contributor management and wiki access, vs. managing two separate logins.  It would also give us the ability to edit wiki pages offline and resolve conflicts, via a git repository. (TODO: Peggy Anthony will fix broken links 11-23-11)
 ** Open bug-tracking to outsiders by importing current Jira system to github's issue tracker. This solves [https://jira.broadinstitute.org/browse/IMG-9 IMG-9].  TODO: Ray will write scripts to import current JIRAs into github ([http://develop.github.com/p/issues.html Issues API]).
 * '''Proposed plans for enabling external developers to contribute to the CellProfiler project'''
 ** Underlying philosophy: The CellProfiler project is currently largely developed at the Imaging Platform, missing out on the opportunity to leverage helpful work from a larger community of developers, and to meet the needs of a larger user community represented by this diversity.  Still, we want CellProfiler to be high quality and our experience so far is that people implement features for CellProfiler without investing the effort to check that they work properly and to write sufficient tests for them. We want to support the developer community without it draining too much time nor creating a maintenance nightmare.
