@@ -1,1 +1,1 @@
-#REDIRECT [[CellProfiler Developers' Wiki]]
+#REDIRECT [[Home]]

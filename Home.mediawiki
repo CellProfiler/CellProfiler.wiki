@@ -1,1 +1,102 @@
-#REDIRECT [[CellProfiler Developers' Wiki]]
+{{TOCright}}
+This wiki orients developers to CellProfiler-related resources, the structure of CellProfiler’s code, the details of how modules function, the proper use of settings and their display in the user interface, and how image and object measurements are processed and stored.
+
+= News =
+<!-- When placing new news items here, be sure to also place the information elsewhere on the page, as news items go away eventually.  Please remove news items over 1 year old -->
+* 2011-10-20: A [[CellProfiler_Roadmap|Roadmap]] was launched to plot future development of CellProfiler as a community.
+
+= Developer resources =
+
+== SVN Repositories ==
+
+The source code for the CellProfiler project is hosted in a [https://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler web-browsable] subversion (SVN) repository administered by the Broad Institute, which can be checked out at these locations:
+
+* CellProfiler 2.0 (Python 2.5): https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/
+* CellProfiler Analyst 2.0 (Python 2.5): https://svn.broadinstitute.org/CellProfiler/trunk/CPAnalyst/  
+* Deprecated versions, no longer actively developed:
+* CellProfiler 1.0 (MATLAB, no longer under development): https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler_old_matlab/
+* CellProfiler Analyst 1.0 (Java 1.6, no longer under development): https://svn.broadinstitute.org/CellProfiler/trunk/oldCPA/
+
+== Mailing Lists ==
+
+There are development lists for the CellProfiler ([https://imap.broadinstitute.org/archive/cellprofiler-dev/ archive]) and CellProfiler Analyst tools ([https://imap.broadinstitute.org/archive/cpa-dev/ archive]). These are not high-traffic lists and are intended for discussions or questions ranging from code details to long-term plans for the projects.To subscribe, send mail with "Subscribe" in the Subject field to:
+
+* [mailto:cellprofiler-dev-request@broadinstitute.org cellprofiler-dev-request@broadinstitute.org]
+* [mailto:cpa-dev-request@broadinstitute.org cpa-dev-request@broadinstitute.org]
+
+== Release notes==
+
+Release note [[CellProfiler_release_notes|summaries]] and [[fixes_by_version|detailed descriptions]] are available for each version of CellProfiler.
+
+== Bugs and Feature Requests ==
+
+Bug reports and feature requests can be submitted through the [http://cellprofiler.org/forum forum]. Our bug tracking is unfortunately not yet visible to users outside the Broad Institute.
+
+== Roadmap==
+The developer community contributes to a [[CellProfiler_Roadmap|Roadmap]] for future development of CellProfiler.
+
+= Installation =
+*[[CellProfiler Developer's version installation for Linux]]<br>
+*[[CellProfiler Developer's version installation for Mac]]<br>
+*[[CellProfiler Developer's version installation for PC]]<br>
+*[[Mac_64bit_CP]] documents our progress in moving towards a 64-bit CP on Mac OS<br>
+*Installation instructions for compiled versions of CellProfiler are available at [http://www.cellprofiler.org www.cellprofiler.org].
+
+= Creating/retrieving executables =
+*[[Creating a standalone .exe on the PC]] <br>
+*[[Creating a standalone .app on the Mac]]<br>
+*Compiled, bleeding-edge versions of CellProfiler are available as [[TrunkBuild |trunk builds]].<br>
+*Release versions (including past versions) are available at  [http://www.cellprofiler.org www.cellprofiler.org].<br>
+
+= Running CellProfiler from the command line =
+For a full list of command-line options, run CellProfiler like this:
+ python CellProfiler.py --help
+To run CellProfiler 2.0 without the graphical user interface, use this:
+ python CellProfiler.py -c -r -i ~/my_image_directory -o ~/my_output_directory -p ~/my_pipe.mat
+
+= What if I want to contribute to CellProfiler? =
+
+We will be glad to take a look at any code you wish to contribute to the CellProfiler Python project, though we cannot guarantee that the code will be included. 
+
+If you are contributing code, keep these considerations in mind:
+
+* If possible, include your code as an extension to a current module, such as by adding a new setting.
+* If your code is not suited for any of the current modules, create a new module with the new functionality.
+
+We also recommend the following:
+
+* During implementation, try to mimic the style already present in the CellProfiler project source code. See our [[Writing_a_CellProfiler_module#Style_Guide |style guide]] for more details.
+* Provide test code and test cases. The new functionality should pass current and new tests or give expected results. See the section on [[Writing_a_CellProfiler_module#Tests |tests]] for more details.
+* If possible, test the code on more than one platform. It is good to combine testing on Windows with testing on Linux, Mac OS X or another Unix platform.
+* Please refer to the [[Writing_a_CellProfiler_module |Writing a CellProfiler module]] section of the developer wiki for more details on how to write compatible code for the CellProfiler project.
+
+== Writing a CellProfiler module ==
+*[[Writing a CellProfiler module]]<br>
+*[[Converting a CellProfiler module from MATLAB (1.0) to python (2.0)]]
+
+== Producing the Manual ==
+The following procedure will create a PDF manual composed of the module and non-module help with a table of contents for each
+* Make sure you've svn updated to the head version for the most recent help text.
+* From the CellProfiler directory, run ''CellProfiler.py --html''. This command will create a folder called located at ''CellProfiler_Manual_<cp_svn_version>'' containing the HTML files of svn version ''<cp_svn_version>''. If you want a specific output directory, use ''CellProfiler.py --html -o <output_dir_path>''.
+* In Adobe Acrobat, goto ''File > Create PDF... > From Web Page...'' '''This step requires the professional version of Acrobat'''.
+* Point the URL to the ''index.html'' file in the ''CellProfiler_Manual'' folder. Also, make sure that ''Get entire site'' is selected (click ''Capture Multiple Levels'' for Adobe 9.0+ first to get this option)
+* In ''Settings..''
+** Under ''General'', uncheck ''Place headers and footers on new page''
+** Under ''Page layout'', change the margins to 0.25 for all margins
+* Since the images are embedded within the document, the PDF can be rather large. To reduce the file size, re-save the document in Adobe using ''Document > Reduce File Size'' and chose the latest version of Acrobat you want the PDF to be compatible with. Choosing Acrobat 4.0 and later will reduce the file to ~1/5 the original size.
+* After creating the PDF, to insert page numbers, do the following with the PDF open in Acrobat Pro 
+** Select ''Document > Header & Footer > Add...''
+** Click in the Center Footer Text box and then click ''Insert Page Number''.
+** Click ''Page Range Options...'', select the ''Pages from'' radio button and enter the beginning page for the numbering to begin. This should be the first page after the Table of Contents.
+** Click OK, and then OK again to add the text.
+
+= History of CellProfiler 2.0=
+In 2009, software engineers at the Imaging Platform at the Broad Institute began re-writing MATLAB-based CellProfiler 1.0 and created python-based CellProfiler 2.0, which was released in 2010. Our overall goals were:
+* '''Backwards compatibility with MATLAB:''' Create modules with the same functionality as CellProfiler 1.0. Load MATLAB pipeline files and output the same MATLAB measurement files, database files and Excel files as CellProfiler 1.0.
+* '''Improved user interface:''' Take advantage of Python to improve CellProfiler's user interface. Change the way module settings are displayed: only the relevant ones appear and, if the settings don't make sense, visual cues tell users what needs to be corrected. Create a test mode that lets you test out different settings.
+* '''Speed improvements:''' Improve the speed by using the mathematical libraries in Python (Numpy, Scipy) and compiler tools associated with Python.
+* '''New algorithms:''' Develop new thresholding methods and improve on some of CellProfiler 1.0's algorithms. Python plays a big part in this because of its strengths in array processing and its support for high-performance extensions.
+* '''Interfaces to other imaging packages:''' Build bridges between CellProfiler and other open-source imaging tools.
+* '''Improved reliability:''' Give CellProfiler a richer and more flexible internal structure and develop a test suite to continuously validate CellProfiler's functionality.
+* '''Public development:''' Open our SVN repository and accept contributed code from the community.
+* Further summary of the features of CP 2.0 upon release were listed [[New features in CP 2.0|here]].
