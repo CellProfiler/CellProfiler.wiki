@@ -242,10 +242,13 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 **** Refresh the image file list using the same rules as before (or perhaps just changing the parent folder)
 **** Change the rules, then refresh image file list
 **** Import a file list (and/or rules?) from another pipeline file
-* We are all agreed that we want to get rid of the default input/output folder boxes in the main GUI.  
-** Perhaps add a single question to FindFiles: "Do you want to specify a default input and output folder here, for downstream modules to reference?"
-***Selecting yes allows you to specify the two paths and also tells you that if you want to refer to them in downstream modules that request a pathname, just use (some string TBD) and the default input and output folder will be used each time. 
-***The benefit of doing so is that the same pipeline can be applied to different sets of images by just changing the input/output folder in one module, FindFiles, without fear of accidentally forgetting to change the pathnames in several different modules (ExportToSpreadsheet, SaveImages, etc).
+** Two types of files that can be imported via this module:
+**# A linear list of files (e.g., output of FindFiles)
+**# An image set list of files (e.g., output of Names And Types and/or Grouping; see below).
+*** Both of these file types can be decorated with columns so that Images can distinguish between them.
+* We are all agreed that we want to get rid of the default input/output folder boxes in the main GUI. However, we would like to keep the default folder concept, e.g., the same pipeline can be applied to different sets of images by just changing the input folders in the Image module without fear of accidentally forgetting to change the pathnames in several different modules
+** There seems to be no need for a default input folder, since it will be replaced by the Image module functionality.
+** The default output folder is asked for only by the Export modules, which will have their own separate section. Therefore, the output location should be obtained at that point, and referred to by a appropriate placeholder (name TBD) if needed by the upstream analysis modules (input folder caching and rebasing will need to be dealt with)
 
 ===== "Module" #2: Metadata===== 
 * '''Function:''' Handles metadata that is externally stored. Enables either metadata extraction from image filenames/paths or loading a text/csv file of information that the user can match to the images from FindFiles
@@ -284,25 +287,15 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Ray: For speed's sake, the first time the director(ies) are searched, we cache every file found (we have to list all of them, anyway) regardless of any filters, along with the rules in findfiles used to filter those files for display, and any in-file metadata extracted by bioformats.  The user only sees the filtered files, but debugging FindFiles from the cached result is still possible.
 * Image groups: Subsets of images which are processed independently; used for batches, movies and aggregation operations such as illumination correction and projections
 ** Should groups be created at the outset (e.g., CreateImageSet) or in the module which requests them?
-** Should multiple (possibly overlapping) groupings be allowed?
-* Whether to keep the concept of an output file
+** Should multiple (possibly overlapping) groupings be allowed? Not yet. We will allow only 1 group for now, but we foresee use cases, e.g., grouping per-plate for illumination correction and then per-row for normalization.
+* Do we continue to support output files? Yes, both H5 and MAT since the overhead is low.
 * Additional comments, mainly from Ray: [[media:Temp_LoadImagesRoadmapIdeas.rtf]]
 * What files should be produced when running a CP pipeline?
-** Alternative #1: 
-*** Pipeline file (.cp) - text with modules and settings plus the image set file list (and metadata) as processed
-*** Output file - which includes all the information in the above plus measurements
-** Alternative #2:
-*** Pipeline file (.cp) - text
-*** Image set file (.cpi) - text (csv, right?). A text file is created upon running the pipeline (or upon hitting a button within the module) that can be stored/shared/viewed outside of CP and can be loaded by FindFiles in the future if desired.  
-**** Mark: FindFiles would need to distinguish between 2 possibilities: (1) a flat list of files (e.g., output of FindFiles), or  (2) an image set list of files (e.g., output of CreateImageSet). 
-**** Anne: I assume that even for crazy-huge experiments (> 1 million images), the pipeline file would not end up unmanageably large, right?
-***** Mark: File paths + metadata for Crispino project (~330k images) was ~100MB
-*** Output file - which includes all the information in the above plus measurements
-
-===== Alternative option ===== 
-* Users create an album of files they want to process, through a totally separate step/wizard
-* The pipeline file is solely the image processing modules (and export modules? but the locations where they are saved might depend on the album)
-* When a user loads a pipeline and wants to run it, it's up to them to choose a prior-defined Album on which to apply the pipeline.
+** Plain pipeline file with settings (.cp): Text
+** Plain pipeline file with settings and image set listing (.cpi): Text (csv). A text file is created upon running the pipeline (or upon hitting a button within the module) that can be stored/shared/viewed outside of CP and can be loaded by FindFiles in the future if desired. 
+*** Using plain-text csv may lead to large .cpi files (e.g., ~330k image set list csv was ~100MB) , but if it's prohibitive or readability is not useful, we will use binary compression instead.
+** Output file (.cpo): Includes all the information in the above plus measurements
+*** A .cpo file will just be an .h5 file with a different extension so that dbl-clicking it will allow CP to open it.
 
 ===== Take similar approach for export modules =====
 * '''Plan:''' In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process.  SaveImages probably needs similar attention.
@@ -316,6 +309,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Perhaps adapt Paramorama to accept ground truth and tell user which settings most closely match the ground truth.
 
 === Create a visual programming view === 
+'''We have decided NOT to solve this problem. Dependency graphs show that this approach becomes hairy even for simple pipelines.'''
 * '''Problem:''' The current pipeline view renders module inputs and outputs somewhat obscure for new users.  Biologists love visual programming software like Pipeline Pilot and KNIME; this format eases understanding of what inputs and outputs are required.
 * '''Plan:''' 
 ** Create a new visual programming view, where modules are nodes that can be connected based on inputs and outputs. 
@@ -341,38 +335,45 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * Vebjorn: Use a builder: http://txt2re.com/
 * Lee: Line up a bunch of example files and try to find the smallest edit distance between each. Use that information to discern a pattern of variability between the files to find the fields that need to be extracted.
 * Ray: Keep a list of perviously used regexps (in the user preferences), and present them to the user ordered by some heuristic like # of of metadata fields extracted * fraction of images matched.
-* Lean on BioFormats to knows the naming conventions/channel IDs for some microscopes and will extract metadata using those conventions
+* Lean on BioFormats to knows the naming conventions/channel IDs for some microscopes and will extract metadata using those convention
+'''When to implement:''' Consider this issue later, after Image module is built.
 
 === Allow users to add notes to pipeline window ===
 '''Problem:'''  Users are sometimes disoriented when skimming through their list of modules in a pipeline.  <br>
-'''Plan:''' Allow them to add headers above sets of module, like this:
+'''Plan:''' Allow for addition of visual headers/dividers between modules, like this (ref. user suggestion [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here]):
  -- Setup
  LoadImages
  IllumCorrectApply 
  -- Find & measure Nuclei
  IdentifyPrimary 
  MeasureObjectAreaShape
-Alternately, allow insertion of some sort of visual divider (ref. user suggestion [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here])
+* Add a "Add separator" to the right-click context menu in pipeline panel. Doing so will insert a left-justfied dark line with an edit box initialized with "Type here." 
+**This can be implemented as a "fake" module so as not to break the current moduleview model. The settings view will be a single setting allowing the user to edit the separator text.
+'''When to implement:''' Nicety, not a high priority.
 
 === Allow users to enable/disable modules ===
 '''Problem:'''  Users may want to avoid certain module operations temporarily, but would want to do so later (e.g., saving images, object tracking. Ref. user request [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p6130 here]).  <br>
-* The dependency graph should help with resolving issue here?
+'''Plan:''' Allow user to -disable/enable module from right-click context module on module name. Gray out a disabled module, and treat it as if it were absent; let the user handle things if down-stream modules complain/warn if dependencies lost.
+'''When to implement:''' Not a high priority, but should be easy.
 
 === Create more informative image/object display===
 '''Problem:''' Users have trouble finding which module generated a particular output image or object.<br>
 '''Plan:'''
 * Discreetly highlight the module when the user mouses over the image/object subscriber
 ** Ray says: This is going to be difficult or impossible on the Mac, at least via WX, and not that nice on Windows, even (it will have to be via the idle event, I think).
-* Display the originating module in the drop-down image/object subscriber list or as a display next to the drop-down
+* Display the originating module as a display next to the drop-down menu.
+* Decided not to display the module number to the left of the module in the pipeline view.
+'''When to implement:''' Implemented by Ray in ''more-navigable-subscribers'' branch
 
 === Disable re-use of image/object names in pipeline ===
 '''Problem:''' Users sometimes re-use names ostensibly to save memory. This is not a big deal, except in test mode, when things break down.<br>
 '''Plan:''' Do one of the following
 # (a) Warning to reuse names, (b) deprecate reusing names (possibly indefinitely), (c) fix the test mode bug above
 # (a) Error to reuse names (b) make pipeline.load() fix up old pipelines that reuse names
-* Anne votes for #2 as long as the root cause of memory issues is dealt with
-** Ray: Should be able to clear images when their last subscriber is done (except in test mode). 
-** Mark: Dispense with ConserveMemory
+* Decided to NOT error/warn and assume the user knows what they are doing.
+* However, the root cause of memory issues should be dealt with. Images/objects should be cleared when their last subscriber is done (except in test mode), allowing us to dispense with ConserveMemory
+* If test mode causes weirdness, that's OK.
+'''When to implement:''' Won't fix.
 
 === Pretty document view of pipeline ===
 *'''Problem:''' It would be nice to automatically generate a document that can be used to produce publication-ready figures or hand to a collaborator as a ready-made pipeline tutorial.
@@ -382,10 +383,13 @@ Alternately, allow insertion of some sort of visual divider (ref. user suggestio
 ** Ideally an editable document. Maybe even a Word document, if we can't think of a better format.
 ** Suitable for including in the supplement of a publication, or for showing to collaborators in order to explain what is going on.
 ** Also save all the images from one cycle as individual files.
+'''When to implement''': Not a high demand, so indefinite future. Up for grabs by a motivated programmer.
 
 === Image previewer ===
 * '''Problem:''' It's time-consuming to preview images before starting image assay development. It's possible to do this in CPA but that's an extra step we'd rather not do.
-* '''Plan:''' Make use of thumbnails (if they exist) and show them in FindFiles and/or CreateImageSet
+* '''Plan:''' 
+** Make use of thumbnails (if they exist) and show them in Images and/or NamesAndTypes
+** Double-clicking on image in Images opens the image, along with back/forward arrow buttons to browse images, show index into file list (see [http://www.irfanview.com/ IrfanView] in Windows for an example). 
 * Also see [http://dev.broadinstitute.org/imaging/privatewiki/index.php/2008_05_16_Image_Viewing_Tools%2C_Nieland-RNAi_platform-Thomas_Nieland_%28Broad_Platform%29 here] for an example project (private wiki)
 
 == New features ==
