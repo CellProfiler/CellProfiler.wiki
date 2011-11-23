@@ -118,4 +118,6 @@ You need to install Xcode for OS X 10.6, first (please note these [http://cellpr
 
 ==Starting CellProfiler2.0==
 You should now be able to navigate to CellProfiler source code directory and run:
- python CellProfiler.py
+
+  python CellProfiler.py
+
