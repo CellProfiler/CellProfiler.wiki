@@ -221,7 +221,7 @@ Some modules aggregate the results from several image sets, producing results th
 
 ==User interface improvements==
 
-==== Make LoadImages/LoadData/Metadata functionalities easier to understand and use ====
+=== Make LoadImages/LoadData/Metadata functionalities easier to understand and use ===
 It's not clear that LoadImages should (almost always) be the first module, metadata definition/extraction is confusing, the existence of two modules (LoadImages, LoadData) is perplexing.
 *'''Plan:''' Split/merge the functionality of LoadImages, LoadData, GroupMovieFrames, etc. 
 * Final decision about names of the new modules (with headings in bold): 
@@ -229,7 +229,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** '''Analysis''' &lt;insert analysis modules here.
 ** '''Output:''' Images, Data
 * We are assuming a conventional module approach (but see 'To decide' below), with the following modules:
-===== "Module" #1: Images =====
+==== "Module" #1: Images ====
 * '''Function:''' The location of all files to be used in the pipeline is specified based on rules or based on manual selection of folders/subfolders or based on a user-provided text/csv file of image locations or by dragging and dropping. 
 *: [[File:FindFiles - 2011 11 15.png|500px|thumb|center|Images mockup]]
 ** Visual feedback is provided to the user so they can see which files will be processed.
@@ -256,7 +256,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** For speed's sake, the first time the director(ies) are searched, we cache every file found (we have to list all of them, anyway) regardless of any filters, along with the rules in Images used to filter those files for display, and any in-file metadata extracted by bioformats. 
 ** The user only sees the filtered files, but debugging Images from the cached result is still possible.
 
-===== "Module" #2: Metadata===== 
+==== "Module" #2: Metadata====
 * '''Function:''' Handles metadata that is externally stored. Enables either metadata extraction from image filenames/paths or loading a text/csv file of information that the user can match to the images from Images
 *: [[File:AssociateMetadata - 2011 11 15.png|500px|thumb|center|AssociateMetadata mockup]]
 * This module can use add regexps or an automatic extraction method TBA to pull more data out of paths/filenames
@@ -265,32 +265,33 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * User can either load a csv of metadata (e.g., plate layout + treatments) in which case they typically need to connect it to the original images. Or they can include the metadata in the loaded filelist used by Images, in which case, Metadata needs to recognize this information automatically.
 * The output of this module should not need to be cached, but all of its rules should be. It should be fast enough that there's no need to store its output.  Its input is whatever was extracted by Images, which is cached.
 
-===== "Module" #3: NamesAndTypes ===== 
+==== "Module" #3: NamesAndTypes ====
 * '''Function:''' The identity of different frames within and between files is associated (e.g., channels of the same field of view are defined)
 *: [[File:CreateImageSet - 2011 11 15.png|500px|thumb|center|NamesAndTypes mockup]]
-** Alternate names: DefineImageRelationships
 ** Visual feedback is provided to the user of the final image set list, plus any image groupings that are defined.
 ** Metadata from the image header may be extracted and used to help with image set creation or prompt for user confirmation (a la Bio-Formats) 
-** Note that this mockup does not include settings for handling the more complex cases: stacks, movies, etc. Perhaps an "Advanced" button that reveals more?
-* Color handling: Basically the same functionality of the ColorToGray module
+** For handling the more complex cases (stacks, movies, etc): Define groups in next module
+* Color handling: Include the same functionality of the ColorToGray module
 ** By this point, RGB images have been identified as such. These images are automatically split apart, with the appropriate number of channel naming UIs (e.g., "[Metadata_Red] is named [OrigRed] and loaded as an [Image - grayscale])
-** Modules which can handle color (e.g., UnmixColors, RescaleIntensity ) are prompted for the identity of the individual channels.
+** Modules which require handle color (e.g., UnmixColors) are prompted for the identity of the individual channels.
 * This module should be able to recompute its output quickly enough that it's not an issue to recompute each time.  (If not, we can cache it, but not give the user control of regeneration.  It regenerates whenever it's necessary, i.e., its input changes). 
-** This means we have to limit the ability of the user to modify the imagesets at this point, but having a "skip" (alternatively, an opt-in "include") checkbox for each imageset (possibly in tree form, to allow subdirectories to be toggled as desired?) is sufficient.  This should be stored, of course.
+** This means we have to limit the ability of the user to modify the imagesets at this point, but having a "skip" (alternatively, an opt-in "include") checkbox for each imageset (possibly in tree form, to allow subdirectories to be toggled as desired?) is sufficient.  These choices should be stored as well.
 * The final image set list output will be stored in the .cpi file (see below).
 
-===== "Module" #4: Groups ===== 
+==== "Module" #4: Groups ====
 * '''Function:''' Groups/batches of images are defined (e.g., such as plates) as well as time or 3D relationships are defined.
 * Image groups: Subsets of images which are processed independently; used for batches, movies and aggregation operations such as illumination correction and projections
 ** We decided to create groups at the outset rather than in the module which requests them?
 ** Should multiple (possibly overlapping) groupings be allowed? Not yet. We will allow only 1 group for now, but we foresee use cases, e.g., grouping per-plate for illumination correction and then per-row for normalizatio, grouping per-plate for illumination correction and then per-row for normalization.
 
-===== Simplest use case: Single folder of single-channel images=====
+==== Example use cases ====
+'''Single folder of single-channel images'''
 * '''Images:''' Select folder selection, check 'yes' to processing all image files in that location 
 * '''Metadata:''' Check 'no' to extract metadata from file/paths, and 'no' to info in csv. 
-* '''NamesAndTypes:''' Check 'no' to defining relationships between channels, and name the single channel 
+* '''NamesAndTypes:''' Check 'no' to defining relationships between channels, and then name the single channel 
+* '''Groups:''' Check 'no' to defining groups
 
-==== Outputs and displays ==== 
+==== Resultant outputs and displays ==== 
 * Files produced when running a CP pipeline:
 ** Plain pipeline file with settings (.cp): Text
 ** Plain pipeline file with settings and image set listing (.cpi): Text (csv). A text file is created upon running the pipeline (or upon hitting a button within the module) that can be stored/shared/viewed outside of CP and can be loaded by Images in the future if desired. 
@@ -310,10 +311,11 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 *** If we cache the image set lists in a separate file, rather than the .HDF5, it should be in a format like this (HTML, not XML, and not .CSV).  
 *** If we store them in the .HDF5, we should add to each of Images, Metadata, NamesAndTypes, Groups an HTML panel (as a new Settings object type: cps.Feedback, perhaps?) with the relevant information, so the user can see it easily, along with a right-click menu to allow the user to save the html in a file.
 
-===== Take similar approach for export modules =====
+=== Take similar approach for Export modules ===
 * '''Plan:''' In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process.  SaveImages probably needs similar attention.
 
-=== Add module test modes and simplified views === 
+=== Other UI improvements/wish list ===
+==== Add module test modes and simplified views ====
 * '''Problem:''' Choosing settings for modules in CellProfiler can be overwhelming for new users (ref. user requests [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here] and [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here]).
 * '''Plan:''' 
 ** Allow modules to have certain settings marked as advanced, so that users can toggle between a simple and advanced view of the settings within a module. Settings will be marked as advanced (or not) by default for a particular module but a user can also change the 'advanced' status of a setting within a module in a pipeline and that status will be saved with the pipeline.  This enables creating simple pipelines with only a few visible settings (with the remaining advanced settings still readily available).
@@ -321,28 +323,26 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Rely on [http://www.comp.leeds.ac.uk/scsajp/applications/paramorama/index.html Paramorama] for an intense test mode that works for all modules. 
 ** Perhaps adapt Paramorama to accept ground truth and tell user which settings most closely match the ground truth.
 
-=== Create a visual programming view === 
+==== Create a visual programming view ====
 '''We have decided NOT to solve this problem. Dependency graphs show that this approach becomes hairy even for simple pipelines.'''
 * '''Problem:''' The current pipeline view renders module inputs and outputs somewhat obscure for new users.  Biologists love visual programming software like Pipeline Pilot and KNIME; this format eases understanding of what inputs and outputs are required.
 * '''Plan:''' 
 ** Create a new visual programming view, where modules are nodes that can be connected based on inputs and outputs. 
 ** Allow toggling between traditional pipeline view and new visual programming view.
 
-=== Enable an alternative display model ===
+==== Enable an alternative display model ====
 * Don't use matplotlib to display images, it's too slow and eats too much memory
+* '''Option 1'''
+** User picks images and objects to watch as pipeline progresses
+** Rather than opening multiple display windows, just one is opened with the ability to navigate to different steps and outputs of the pipeline.
+** UI lets user composite images and objects (e.g. DNA channel is blue, Actin is red, display nucleus and cell object outlines)
+*'''Option 2'''
+** The panel currently known as the settings panel has two tabs: left = Settings; right = Results
+** The results tab shows, for the selected module, what is currently the contents of the module display window.  
+** Users can switch between the two tabs or can pop one out (most likely, the results tab), which would give the functionality described in Option 1 above.
+** Individual modules' results windows should be undockable as well, so users can view the results of two different modules side by side.
 
-====Option 1====
-* User picks images and objects to watch as pipeline progresses
-* Rather than opening multiple display windows, just one is opened with the ability to navigate to different steps and outputs of the pipeline.
-* UI lets user composite images and objects (e.g. DNA channel is blue, Actin is red, display nucleus and cell object outlines)
-
-====Option 2====
-* The panel currently known as the settings panel has two tabs: left = Settings; right = Results
-* The results tab shows, for the selected module, what is currently the contents of the module display window.  
-* Users can switch between the two tabs or can pop one out (most likely, the results tab), which would give the functionality described in Option 1 above.
-* Individual modules' results windows should be undockable as well, so users can view the results of two different modules side by side.
-
-=== Provide user with regexp builder for pattern matching of filenames/paths===
+==== Provide user with regexp builder for pattern matching of filenames/paths====
 '''Problem:'''  Regular expressions are often important but hard to understand for novice users (ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5325 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here] and [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here]).<br>
 '''Plan:''' Suggestions:
 * Vebjorn: Use a builder: http://txt2re.com/
@@ -351,7 +351,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * Lean on BioFormats to knows the naming conventions/channel IDs for some microscopes and will extract metadata using those convention
 '''When to implement:''' Consider this issue later, after Image module is built.
 
-=== Allow users to add notes to pipeline window ===
+==== Allow users to add notes to pipeline window ====
 '''Problem:'''  Users are sometimes disoriented when skimming through their list of modules in a pipeline.  <br>
 '''Plan:''' Allow for addition of visual headers/dividers between modules, like this (ref. user suggestion [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here]):
  -- Setup
@@ -364,12 +364,12 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 **This can be implemented as a "fake" module so as not to break the current moduleview model. The settings view will be a single setting allowing the user to edit the separator text.
 '''When to implement:''' Nicety, not a high priority.
 
-=== Allow users to enable/disable modules ===
+==== Allow users to enable/disable modules ====
 '''Problem:'''  Users may want to avoid certain module operations temporarily, but would want to do so later (e.g., saving images, object tracking. Ref. user request [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p6130 here]).  <br>
 '''Plan:''' Allow user to -disable/enable module from right-click context module on module name. Gray out a disabled module, and treat it as if it were absent; let the user handle things if down-stream modules complain/warn if dependencies lost.
 '''When to implement:''' Not a high priority, but should be easy.
 
-=== Create more informative image/object display===
+==== Create more informative image/object display====
 '''Problem:''' Users have trouble finding which module generated a particular output image or object.<br>
 '''Plan:'''
 * Discreetly highlight the module when the user mouses over the image/object subscriber
@@ -378,7 +378,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * Decided not to display the module number to the left of the module in the pipeline view.
 '''When to implement:''' Implemented by Ray in ''more-navigable-subscribers'' branch
 
-=== Disable re-use of image/object names in pipeline ===
+====Disable re-use of image/object names in pipeline ====
 '''Problem:''' Users sometimes re-use names ostensibly to save memory. This is not a big deal, except in test mode, when things break down.<br>
 '''Plan:''' Do one of the following
 # (a) Warning to reuse names, (b) deprecate reusing names (possibly indefinitely), (c) fix the test mode bug above
@@ -388,7 +388,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * If test mode causes weirdness, that's OK.
 '''When to implement:''' Won't fix.
 
-=== Pretty document view of pipeline ===
+==== Pretty document view of pipeline ====
 *'''Problem:''' It would be nice to automatically generate a document that can be used to produce publication-ready figures or hand to a collaborator as a ready-made pipeline tutorial.
 * '''Plan:''' Generate a nicely typeset document that describes the pipeline (one section per module), including the images from one cycle as examples.
 ** Table containing all the settings in small text.
@@ -398,12 +398,13 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Also save all the images from one cycle as individual files.
 '''When to implement''': Not a high demand, so indefinite future. Up for grabs by a motivated programmer.
 
-=== Image previewer ===
+==== Image previewer ====
 * '''Problem:''' It's time-consuming to preview images before starting image assay development. It's possible to do this in CPA but that's an extra step we'd rather not do.
 * '''Plan:''' 
 ** Make use of thumbnails (if they exist) and show them in Images and/or NamesAndTypes
 ** Double-clicking on image in Images opens the image, along with back/forward arrow buttons to browse images, show index into file list (see [http://www.irfanview.com/ IrfanView] in Windows for an example). 
 * Also see [http://dev.broadinstitute.org/imaging/privatewiki/index.php/2008_05_16_Image_Viewing_Tools%2C_Nieland-RNAi_platform-Thomas_Nieland_%28Broad_Platform%29 here] for an example project (private wiki)
+*'''When to implement:''' Should be implemented as part of Images module.
 
 == New features ==
 
