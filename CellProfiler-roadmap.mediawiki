@@ -316,7 +316,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 
 === Other UI improvements/wish list ===
 ==== '''Problem:''' Choosing settings for modules in CellProfiler can be overwhelming for new users ====
-* Ref. user requests [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here] and [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here]).
+* Ref. user requests [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here] and [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here]
 * '''Plan:''' Add module test modes and simplified views
 ** Allow modules to have certain settings marked as advanced, so that users can toggle between a simple and advanced view of the settings within a module. Settings will be marked as advanced (or not) by default for a particular module but a user can also change the 'advanced' status of a setting within a module in a pipeline and that status will be saved with the pipeline.  This enables creating simple pipelines with only a few visible settings (with the remaining advanced settings still readily available).
 ** Create interactive test modes specific to particular modules
@@ -324,8 +324,8 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Perhaps adapt Paramorama to accept ground truth and tell user which settings most closely match the ground truth.
 
 ==== '''Problem:''' Current pipeline view renders module inputs and outputs somewhat obscure for new users ====
-* '''Plan: '''Create a visual programming view. Biologists love visual programming software like Pipeline Pilot and KNIME; this format eases understanding of what inputs and outputs are required.
-*:'''We have decided NOT to solve this problem. Dependency graphs show that this approach becomes hairy even for simple pipelines.'''''' 
+* '''Plan: '''Create a visual programming view. Biologists love visual programming software like Pipeline Pilot and KNIME; this format eases understanding of what inputs and outputs are required.<br>
+*:'''We have decided NOT to solve this problem. Dependency graphs show that this approach becomes hairy even for simple pipelines.'''
 ** Create a new visual programming view, where modules are nodes that can be connected based on inputs and outputs. 
 ** Allow toggling between traditional pipeline view and new visual programming view.
 
