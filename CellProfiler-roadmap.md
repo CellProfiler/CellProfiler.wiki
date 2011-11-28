@@ -221,7 +221,7 @@ Some modules aggregate the results from several image sets, producing results th
 
 ==User interface improvements==
 
-=== '''Problem:''' Make LoadImages/LoadData/Metadata functionalities are difficult to understand and use ===
+=== '''Problem:''' LoadImages/LoadData/Metadata functionalities are difficult to understand and use ===
 It's not clear that LoadImages should (almost always) be the first module, metadata definition/extraction is confusing, the existence of two modules (LoadImages, LoadData) is perplexing.
 *'''Plan:''' Split/merge the functionality of LoadImages, LoadData, GroupMovieFrames, etc. 
 * Final decision about names of the new modules (with headings in bold): 
