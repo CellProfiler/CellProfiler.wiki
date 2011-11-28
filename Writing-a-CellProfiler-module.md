@@ -4,6 +4,9 @@ You can customize CellProfiler by creating your own module which you can then us
 We have examples of modules that create new images ([https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/plugins/imagetemplate.py imagetemplate.py] and [https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/plugins/measurementtemplate.py measurementtemplate.py]). These can be used as jumping-off points for your own module, feel free to rename them and use them as a skeleton for your own code.
 
 == Style Guide ==
+===General Python Style Guide===
+[http://www.python.org/dev/peps/pep-0008 PEP8] is a "Style Guide for Python Code", which provides coding conventions that we attempt to follow.  
+
 === Module Help ===
 The Module Help window (which also constitutes a section of the CellProfiler manual) is populated by the documentation string of the module's code, and contains the following:
 * '''The module's name:''' This is printed as a title automatically and is not specified within the code for the module.
@@ -553,16 +556,16 @@ CellProfiler has a standardized nomenclature for features; this helps out in the
 
 Modules define the categories, feature names, objects, images and scales using the methods, "get_categories", "get_measurements", "get_measurement_images", "get_measurement_objects" and "get_measurement_scales". Modules also define the measurements they output using "get_measurement_columns". A module must report each measurement it makes using "get_measurement_columns". It should report each measurement it makes using the other methods in order to let the user select those measurements in the user interface. The [https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/measuretexture.py measuretexture.py] module is a good example of a module that defines these methods.
 
-== Error Handling ==
+=Error Handling =
 
 Coming soon.
 
-== Displaying Results ==
+= Displaying Results =
 
 Coming soon.
 
-== Debugging Hints ==
-===Tests===
+= Debugging Hints =
+==Tests==
 CellProfiler comes with an extensive suite of unit tests. These tests can be run using [http://somethingaboutorange.com/mrl/projects/nose/0.11.3/ Nose]. You can install Nose using Python's [http://pypi.python.org/pypi/setuptools easy_install] (from Linux):
 
     sudo python -m easy_install nose
@@ -588,13 +591,9 @@ We use [http://www.wingware.com Wing] as our Python IDE for developing CellProfi
 *** Select "Nose" as your default test framework
 * Open the "Testing" tool window (Window/New Tool Window/Testing from the menu if you can't see the Testing tab). You should see the full list of unit tests. You can run and debug tests from this window.
 
-==General Python Style Guide==
-
-[http://www.python.org/dev/peps/pep-0008 PEP8] is a "Style Guide for Python Code", which provides coding conventions that we attempt to follow.  
-
 For WingIDE, you can easily install [https://bitbucket.org/stj/pep8panel/wiki/Home this PEP8 integration panel]
 
-== Distributing your module ==
+= Distributing your module =
 
 The release version of CellProfiler scans its "plugins" directory for modules when it starts. You can set the directory that CellProfiler uses in the preferences dialog (File/Preferences in the menu, "CellProfiler plugins directory" in the dialog). You can also set the plugins directory from the command line with the --plugins-directory switch:
 
