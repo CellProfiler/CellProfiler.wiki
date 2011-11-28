@@ -334,6 +334,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * '''Option 1'''
 ** User picks images and objects to watch as pipeline progresses
 ** Rather than opening multiple display windows, just one is opened with the ability to navigate to different steps and outputs of the pipeline.
+**:[[Display_window_mockup.png|200px]]
 ** UI lets user composite images and objects (e.g. DNA channel is blue, Actin is red, display nucleus and cell object outlines)
 *'''Option 2'''
 ** The panel currently known as the settings panel has two tabs: left = Settings; right = Results
