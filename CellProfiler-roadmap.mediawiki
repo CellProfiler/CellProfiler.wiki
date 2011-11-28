@@ -221,7 +221,7 @@ Some modules aggregate the results from several image sets, producing results th
 
 ==User interface improvements==
 
-=== Make LoadImages/LoadData/Metadata functionalities easier to understand and use ===
+=== '''Problem:''' Make LoadImages/LoadData/Metadata functionalities are difficult to understand and use ===
 It's not clear that LoadImages should (almost always) be the first module, metadata definition/extraction is confusing, the existence of two modules (LoadImages, LoadData) is perplexing.
 *'''Plan:''' Split/merge the functionality of LoadImages, LoadData, GroupMovieFrames, etc. 
 * Final decision about names of the new modules (with headings in bold): 
@@ -315,22 +315,21 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * '''Plan:''' In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process.  SaveImages probably needs similar attention.
 
 === Other UI improvements/wish list ===
-==== Add module test modes and simplified views ====
-* '''Problem:''' Choosing settings for modules in CellProfiler can be overwhelming for new users (ref. user requests [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here] and [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here]).
-* '''Plan:''' 
+==== '''Problem:''' Choosing settings for modules in CellProfiler can be overwhelming for new users ====
+* Ref. user requests [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here] and [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here]).
+* '''Plan:''' Add module test modes and simplified views
 ** Allow modules to have certain settings marked as advanced, so that users can toggle between a simple and advanced view of the settings within a module. Settings will be marked as advanced (or not) by default for a particular module but a user can also change the 'advanced' status of a setting within a module in a pipeline and that status will be saved with the pipeline.  This enables creating simple pipelines with only a few visible settings (with the remaining advanced settings still readily available).
 ** Create interactive test modes specific to particular modules
 ** Rely on [http://www.comp.leeds.ac.uk/scsajp/applications/paramorama/index.html Paramorama] for an intense test mode that works for all modules. 
 ** Perhaps adapt Paramorama to accept ground truth and tell user which settings most closely match the ground truth.
 
-==== Create a visual programming view ====
-'''We have decided NOT to solve this problem. Dependency graphs show that this approach becomes hairy even for simple pipelines.'''
-* '''Problem:''' The current pipeline view renders module inputs and outputs somewhat obscure for new users.  Biologists love visual programming software like Pipeline Pilot and KNIME; this format eases understanding of what inputs and outputs are required.
-* '''Plan:''' 
+==== '''Problem:''' Current pipeline view renders module inputs and outputs somewhat obscure for new users ====
+* '''Plan: '''Create a visual programming view. Biologists love visual programming software like Pipeline Pilot and KNIME; this format eases understanding of what inputs and outputs are required.
+*:'''We have decided NOT to solve this problem. Dependency graphs show that this approach becomes hairy even for simple pipelines.'''''' 
 ** Create a new visual programming view, where modules are nodes that can be connected based on inputs and outputs. 
 ** Allow toggling between traditional pipeline view and new visual programming view.
 
-==== Enable an alternative display model ====
+==== '''Problem:''' Need a more sensible visual model for module output display ====
 * Don't use matplotlib to display images, it's too slow and eats too much memory
 * '''Option 1'''
 ** User picks images and objects to watch as pipeline progresses
@@ -342,18 +341,17 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Users can switch between the two tabs or can pop one out (most likely, the results tab), which would give the functionality described in Option 1 above.
 ** Individual modules' results windows should be undockable as well, so users can view the results of two different modules side by side.
 
-==== Provide user with regexp builder for pattern matching of filenames/paths====
-'''Problem:'''  Regular expressions are often important but hard to understand for novice users (ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5325 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here] and [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here]).<br>
-'''Plan:''' Suggestions:
+==== '''Problem:'''  Regular expressions for metadata extraction/file matching are often important but hard to understand for novice users ====
+Ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5325 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here] and [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here]).<br>
+'''Plan:''' Provide user with regexp builder for pattern matching of filenames/paths
 * Vebjorn: Use a builder: http://txt2re.com/
 * Lee: Line up a bunch of example files and try to find the smallest edit distance between each. Use that information to discern a pattern of variability between the files to find the fields that need to be extracted.
 * Ray: Keep a list of perviously used regexps (in the user preferences), and present them to the user ordered by some heuristic like # of of metadata fields extracted * fraction of images matched.
 * Lean on BioFormats to knows the naming conventions/channel IDs for some microscopes and will extract metadata using those convention
 '''When to implement:''' Consider this issue later, after Image module is built.
 
-==== Allow users to add notes to pipeline window ====
-'''Problem:'''  Users are sometimes disoriented when skimming through their list of modules in a pipeline.  <br>
-'''Plan:''' Allow for addition of visual headers/dividers between modules, like this (ref. user suggestion [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here]):
+==== '''Problem:'''  Users are sometimes disoriented when skimming through their list of modules in a pipeline ====
+'''Plan:''' Allow for addition of visual headers/dividers + notes between modules in pipeline window, like this (ref. user suggestion [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here]):
  -- Setup
  LoadImages
  IllumCorrectApply 
@@ -364,23 +362,22 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 **This can be implemented as a "fake" module so as not to break the current moduleview model. The settings view will be a single setting allowing the user to edit the separator text.
 '''When to implement:''' Nicety, not a high priority.
 
-==== Allow users to enable/disable modules ====
-'''Problem:'''  Users may want to avoid certain module operations temporarily, but would want to do so later (e.g., saving images, object tracking. Ref. user request [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p6130 here]).  <br>
-'''Plan:''' Allow user to -disable/enable module from right-click context module on module name. Gray out a disabled module, and treat it as if it were absent; let the user handle things if down-stream modules complain/warn if dependencies lost.
+===='''Problem:''' Skip selected modules temporarily (e.g., saving images, object tracking)  ====
+Ref. user request [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p6130 here]
+'''Plan:''' Allow user to disable/enable module from right-click context module on module name. Gray out a disabled module, and treat it as if it were absent; let the user handle things if down-stream modules complain/warn if dependencies lost.
 '''When to implement:''' Not a high priority, but should be easy.
 
-==== Create more informative image/object display====
-'''Problem:''' Users have trouble finding which module generated a particular output image or object.<br>
-'''Plan:'''
+==== '''Problem:''' Users have trouble finding which module generated a particular output image or object. ====
+'''Plan:''' Create more informative image/object display
 * Discreetly highlight the module when the user mouses over the image/object subscriber
 ** Ray says: This is going to be difficult or impossible on the Mac, at least via WX, and not that nice on Windows, even (it will have to be via the idle event, I think).
 * Display the originating module as a display next to the drop-down menu.
 * Decided not to display the module number to the left of the module in the pipeline view.
 '''When to implement:''' Implemented by Ray in ''more-navigable-subscribers'' branch
 
-====Disable re-use of image/object names in pipeline ====
-'''Problem:''' Users sometimes re-use names ostensibly to save memory. This is not a big deal, except in test mode, when things break down.<br>
-'''Plan:''' Do one of the following
+==== '''Problem:''' Re-use of image/object names ====
+User ostensibly do this to save memory. This is not a big deal, except in test mode, when things break down.
+'''Plan:'''  Better handling of re-use of image/object names in pipeline. Do one of the following
 # (a) Warning to reuse names, (b) deprecate reusing names (possibly indefinitely), (c) fix the test mode bug above
 # (a) Error to reuse names (b) make pipeline.load() fix up old pipelines that reuse names
 * Decided to NOT error/warn and assume the user knows what they are doing.
@@ -388,8 +385,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * If test mode causes weirdness, that's OK.
 '''When to implement:''' Won't fix.
 
-==== Pretty document view of pipeline ====
-*'''Problem:''' It would be nice to automatically generate a document that can be used to produce publication-ready figures or hand to a collaborator as a ready-made pipeline tutorial.
+==== '''Problem:''' Automatically generate a document that can be used to produce publication-ready figures or hand to a collaborator as a ready-made pipeline tutorial====
 * '''Plan:''' Generate a nicely typeset document that describes the pipeline (one section per module), including the images from one cycle as examples.
 ** Table containing all the settings in small text.
 **Exclude modules where the eye is turned off.
@@ -398,8 +394,8 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Also save all the images from one cycle as individual files.
 '''When to implement''': Not a high demand, so indefinite future. Up for grabs by a motivated programmer.
 
-==== Image previewer ====
-* '''Problem:''' It's time-consuming to preview images before starting image assay development. It's possible to do this in CPA but that's an extra step we'd rather not do.
+==== '''Problem:''' Image previewer to assess images before starting image assay development ====
+* It's possible to do this in CPA but that's an extra step we'd rather not do.
 * '''Plan:''' 
 ** Make use of thumbnails (if they exist) and show them in Images and/or NamesAndTypes
 ** Double-clicking on image in Images opens the image, along with back/forward arrow buttons to browse images, show index into file list (see [http://www.irfanview.com/ IrfanView] in Windows for an example). 
