@@ -341,6 +341,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * '''Option 1'''
 ** User picks images and objects to watch as pipeline progresses
 ** Rather than opening multiple display windows, just one is opened with the ability to navigate to different steps and outputs of the pipeline.
+**:[[Display_window_mockup.png]]
 ** UI lets user composite images and objects (e.g. DNA channel is blue, Actin is red, display nucleus and cell object outlines)
 *'''Option 2'''
 ** The panel currently known as the settings panel has two tabs: left = Settings; right = Results
@@ -348,8 +349,20 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Users can switch between the two tabs or can pop one out (most likely, the results tab), which would give the functionality described in Option 1 above.
 ** Individual modules' results windows should be undockable as well, so users can view the results of two different modules side by side.
 
-==== '''Problem:'''  Regular expressions for metadata extraction/file matching are often important but hard to understand for novice users ====
-Ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5325 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here] and [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here]).<br>
+==== '''Problem:''' Make UI navigation easier/clearer for first-time users ====
+'''Plan:''' We will switch to a tabbed format similar to that shown below:
+[[CP_tabbed_view.png|500px]]
+* Tabs
+** '''Recent:''' Shows selectable list of recently opened pipelines
+** '''Load existing:''' Browse to pipeline located on hard drive or via http.
+** '''Create:''' Create new pipeline from scratch; "sticky" modules above are pre-loaded/visible.
+** '''Example:''' Similar to Recent, but contains selectable list of example pipelines from [http://www.cellprofiler.org/examples.shtml webpage].
+** '''Welcome:''' Intro screen similar to what is used currently.
+* Upon 1st-time use of CP, the Welcome tab will be active, with the option of dismissing it.
+* Upon successive uses, the Recent tab will be active.
+
+==== '''Problem:'''  Regular expressions for metadata extraction/file matching are hard to understand for novice users ====
+Ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5325 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here] and [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here].<br>
 '''Plan:''' Provide user with regexp builder for pattern matching of filenames/paths
 * Vebjorn: Use a builder: http://txt2re.com/
 * Lee: Line up a bunch of example files and try to find the smallest edit distance between each. Use that information to discern a pattern of variability between the files to find the fields that need to be extracted.
