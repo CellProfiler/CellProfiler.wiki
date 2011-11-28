@@ -280,9 +280,11 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 
 ==== "Module" #4: Groups ====
 * '''Function:''' Groups/batches of images are defined (e.g., such as plates) as well as time or 3D relationships are defined.
+*: [[Groups_module_mockup.png|500px|thumb|center|Groups mockup]]
 * Image groups: Subsets of images which are processed independently; used for batches, movies and aggregation operations such as illumination correction and projections
 ** We decided to create groups at the outset rather than in the module which requests them?
-** Should multiple (possibly overlapping) groupings be allowed? Not yet. We will allow only 1 group for now, but we foresee use cases, e.g., grouping per-plate for illumination correction and then per-row for normalizatio, grouping per-plate for illumination correction and then per-row for normalization.
+** Should multiple (possibly overlapping) groupings be allowed? 
+*** Not yet. We will allow only 1 group for now, but we foresee use cases, e.g., grouping per-plate for illumination correction and then per-row for normalizatio, grouping per-plate for illumination correction and then per-row for normalization.
 
 ==== Example use cases ====
 '''Single folder of single-channel images'''
@@ -318,7 +320,9 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ==== '''Problem:''' Choosing settings for modules in CellProfiler can be overwhelming for new users ====
 * Ref. user requests [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here] and [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here]
 * '''Plan:''' Add module test modes and simplified views
-** Allow modules to have certain settings marked as advanced, so that users can toggle between a simple and advanced view of the settings within a module. Settings will be marked as advanced (or not) by default for a particular module but a user can also change the 'advanced' status of a setting within a module in a pipeline and that status will be saved with the pipeline.  This enables creating simple pipelines with only a few visible settings (with the remaining advanced settings still readily available).
+** Allow modules to have certain settings marked as advanced, so that users can toggle between a simple and advanced view of the settings within a module. Settings will be marked as advanced (or not) by default for a particular module but a user can also change the 'advanced' status of a setting within a module in a pipeline and that status will be saved with the pipeline.  
+** This enables creating simple pipelines with only a few visible settings (with the remaining advanced settings still readily available).This is useful for giving pipelines to users in which only a few module settings need to be changed for a new assay, so we can hide the settings that are not relevant.
+*** We agreed to a format in which successive module settings can be collapsed into one line by pressing either a "-" or open eyeball to the right, or a down-facing triangle on the left ; pressing this button would change the icon to a "+", a closed eyeball, or a right-facing triangle respectively. We were undecided as to whether short-text indicating what the collapsed settings were should be provided as well (probably located on the same line).
 ** Create interactive test modes specific to particular modules
 ** Rely on [http://www.comp.leeds.ac.uk/scsajp/applications/paramorama/index.html Paramorama] for an intense test mode that works for all modules. 
 ** Perhaps adapt Paramorama to accept ground truth and tell user which settings most closely match the ground truth.
@@ -331,6 +335,9 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 
 ==== '''Problem:''' Need a more sensible visual model for module output display ====
 * Don't use matplotlib to display images, it's too slow and eats too much memory
+* Two use cases:
+*# User wants to see 2 windows side-by-side for comparison
+*# User wants to merge all displays into one UI
 * '''Option 1'''
 ** User picks images and objects to watch as pipeline progresses
 ** Rather than opening multiple display windows, just one is opened with the ability to navigate to different steps and outputs of the pipeline.
