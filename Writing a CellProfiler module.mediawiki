@@ -14,11 +14,11 @@ The Module Help window (which also constitutes a section of the CellProfiler man
 * '''Full description/explanation of the module's function.''' Use headings, usually level < h2 >, when needed
 *: When providing an overview of major capabilities of the module, options for a given setting should be placed in an unordered list, although this should be rare because usually it would be redundant with the help for the individual setting. Each list item should start with the option name in italics, followed by a colon, then the option description. For example:
 <pre>
-To use this module, the following options are available:
-<ul>
+ To use this module, the following options are available:
+ <ul>
    <li>''Option 1:'' Blah, blah...</li>
    <li>''Option 2:'' Blah, blah...</li>
-</ul>
+ </ul>
 </pre>
 * '''Features that can be measured by this module:''' Provide as an unordered list, like this
 <pre>
