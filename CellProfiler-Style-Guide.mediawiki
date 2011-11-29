@@ -7,7 +7,7 @@ The Module Help window (which also constitutes a section of the CellProfiler man
 * '''<b> Module name </b>''' phrase description
 *:''Example:'' '''Identify Prim Automatic''' identifies objects via thresholding and contouring
 *:The section begins with three single quotes. While the module's official name has no spaces, use spaces and sentence case in this case to make it comprehensible. The phrase description is something like: "identifies primary objects..." or "places outlines of objects..."
-* '''< hr >:''' Creates a horizontal line
+* '''&lt;hr&gt;''' Creates a horizontal line
 * '''Full description/explanation of the module's function.''' Use headings, usually level < h2 >, when needed
 *: When providing an overview of major capabilities of the module, options for a given setting should be placed in an unordered list, although this should be rare because usually it would be redundant with the help for the individual setting. Each list item should start with the option name in italics, followed by a colon, then the option description. For example:
  To use this module, the following options are available:
