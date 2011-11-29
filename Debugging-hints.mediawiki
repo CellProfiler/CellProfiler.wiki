@@ -11,6 +11,7 @@ to install the plugin. There are two ways to enable the plugin. You can define a
 
     nosetests --exe -m "(?:^)test_.*" --with-kill-vm
 
+===Integrated development environment===
 We use [http://www.wingware.com Wing] as our Python IDE for developing CellProfiler. You can set Wing up to test CellProfiler as follows:
 
 * Make trunk/CellProfiler your project's directory (Project/Add Directory from the menu).
