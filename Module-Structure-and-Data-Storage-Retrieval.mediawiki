@@ -1,3 +1,4 @@
+===Introduction ===
 We have provided a module template which illustrates the basic structure that is described below: [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/plugins/imagetemplate.py imagetemplate.py]
 
 CellProfiler splits internal data into two broad categories: 
