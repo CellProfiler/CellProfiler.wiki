@@ -1,13 +1,13 @@
 You can customize CellProfiler by creating your own module which you can then use in any pipeline.
 
-= Module Templates =
+== Module Templates ==
 We have examples of modules that create new images ([https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/plugins/imagetemplate.py imagetemplate.py] and [https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/plugins/measurementtemplate.py measurementtemplate.py]). These can be used as jumping-off points for your own module, feel free to rename them and use them as a skeleton for your own code.
 
-= Style Guide =
-==General Python Style Guide==
+== Style Guide ==
+===General Python Style Guide===
 [http://www.python.org/dev/peps/pep-0008 PEP8] is a "Style Guide for Python Code", which provides coding conventions that we attempt to follow.  
 
-== Module Help ==
+=== Module Help ===
 The Module Help window (which also constitutes a section of the CellProfiler manual) is populated by the documentation string of the module's code, and contains the following:
 * '''The module's name:''' This is printed as a title automatically and is not specified within the code for the module.
 * '''<b> Module name </b>''' phrase description
@@ -33,16 +33,16 @@ The Module Help window (which also constitutes a section of the CellProfiler man
 * '''License information''' follows and is commented out using ''#''
 * '''Help for each available setting for the module''': this text is automatically extracted from the documentation strings for each setting and hence does not need to be written out here.
 
-== Buttons ==
+=== Buttons ===
 Buttons which add or remove items should follow the form ''"Add another [item]"'' if adding and ''Remove this [item]'' if removing, where ''[item]'' is ''Object, Image, Measurement'', etc.
 
 Buttons should have a minimum width of 30 pixels to look good on the Mac.
 
-==General stylistic notes==
+===General stylistic notes===
 * Other module names that are mentioned in the help should be '''<b> bold   </b>'''. We will add hyperlinking function to go the other module's help   eventually.
 * References/citations that are mentioned should be '''' italicized ''''
 
-== Settings ==
+=== Settings ===
 In general, settings descriptions (which are displayed to the user in the GUI) should be:
 * Concise. For example,  ''Enter the threshold scaling factor'' should be ''Threshold scaling factor''
 * Punctuation-free, except for question marks. E.g., no colon at the end of the setting descriptions
@@ -82,7 +82,7 @@ Note that the text for the setting is indented to line up at least after the per
 
 The Help uses the ''settings'' definition (which returns the settings in the order that they are saved/loaded) to order the help items, and the ''visible_settings'' definition to control the display order in the main GUI. If the Help items needs to be ordered in a different way than the ''settings'', use the ''help_settings'' definition to describe the order.
 
-= Module Structure and Data Storage/Retrieval =
+== Module Structure and Data Storage/Retrieval ==
 We have provided a module template which illustrates the basic structure that is described below: [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/plugins/imagetemplate.py imagetemplate.py]
 
 CellProfiler splits internal data into two broad categories: 
@@ -91,10 +91,10 @@ CellProfiler splits internal data into two broad categories:
 
 CellProfiler's modules store their configuration in the form of ''settings'', which are attributes of the module. You can access them from your code using ''self.[my_setting]''. CellProfiler's modules never store workspace data in module attributes - they use the workspace or image set list that is passed to their methods to store workspace data.
 
-== ''pipeline'' ==
+=== ''pipeline'' ===
 ''cellprofiler.pipeline'' is the Python class CellProfiler uses to save the list of modules to run. You might need the pipeline to look at modules that run before your module, for instance, to see what measurements those modules produce. Very few modules need to look into the pipeline; none modify the pipeline. The pipeline is also used to load and save pipeline files to and from disk and to run your pipeline file.
 
-=== Pipeline utility functions ===
+==== Pipeline utility functions ====
 The following is a list of pipeline functions that can be called from test code or from your module:
 * File handling
 ** ''load:'' Loads a pipeline file into the pipeline
@@ -105,7 +105,7 @@ The following is a list of pipeline functions that can be called from test code 
 ** ''get_measurement_columns:'' Returns a list of the measurements your pipeline makes
 ** ''test_valid:'' Throws an exception if any pipeline modules are in invalid states (for instance, if the user entered an invalid file name in the LoadData module).
 
-=== Pipeline modification functions ===
+==== Pipeline modification functions ====
 The pipeline is the center of CellProfiler's UI. Some parts of the UI plug into the pipeline to find out about changes and events. Others make changes to the pipeline. The pipeline itself keeps track of changes in a way that lets you undo the changes.
 * ''add_module:'' Adds a module to the pipeline. The module has a one-based index: module_num. The pipeline uses this index to determine where to insert a module, so the caller should set the module's module_num to the insert point before calling
 * ''remove_module:'' Removes a module according to its module_num. For instance, pipeline.remove_module(1) removes the first module in your pipeline.
@@ -132,7 +132,7 @@ Register as an event listener with the pipeline:
 
 At this point, the callback function will receive notifications when the pipeline is edited and when exceptions happen when the pipeline is run.
 
-=== Running a pipeline ===
+==== Running a pipeline ====
 CellProfiler runs the pipeline by calling methods on the pipeline. A run is a nested hierarchy. 
 * On the outside is the run itself. 
 * The run is composed of groups, and each group is composed of image sets. 
@@ -148,12 +148,12 @@ Below are the methods called while running a pipeline; the calling order corresp
 *** ''post_group:'' Perform any necessary post-group processing. Modules that aggregate can write their results during this stage. For instance, [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/saveimages.py?r=trunk SaveImages] writes out aggregate images during post_group.
 ** ''post_run:'' Tell each module to perform post-run processing (for instance, [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/exporttospreadsheet.py?r=trunk ExportToSpreadsheet] writes its spreadsheets in post_run)
 
-== ''cpmodule'' ==
+=== ''cpmodule'' ===
 ''cellprofiler.cpmodule.CPModule'' is the Python class that represents a CellProfiler module. Modules have settings. These settings hold the parameters that control the module's operation. They are loaded and saved in the pipeline file and are displayed in the UI.
 
 A module has methods that do things as the pipeline is run. The module also has methods that tell pipeline users about what the module does. If you write a module, you'll have to fill in some or all of these methods in order to get your module to communicate with other modules and the user interface.
 
-=== Module settings ===
+==== Module settings ====
 A module tells CellProfiler about its settings using the following methods:
 
 * ''create_settings:'' CellProfiler calls ''create_settings'' when it makes a new instance of a module. This is the place to create the settings that you want a user to see in the new module. Look at cellprofiler.modules.colortogray for a simple example of how to create settings.
@@ -163,7 +163,7 @@ A module tells CellProfiler about its settings using the following methods:
 
 Modules can handle some complex setting situations as a pipeline is loaded. A module can make itself compatible with older versions of itself by implementing ''upgrade_settings'' (see the [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/enhanceedges.py?r=trunk EnhanceEdges] module for an example). A module can adjust its settings in order to handle different numbers of inputs and outputs using ''prepare_settings'' (see the [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/morph.py?r=trunk Morph] module for an example). A module can call ''help_settings'' when the help text for the module needs to be ordered for display differently than that given by ''settings.''
 
-==== Being a good citizen - upgrade_settings and variable revision number ====
+===== Being a good citizen - upgrade_settings and variable revision number =====
 
 Modules change over time. Developers add settings and this changes how the modules are loaded and saved in a pipeline. You can be a good citizen and make a module capable of loading settings saved with older versions using ''variable_revision_number'' and ''upgrade_settings''. Each module has a variable_revision_number and this number is saved in the pipeline. The number correlates with how the settings were saved. If you change ''settings'', you should increase the variable_revision_number in your module and you should change or override ''upgrade_settings'' to account for the changes. For instance, here is ''settings'' for a hypothetical module:
 
@@ -184,11 +184,11 @@ And perhaps we decide that, instead, we want ''This'', ''That'' or ''The other''
 Now what happens when we load the old version? Binary gets saved as either "Yes" or "No", but, when we load, Choice is none of those. Your module will show an error and your pipeline is broken. But say that the owner of the module knows that version 1's "No" is version 2's "This" and version 1 "Yes" is "That" in version 2. We can use ''upgrade_settings'' to fix it.
 
     def upgrade_settings(self, setting_values, variable_revision_number, module_name, from_matlab):
-        if variable_revision_number == 1:
+        if variable_revision_number === 1:
              # The first slot in the setting values was "wants_something"
              # and has changed, so we have to rewrite the settings.
              #
-             if setting_values[0] == cps.NO:
+             if setting_values[0] === cps.NO:
                  setting_values = [ "This" ]
              else:
                  setting_values = [ "That" ]
@@ -197,7 +197,7 @@ Now what happens when we load the old version? Binary gets saved as either "Yes"
 
 The module will now load the old version, read the old setting value and translate to the new format.
 
-=== Modules and measurements ===
+==== Modules and measurements ====
 Modules can make measurements when they process image sets and groups. Other modules want to know about these measurements; for instance, [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/exporttodatabase.py?r=trunk ExportToDatabase] wants to make tables based on these measurements before the run starts. Every module that makes measurements implements the following methods:
 * ''get_measurement_columns:'' This returns a list that has the measurement's name, the object being measured and the data type of the measurement.
 * ''get_category:'' Given an object, this returns the measurement categories that the module makes on that object. For instance, [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/identifyprimaryobjects.py?r=trunk IdentifyPrimaryObjects] makes Location_CenterX measurements and these are in the "Location" category.
@@ -205,7 +205,7 @@ Modules can make measurements when they process image sets and groups. Other mod
 
 A module can break its measurement names into category and measurement. It can specialize them further by implementing ''get_measurement_objects'', ''get_measurement_images'' and/or ''get_measurement_scales''. For example, the [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/measuretexture.py?r=trunk MeasureTexture] module allows you can measure an object's texture at different scales and can measure the texture of an object in different images. MeasureTexture's measurements show up in an easy-to-navigate hierarchy in the [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/classifyobjects.py?r=trunk ClassifyObjects] module because it implements ''get_measurement_images'' and ''get_measurement_scales''.
 
-=== Modules and pipeline execution ===
+==== Modules and pipeline execution ====
 You write a module in order to have it do something when it is executed during the course of a pipeline run. Each module implements some of the pipeline execution methods; CellProfiler calls these as it executes. CellProfiler calls pipeline execution methods with an image set list (prepare_run) or with a workspace (all other methods). Your module can get the results of prior modules from the image set list or workspace and can add its results to the image set list or workspace.
 
 The following methods are called during the course of a run:
@@ -217,7 +217,7 @@ The following methods are called during the course of a run:
 * ''post_group:'' Called just after running each group
 * ''post_run:'' Called at the conclusion of a run
 
-==== Display during execution ====
+===== Display during execution =====
 CellProfiler uses the [http://matplotlib.sourceforge.net/ matplotlib] library for display. Matplotlib has plotting graphics patterned after those in the MATLAB language. You have three display choices in your module:
 * No display: Your module doesn't have a display window and produces no feedback.
 * Interactive display: Your module has an interactive user interface which lets the user provide input during the course of a run. [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/identifyobjectsmanually.py?r=trunk IdentifyObjectsManually] is an example of this sort of module.
@@ -249,7 +249,7 @@ You implement the display separately. CellProfiler makes it easy to create a mon
         f.subplot_imshow_labels(0, 0, workspace.display_data.labels)
         f.subplot_table(0, 1, workspace.display_data.statistics)
 
-== ''settings'' ==
+=== ''settings'' ===
 Settings store your module's parameters in the pipeline file. They tell the user interface how the parameters should be displayed and edited. They give names to your pipeline's data and link one module's inputs to another module's outputs. They complain when a user enters invalid data.
 
 You can see a full list of settings in [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/settings.py?r=trunk settings.py]. All settings have text that is displayed to the left of the setting and HTML documentation that appears in a window when the user presses the help button to the right of the setting. Almost all settings have a value which holds the parameter that's stored in the pipeline and made available inside your module.
@@ -269,10 +269,10 @@ Settings are initialized inside your module's create_settings method. Here's a s
 
 The first parameter in cps.Text is the prompt text. The second is the initial value for the setting. "doc" is the documentation for the setting.
 
-=== Setting Types ===
+==== Setting Types ====
 CellProfiler has settings that handle a number of different kinds of inputs such as numeric values, ranges, choices and yes/no questions. It also has some settings that hook into the CellProfiler data: the measurements, images and objects. Finally, it has settings whose only purpose is display or UI interaction. Here's a list:
 
-==== Simple Settings ====
+===== Simple Settings =====
 Simple settings are designed to capture values similar to Python's built-in Boolean, string and numeric types. You can use these in comparisons in your code as if they were built-ins, but you have to use the ''.value'' attribute during numeric operations. Here's an example:
 
     ...
@@ -299,7 +299,7 @@ The different types of simple settings are:
 * ''Binary:'' Represents a yes/no or True / False value, displayed as a checkbox.
 * ''Choice:'' Represents one of a set of possible choices, displayed as a drop-down choice box.
 
-====Buttons and Dividers====
+=====Buttons and Dividers=====
 You might want to do something if the user presses a button, e.g., add another image or read a file.
 * ''DoSomething: '' Displays a button that does something when the user presses it. Below is example code that displays a message box when the button is pressed:
 
@@ -325,7 +325,7 @@ The second argument to ''DoSomething'' is the function to run when the button is
 
 * ''Divider:'' Displays a vertical line between the previous and following setting.
 
-==== Additional Settings====
+===== Additional Settings=====
 
 CellProfiler has settings that give users a sophisticated and useful interface intended for specific situations. These include file choosers, color map choosers and regular expression editors:
 
@@ -341,7 +341,7 @@ CellProfiler has settings that give users a sophisticated and useful interface i
 
 * ''Colormap:'' Lets the user pick one of Matplotlib's [http://matplotlib.sourceforge.net/api/colors_api.html color maps]. The [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/convertobjectstoimage.py?r=trunk ConvertObjectsToImage] module is an example of how the Colormap setting might be used.
 
-====Settings that interact with your pipeline====
+=====Settings that interact with your pipeline=====
 Modules get their data from images, objects and/or measurements. CellProfiler has settings that supply names for images and objects and that let users choose from the names supplied by prior modules.
 
 * ''Provider settings:''These supply a name for an image or object that the module creates. The most widely used providers are the ''ImageNameProvider'' and ''ObjectNameProvider'' which provide names for the images and objects created by a module. These names will appear in the choice boxes of the appropriate subscribers. Here's an example of a module that supplies an image of all zeros to subsequent modules:
@@ -408,7 +408,7 @@ Modules get their data from images, objects and/or measurements. CellProfiler ha
                object_name, self.measurement.value)
            ...
 
-== ''workspace'' ==
+=== ''workspace'' ===
 The [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/workspace.py?r=trunk workspace] is a central location for the data needed to process an image set.
 * A module's ''run'' method gets called with the workspace for the current image set.
 * A module's ''post_group'' method gets called with the workspace for the last image set in the group.
@@ -423,7 +423,7 @@ The workspace has properties that provide access to the image set and the image 
 
 Finally, the workspace controls a module's figure window.
 
-== ''objects'' ==
+=== ''objects'' ===
 Segmentation (and other operations) group collections of pixel positions into ''objects''. CellProfiler represents this data as a two-dimensional array of integer values. The special value, "0", marks a position as being outside of any object; all pixels with the same value, other than zero, are part of the same object. This value is used in CellProfiler to represent the object; for instance, the value is used as the one-based index into the object's measurements and the value is used to identify the object as being the parent of some other object. We refer to the array as the "labels matrix" in the code.
 
 Each image set's workspace has an object set. This object set is a dictionary that links the name for an object to its representation. You can find the classes for ''ObjectSet'' and ''Objects'' [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/objects.py?r=trunk here]. You can get objects by name like this:
@@ -436,11 +436,11 @@ or you can put new ones that you make into the workspace like this:
 
 You might want to look at how objects are added in a fairly simple module like [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/filterobjects.py?r=trunk FilterObjects].
 
-=== Inside ''cellprofiler.objects'' ===
+==== Inside ''cellprofiler.objects'' ====
 You get an instance of ''cellprofiler.objects.Objects'' when you call ''get_objects'', not the labels matrix. Most often, you'll only want the labels matrix which is accessible through the "segmented" property. For instance, you might set all pixels in an image that are outside of a labeled object like this:
 
     my_objects = workspace.object_set.get_objects("my_objects")
-    pixels[my_objects.segmented == 0] = 0
+    pixels[my_objects.segmented === 0] = 0
 
 "segmented" represents the final segmentation of your image; typically, there are parts of your image that should be ignored based on the segmentation, for instance, objects partially outside of the field of view. Your segmented objects and the objects to be ignored are accessible through the "unedited_segmented" property which is a labels matrix with both unfiltered and filtered objects labeled. CellProfiler uses this to allow the unfiltered objects to compete for pixels in a secondary segmentation with the filtered objects; otherwise, the unfiltered objects would extend to cover the space taken up by the filtered objects.
 
@@ -448,17 +448,17 @@ There is a third labels matrix, "small_removed_segmented".  This is a labels mat
 
 You can access the image that was used during segmentation through the "parent_image" property. This image may have secondary properties that are useful during downstream analysis. The image mask and cropping can be used to exclude areas in other channels from consideration during measurement.
 
-== ''cpimage'' ==
+=== ''cpimage'' ===
 ''cpimage'' holds the three classes that define how images are handled in CellProfiler: ''Image'', ''ImageSet'' and ''ImageSetList''. These correspond to three levels of image hierarchy: a single image, a set of images that are processed together by one iteration of the pipeline and the list of all image sets to be run by the pipeline. A module builds the image set list during ''prepare_run'', inserts images into image sets during ''prepare_run'' and ''run'' and processes the images during ''run''.
 
-===Image===
+====Image====
 The main purpose of ''Image'' is to hold onto one image array. This array can either be a two-dimensional matrix representing a single channel of detection data or a three-dimensional multichannel or color image where the third dimension indexes the channel or color. The array can be composed of boolean, integer or floating point values. Images loaded from disk are normalized so that the detector's minimum value is a floating point zero and the maximum value is a floating point one. You can retrieve the array through the image's ''pixel_data'' attribute. You should treat the pixel_data as read-only; copy the pixel data before modifying it.
 
 ''Image'' holds additional attributes for the image:
-* ''mask'': the mask is a boolean two-dimensional array that defines a region of interest for the image. CellProfiler imaging algorithms use the mask to determine which values (mask == True) are to be process and which values (mask == False) are to be ignored. The ''has_mask'' property will be true if the image has a mask; if not, the region of interest is the whole image and the mask will be entirely True.
+* ''mask'': the mask is a boolean two-dimensional array that defines a region of interest for the image. CellProfiler imaging algorithms use the mask to determine which values (mask === True) are to be process and which values (mask === False) are to be ignored. The ''has_mask'' property will be true if the image has a mask; if not, the region of interest is the whole image and the mask will be entirely True.
 * ''crop_mask'': an image might have been cropped by having its edges trimmed away. CellProfiler saves a crop_mask that describes how this was done: the mask is True in the areas that were not cropped and False in the areas that were cropped. An algorithm might take two images and one of these images might be cropped and another might be the full, uncropped size. The algorithm can crop the full size image using the cropped image's cropping mask; you do this by calling ''crop_image_similarly'' to trim the full size image.
 * ''masking_objects'': CellProfiler can define an image's region of interest as the part of the image within some set of objects. CellProfiler will save the objects with the image when it masks - ''masking_objects'' is an instance of cellprofiler.objects.Objects in this case and the image's ''has_masking_objects'' property is True. You can get the labels for the objects directly through the image's ''labels'' property; ''labels'' will be '1' within the image's region of interest and '0' outside of it if the image was not masked with objects.
-* ''parent_image'': derived images (for example, a smoothed, cropped or masked image) will have a parent_image. This is the original image that CellProfiler processed to come up with the derived image. Images loaded from disk will not have a parent image (parent_image is None, has_parent_image == False). The image's ''file_name'' and ''path_name'' are the file and path of the image's primordial ancestor: the original parent loaded from disk.
+* ''parent_image'': derived images (for example, a smoothed, cropped or masked image) will have a parent_image. This is the original image that CellProfiler processed to come up with the derived image. Images loaded from disk will not have a parent image (parent_image is None, has_parent_image === False). The image's ''file_name'' and ''path_name'' are the file and path of the image's primordial ancestor: the original parent loaded from disk.
 
 Here's a typical example of how an image might be used to generate a derived image:
 
@@ -473,7 +473,7 @@ Here's a typical example of how an image might be used to generate a derived ima
         std_img[mask] = (pixel_data[mask] - mean) / std   # pixels in the ROI
     std_image = cpi.Image(pixel_data, parent_image = img) # The parent's mask becomes the new image's mask
 
-===ImageSet===
+====ImageSet====
 CellProfiler keeps your images in an ''ImageSet'' as it executes your pipeline. You can fetch an image from the image set like this:
 
     image_name = self.orig_image_name.value       # my module's image name subscriber
@@ -492,7 +492,7 @@ You can put an image into the image set like this:
 
 Each image set has a dictionary of metadata keys and values: ImageSet.keys. You can use this dictionary to find the image sets that match your metadata values. For instance, one module might load images that have "Plate" and "Well" metadata and another module might load per-plate illumination correction images that only have "Plate" metadata. You can match the illumination correction images with the corresponding regular images by matching the "Plate" metadata values (you may want to use the LoadData module instead, which lets you explicitly specify which images should be loaded for each image set).
 
-====ImageSetProvider====
+======ImageSetProvider======
 Behind the scenes, ''ImageSet'' uses ''ImageProvider''s. These are promises of images - for images that are loaded from disk or are calculated from aggregates, the ImageProvider doesn't actually have an image until the first time that someone asks for the image. You can use an ''ImageProvider'' to efficiently supply the same image to every image set in a group:
 
     def prepare_group(self, pipeline, image_set_list, grouping, image_numbers):
@@ -504,14 +504,14 @@ Behind the scenes, ''ImageSet'' uses ''ImageProvider''s. These are promises of i
 
 Typically, you'll use the ''VanillaImageProvider'' if you use one at all. This is just a plain-vanilla image provider that holds an already-created image. You can look at [https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/loadimages.py loadimages.py] and [https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/makeprojection.py makeprojection.py] for more complex examples.
 
-===ImageSetList===
+====ImageSetList====
 The ''ImageSetList'' holds the ''ImageSet''s for a run. The ''ImageSetList'' is saved when you create a batch file and is restored when the batch file is run. CellProfiler your module's dictionary in the image set list; this dictionary is saved and restored as well.
 
 The image set list operates in one of two modes: by image set index or by key. The first module in your pipeline controls the image set list's mode: if it asks for an image set by image set index, then subsequent image sets are matched by index, if it asks for an image set by key, then subsequent image sets are matched by key. You can call ImageSetList.get_image_set to either create a new image set or retrieve an existing image set by either key or image set index. If you use a key, you pass in a key/value dictionary and ImageSetList will find the image set that has the same values for your keys.
 
 Most modules make little or no use of image set lists; typically the image set list is used behind the scenes by CellProfiler and modules use the image set that's in the workspace.
 
-== ''measurements''==
+=== ''measurements''===
 CellProfiler saves measurements made on images and objects in the ''Measurements'' structure which is accessible through the workspace. ''Measurements'' organizes measurements by object name, feature and image set. Image measurements are stored using the special object name, "Image" (cellprofiler.measurements.IMAGE is the symbolic name) and there are methods for saving and retrieving image measurements and object measurements. Each measurement is named by a measurement name; the measurement name should describe the measurement, for instance, "Intensity_MeanIntensity_GFP" is the feature name for the mean intensity measurement taken on the GFP channel.
 
 Most modules only save measurements. You can use the ''add_image_measurement'' method to record an image-wide measurement made on the current image set. For instance:
@@ -532,7 +532,7 @@ You can use the ''add_measurement'' method to record object measurements for the
     i,j = np.mgrid[labels.shape[0], labels.shape[1]]
     i_center, j_center = centers_of_labels(labels)
     assert isinstance(i_center, np.array)              # make sure that we're storing an array
-    assert tuple(i_center.shape) == (np.max(labels),)  # make sure it's 1-d and has measurement per label
+    assert tuple(i_center.shape) === (np.max(labels),)  # make sure it's 1-d and has measurement per label
     measurement_name = "Location_Center_Y"
     workspace.measurements.add_measurement(objects_name, measurement_name, i_center)
 
@@ -547,7 +547,7 @@ Some modules use measurements made by prior modules. You can get the image and o
     speckles_per_object = workspace.measurements.get_current_measurement(objects_name, scount)
     fraction_of_speckles = speckles_per_object.astype(float) / float(total_speckles)
 
-===Hierarchy of feature names===
+====Hierarchy of feature names====
 CellProfiler has a standardized nomenclature for features; this helps out in the GUI and helps organize measurements during analysis. A measurement name has several parts, some of which may not be present. By convention, the parts are separated by the underbar ("_") character.
 * ''Category:'' This is the general category of the measurement; it might indicate the module or general use of the measurement. Examples are "Metadata", "Intensity" and "Location"
 * ''Feature:'' This names the algorithm or method that was used to make the measurement. Examples are "MeanIntensity" for the "Intensity" category, "Well" for the "Metadata" category and "Center_X" for the "Location" category.
@@ -557,16 +557,16 @@ CellProfiler has a standardized nomenclature for features; this helps out in the
 
 Modules define the categories, feature names, objects, images and scales using the methods, "get_categories", "get_measurements", "get_measurement_images", "get_measurement_objects" and "get_measurement_scales". Modules also define the measurements they output using "get_measurement_columns". A module must report each measurement it makes using "get_measurement_columns". It should report each measurement it makes using the other methods in order to let the user select those measurements in the user interface. The [https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/measuretexture.py measuretexture.py] module is a good example of a module that defines these methods.
 
-=Error Handling =
+== Error Handling ==
 
 Coming soon.
 
-= Displaying Results =
+== Displaying Results ==
 
 Coming soon.
 
-= Debugging Hints =
-==Tests==
+== Debugging Hints ==
+===Tests===
 CellProfiler comes with an extensive suite of unit tests. These tests can be run using [http://somethingaboutorange.com/mrl/projects/nose/0.11.3/ Nose]. You can install Nose using Python's [http://pypi.python.org/pypi/setuptools easy_install] (from Linux):
 
     sudo python -m easy_install nose
@@ -594,7 +594,7 @@ We use [http://www.wingware.com Wing] as our Python IDE for developing CellProfi
 
 For WingIDE, you can easily install [https://bitbucket.org/stj/pep8panel/wiki/Home this PEP8 integration panel]
 
-= Distributing your module =
+== Distributing your module ==
 
 The release version of CellProfiler scans its "plugins" directory for modules when it starts. You can set the directory that CellProfiler uses in the preferences dialog (File/Preferences in the menu, "CellProfiler plugins directory" in the dialog). You can also set the plugins directory from the command line with the --plugins-directory switch:
 
