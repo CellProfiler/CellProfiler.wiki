@@ -1,3 +1,5 @@
+We have provided a module template which illustrates the basic structure that is described below: [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/plugins/imagetemplate.py imagetemplate.py]
+
 CellProfiler splits internal data into two broad categories: 
 * '''Pipeline data:''' Data that does not change from run to run, i.e., the modules in your pipeline and their settings. 
 * '''Workspace data:''' Workspace data is data that is saved during the course of your run, e.g., images, objects and measurements.
