@@ -57,6 +57,7 @@ Add this to ~/.bash_profile (or something that will add to your PATH)
  PATH="~/gcc_paths:${PATH}"
  export PATH
  pip install -e 'svn+http://pylibtiff.googlecode.com/svn/trunk#egg=pylibtiff'
+Not that SaveImages will not work correctly on the mac without pylibtiff; you need to set LD_LIBRARY_PATH to include it.
  pip install -f http://downloads.sourceforge.net/project/mysql-python/mysql-python/1.2.3/MySQL-python-1.2.3.tar.gz MySQL
 
 Note that Ray had to do the following to build mysql: [[Building MySQL for the Mac]]<br>
