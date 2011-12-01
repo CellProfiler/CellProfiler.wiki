@@ -395,15 +395,15 @@ Ref. user request [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p6130
 * Decided not to display the module number to the left of the module in the pipeline view.
 '''When to implement:''' Implemented by Ray in ''more-navigable-subscribers'' branch
 
-==== '''Problem:''' Re-use of image/object names ====
+==== '''Problem:''' Re-use of image names ====
 User ostensibly do this to save memory. This is not a big deal, except in test mode, when things break down.
-'''Plan:'''  Better handling of re-use of image/object names in pipeline. Do one of the following
+'''Plan:'''  Better handling of re-use of image names in pipeline. Do one of the following
 # (a) Warning to reuse names, (b) deprecate reusing names (possibly indefinitely), (c) fix the test mode bug above
 # (a) Error to reuse names (b) make pipeline.load() fix up old pipelines that reuse names
 * Decided to NOT error/warn and assume the user knows what they are doing.
-* However, the root cause of memory issues should be dealt with. Images/objects should be cleared when their last subscriber is done (except in test mode), allowing us to dispense with ConserveMemory
+* However, the root cause of memory issues should be dealt with. Images should be cleared when their last subscriber is done (except in test mode), allowing us to dispense with ConserveMemory
 * If test mode causes weirdness, that's OK.
-'''When to implement:''' Won't fix.
+* Note that objects currently throw an error if the name is re-used, so it's probably best to make image/object behavior consistent. 
 
 ==== '''Problem:''' Automatically generate a document that can be used to produce publication-ready figures or hand to a collaborator as a ready-made pipeline tutorial====
 * '''Plan:''' Generate a nicely typeset document that describes the pipeline (one section per module), including the images from one cycle as examples.
