@@ -22,10 +22,10 @@ If you are missing development files for the GTK toolkit, you can compile and in
 
 Several options are available to be set on make invocation, by overriding one or more of the following variables:
 <pre>
-PREFIX="/path/to/installation/destination"
-TMPDIR="/path/to/temporary/compile/files"
-SRCDIR="/path/to/downloaded/source/files"
-CELLPROFILER_CO_ARGS="-r[revision]"
+ PREFIX="/path/to/installation/destination"
+ TMPDIR="/path/to/temporary/compile/files"
+ SRCDIR="/path/to/downloaded/source/files"
+ CELLPROFILER_CO_ARGS="-r[revision]"
 </pre>
 So a rather complete example that requires about 2GB of temporary storage in "/tmp/$USER" would be the following:
 
