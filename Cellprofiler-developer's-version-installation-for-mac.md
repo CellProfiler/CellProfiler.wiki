@@ -4,7 +4,7 @@ Download [http://subversion.apache.org/ Subversion] and check out the CellProfil
 Some of CellProfiler's dependencies will not work on 64-bit python; you need to install Python 2.6.x or 2.7.x 32bit (even if you have a 64 bit processor).
 If you want, you can remove any old python installations with these commands: (from here [http://stackoverflow.com/questions/3819449/how-to-uninstall-python-2-7-on-a-mac-os-x-10-6-4])
 
-<tt>sudo rm -rf /Library/Frameworks/Python.framework/Versions/2.7</br>
+<tt>sudo rm -rf /Library/Frameworks/Python.framework/Versions/2.7<br>
  sudo rm -rf "/Applications/Python 2.7"<br>
  sudo rm /usr/local/bin/python<br></tt>
 
