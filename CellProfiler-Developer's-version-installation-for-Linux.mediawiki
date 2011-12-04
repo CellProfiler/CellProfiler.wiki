@@ -9,16 +9,14 @@ Note that with CellProfiler 2, there is no need for a separate CPCluster anymore
 These instructions will compile and install CellProfiler into a specific directory. If you are looking for an installation on your Linux desktop computer, you might prefer the instructions in the next section.
 
 To fully automatically download, compile and install all prerequisites from scratch, you can use the supplied "Makefile.CP2" from CellProfiler Subversion. It will install almost all prerequisites that are not to be expected in Linux Standard Base installation, except for Java. Start with creating an empty build directory and fetching the Makefile.CP2 alone:
-
-  svn export https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/Makefile.CP2
+<tt>svn export https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/Makefile.CP2</tt>
 
 In the most simple case, the following invocation will download all required packages to this directory, and compile and install CellProfiler 2 trunk version into the directory specified with PREFIX:
 
-  make -f Makefile.CP2 PREFIX="${HOME}/usr/cp2"
+<tt>make -f Makefile.CP2 PREFIX="${HOME}/usr/cp2"</tt>
 
 If you are missing development files for the GTK toolkit, you can compile and install GTK with the same Makefile.CP2 by explicitly specifying the "gtk" target:
-
-  make -f Makefile.CP2 PREFIX="${HOME}/usr/cp2" gtk all
+<tt>make -f Makefile.CP2 PREFIX="${HOME}/usr/cp2" gtk all</tt>
 
 Several options are available to be set on make invocation, by overriding one or more of the following variables:
 <tt> PREFIX="/path/to/installation/destination"<br>
@@ -27,19 +25,19 @@ Several options are available to be set on make invocation, by overriding one or
  CELLPROFILER_CO_ARGS="-r[revision]"</tt><br>
 So a rather complete example that requires about 2GB of temporary storage in "/tmp/$USER" would be the following:
 
-  make -f Makefile.CP2 PREFIX="${HOME}/usr/cp2" TMPDIR="/tmp/$USER" CELLPROFILER_CO_ARGS="-rHEAD" gtk all
+<tt>make -f Makefile.CP2 PREFIX="${HOME}/usr/cp2" TMPDIR="/tmp/$USER" CELLPROFILER_CO_ARGS="-rHEAD" gtk all</tt>
 
-After installation, you will want to export the paths to CellProfiler, its library dependencies, and to Java in your environment. For an installation PREFIX="${HOME}/usr/cp2", the following should be entered into your shells startup scripts (i.e. into $HOME/.bashrc):
-
-  # python-2.5 and other CP2 prerequisites
-  export  PATH="$HOME/usr/cp2/bin:${PATH}"
-  export  LD_LIBRARY_PATH="$HOME/usr/cp2/lib:$HOME/usr/cp2/lib/mysql:$HOME/usr/cp2/lib64:${LD_LIBRARY_PATH}"
-  export  PYTHONPATH="$HOME/usr/cp2/lib/python2.5/site-packages:${PYTHONPATH}"
-  # OpenJDK 1.6 for 64bit (this will depend on your Java installation!)
-  export  JAVA_HOME="/usr/lib/jvm/java-6-openjdk"
-  export  PATH="$JAVA_HOME/bin:${PATH}"
-  export  LD_LIBRARY_PATH="${JAVA_HOME}/jre/lib/amd64:${JAVA_HOME}/jre/lib/amd64/server:${LD_LIBRARY_PATH}"
-
+After installation, you will want to export the paths to CellProfiler, its library dependencies, and to Java in your environment. For an installation PREFIX="${HOME}/usr/cp2", the following should be entered into your shells startup scripts (i.e. into $HOME/.bashrc):<br>
+<tt>
+  # python-2.5 and other CP2 prerequisites<br>
+  export  PATH="$HOME/usr/cp2/bin:${PATH}"<br>
+  export  LD_LIBRARY_PATH="$HOME/usr/cp2/lib:$HOME/usr/cp2/lib/mysql:$HOME/usr/cp2/lib64:${LD_LIBRARY_PATH}"<br>
+  export  PYTHONPATH="$HOME/usr/cp2/lib/python2.5/site-packages:${PYTHONPATH}"<br>
+  # OpenJDK 1.6 for 64bit (this will depend on your Java installation!)<br>
+  export  JAVA_HOME="/usr/lib/jvm/java-6-openjdk"<br>
+  export  PATH="$JAVA_HOME/bin:${PATH}"<br>
+  export  LD_LIBRARY_PATH="${JAVA_HOME}/jre/lib/amd64:${JAVA_HOME}/jre/lib/amd64/server:${LD_LIBRARY_PATH}"<br>
+</tt>
 You can then start CellProfiler by invoking python in the PREFIX directory:
 
   cd "$HOME/usr/cp2/CellProfiler/"
