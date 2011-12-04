@@ -8,7 +8,7 @@ Note that with CellProfiler 2, there is no need for a separate CPCluster anymore
 
 These instructions will compile and install CellProfiler into a specific directory. If you are looking for an installation on your Linux desktop computer, you might prefer the instructions in the next section.
 
-To fully automatically download, compile and install all prerequisites from scratch, you can use the supplied "Makefile.CP2" from CellProfiler Subversion. It will install almost all prerequisites that are not to be expected in Linux Standard Base installation, except for Java. Start with creating an empty build directory and fetching the Makefile.CP2 alone:
+To fully automatically download, compile and install all prerequisites from scratch, you can use the supplied "Makefile.CP2" from CellProfiler Subversion. It will install almost all prerequisites that are not to be expected in Linux Standard Base installation, except for Java. Start with creating an empty build directory and fetching the Makefile.CP2 alone:<br>
 <tt>svn export https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/Makefile.CP2</tt>
 
 In the most simple case, the following invocation will download all required packages to this directory, and compile and install CellProfiler 2 trunk version into the directory specified with PREFIX:
@@ -27,7 +27,8 @@ So a rather complete example that requires about 2GB of temporary storage in "/t
 
 <tt>make -f Makefile.CP2 PREFIX="${HOME}/usr/cp2" TMPDIR="/tmp/$USER" CELLPROFILER_CO_ARGS="-rHEAD" gtk all</tt>
 
-After installation, you will want to export the paths to CellProfiler, its library dependencies, and to Java in your environment. For an installation PREFIX="${HOME}/usr/cp2", the following should be entered into your shells startup scripts (i.e. into $HOME/.bashrc):<br>
+After installation, you will want to export the paths to CellProfiler, its library dependencies, and to Java in your environment. For an installation PREFIX="${HOME}/usr/cp2", the following should be entered into your shells startup scripts (i.e. into $HOME/.bashrc):
+
 <tt>
   # python-2.5 and other CP2 prerequisites<br>
   export  PATH="$HOME/usr/cp2/bin:${PATH}"<br>
@@ -38,14 +39,16 @@ After installation, you will want to export the paths to CellProfiler, its libra
   export  PATH="$JAVA_HOME/bin:${PATH}"<br>
   export  LD_LIBRARY_PATH="${JAVA_HOME}/jre/lib/amd64:${JAVA_HOME}/jre/lib/amd64/server:${LD_LIBRARY_PATH}"<br>
 </tt>
+
 You can then start CellProfiler by invoking python in the PREFIX directory:
 
-  cd "$HOME/usr/cp2/CellProfiler/"
-  python CellProfiler.py
+<tt>cd "$HOME/usr/cp2/CellProfiler/"<br>
+  python CellProfiler.py<br>
+</tt>
 
 Ilastik (www.ilastik.org) is a pixel-based classifier that is integrated into CellProfiler through the ClassifyPixels module. You can run Ilastik itself using the following command line:
 
-  python -m ilastik.ilastikMain
+<tt>python -m ilastik.ilastikMain</tt>
 
 == Option 2: Install all the individual libraries and dependencies ==
 CellProfiler 2.0 requires that you install the following:
@@ -63,45 +66,59 @@ This is one user's log of getting CP running on Ubuntu 9.10 (note that much of s
 1 - Install Ubuntu 9.10 Karmic amd64
 <br> 2 - Change /etc/apt/sources.list (see below) (must use sudo to change)
 <br> 3 - Now, update the packages from sources:
-       $ sudo aptitude update
+
+<tt>$ sudo aptitude update</tt>
+
 4 - Update the system:
-       $ sudo aptitude dist-upgrade
+
+<tt>$ sudo aptitude dist-upgrade</tt>
+
 <br> 5 - Install C/C++ and make packages:
-       $ sudo aptitude install build-essential
+
+<tt>$ sudo aptitude install build-essential</tt>
+
 <br> 6 - Install svn client:
-       $ sudo aptitude install subversion
+
+<tt>$ sudo aptitude install subversion</tt>
+
 <br> 7 - Get CellProfiler:
-       $ svn co https://svnrepos.broadinstitute.org/CellProfiler/trunk/CellProfiler/ <CellProfiler path location>/CellProfiler
+
+<tt>$ svn co https://svnrepos.broadinstitute.org/CellProfiler/trunk/CellProfiler/ <CellProfiler path location>/CellProfiler</tt>
+
 <br> 8 - Install and configure Java:
-       $ sudo aptitude install java-package sun-java6-bin sun-java6-demo sun-java6-fonts sun-java6-jdk sun-java6-jre sun-java6-plugin sun-java6-source
-       $ sudo echo "JAVA_HOME="/usr/lib/jvm/java-6-sun"" >> /etc/environment
-       $ sudo echo "LD_LIBRARY_PATH=/usr/lib/jvm/java-6-sun/jre/lib/amd64/server" >> /etc/bash.bashrc
-       $ sudo echo "export LD_LIBRARY_PATH" >> /etc/bash.bashrc
+
+<tt>$ sudo aptitude install java-package sun-java6-bin sun-java6-demo sun-java6-fonts sun-java6-jdk sun-java6-jre sun-java6-plugin sun-java6-source<br>
+       $ sudo echo "JAVA_HOME="/usr/lib/jvm/java-6-sun"" >> /etc/environment<br>
+       $ sudo echo "LD_LIBRARY_PATH=/usr/lib/jvm/java-6-sun/jre/lib/amd64/server" >> /etc/bash.bashrc<br>
+       $ sudo echo "export LD_LIBRARY_PATH" >> /etc/bash.bashrc<br></tt>
+
 <br> 9 - Install Cython, numpy, scipy, setuptools, numeric, matplotlib, wxgtk, decorator, mysql, nose and development librarys for Python 
-       $ sudo aptitude install cython python-numpy python-scipy python-setuptools python-numeric python-matplotlib python-wxgtk2.8 python-decorator python-mysqldb python-nose python-dev
+
+<tt>$ sudo aptitude install cython python-numpy python-scipy python-setuptools python-numeric python-matplotlib python-wxgtk2.8 python-decorator python-mysqldb python-nose python-dev</tt>
+
 <br> 10 - Restart system
 <br> 11 - Running CellProfiler:
-        $ cd <CellProfiler path location>/CellProfiler
-        $ python CellProfiler.py
+<tt>$ cd <CellProfiler path location>/CellProfiler<br>
+        $ python CellProfiler.py<br>
   
-  ==========================================
-  == /etc/apt/sources.list 
-  ==========================================
-  deb http://archive.ubuntu.com/ubuntu/ karmic main restricted
-  deb-src http://archive.ubuntu.com/ubuntu/ karmic restricted main multiverse universe
-  deb http://archive.ubuntu.com/ubuntu/ karmic-updates main restricted
-  deb-src http://archive.ubuntu.com/ubuntu/ karmic-updates restricted main multiverse universe
-  deb http://archive.ubuntu.com/ubuntu/ karmic universe
-  deb http://archive.ubuntu.com/ubuntu/ karmic-updates universe
-  deb http://archive.ubuntu.com/ubuntu/ karmic multiverse
-  deb http://archive.ubuntu.com/ubuntu/ karmic-updates multiverse
-  deb http://archive.canonical.com/ubuntu karmic partner
-  deb-src http://archive.canonical.com/ubuntu karmic partner
-  deb http://archive.ubuntu.com/ubuntu/ karmic-security main restricted
-  deb-src http://archive.ubuntu.com/ubuntu/ karmic-security restricted main multiverse universe
-  deb http://archive.ubuntu.com/ubuntu/ karmic-security universe
-  deb http://archive.ubuntu.com/ubuntu/ karmic-security multiverse
-
+  ==========================================<br>
+  == /etc/apt/sources.list <br>
+  ==========================================<br>
+  deb http://archive.ubuntu.com/ubuntu/ karmic main restricted<br>
+  deb-src http://archive.ubuntu.com/ubuntu/ karmic restricted main multiverse universe<br>
+  deb http://archive.ubuntu.com/ubuntu/ karmic-updates main restricted<br>
+  deb-src http://archive.ubuntu.com/ubuntu/ karmic-updates restricted main multiverse universe<br>
+  deb http://archive.ubuntu.com/ubuntu/ karmic universe<br>
+  deb http://archive.ubuntu.com/ubuntu/ karmic-updates universe<br>
+  deb http://archive.ubuntu.com/ubuntu/ karmic multiverse<br>
+  deb http://archive.ubuntu.com/ubuntu/ karmic-updates multiverse<br>
+  deb http://archive.canonical.com/ubuntu karmic partner<br>
+  deb-src http://archive.canonical.com/ubuntu karmic partner<br>
+  deb http://archive.ubuntu.com/ubuntu/ karmic-security main restricted<br>
+  deb-src http://archive.ubuntu.com/ubuntu/ karmic-security restricted main multiverse universe<br>
+  deb http://archive.ubuntu.com/ubuntu/ karmic-security universe<br>
+  deb http://archive.ubuntu.com/ubuntu/ karmic-security multiverse<br>
+</tt>
 == Potential Pitfalls ==
 
 The supplied Makefile for CP2 prerequisites tries to check for many known error conditions upon invocation. However, compilation on Unix is a complex thing, and certain errors can occur. Here is a list of potential pitfalls and a workaround (if known):
