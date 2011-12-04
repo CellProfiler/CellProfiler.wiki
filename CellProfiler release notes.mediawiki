@@ -4,7 +4,7 @@
 * We keep a listing of [http://cellprofiler.org/forum/viewtopic.php?f=14&t=806&p=3221 unimplemented modules/data tools vs. CellProfiler 1.0]
 
 = Version 10977 released on 2011-03-03 =
-We have released a new version of CellProfiler. This release includes numerous small improvements and bug fixes (details [[Fixes_by_version#Bugs_fixed_in_release_r10997 | here]]).
+We have released a new version of CellProfiler. This release includes numerous small improvements and bug fixes (details [[Fixes-by-version#wiki-Bugs_fixed_in_version_10977_released_on_20110303 | here]]).
 
 Highlights:
 * Worm toolbox - New modules in CellProfiler representing prepublication work in our group, analyzing images of C. elegans
@@ -27,17 +27,17 @@ Details:
 * CellProfiler uses [http://loci.wisc.edu/software/bio-formats Bioformats] version 4.2 to load and save many file formats; this is a stable, heavily-tested version.
 * CellProfiler can run ImageJ macros on the Macintosh
 * Plugins support: Write your own module for CellProfiler
-* Many bug fixes (see [[Fixes_by_version]]).
+* Many bug fixes (see [[Fixes_by_version#wiki-Bugs_fixed_in_version_10415_released_on_20100820]]).
 
 = Version 10211 released on 2010-07-16=
 * Memory leaks in UI dialogs fixed (particularly EditObjectsManually).
-* Many bug fixes (see [[Fixes_by_version]]).
+* Many bug fixes (see [[Fixes-by-version#wiki-Bugs_fixed_in_version_10211|here]]).
 * Known bug: IMG-543 If Excel has LoadData’s text file open, LoadData’s setting check fails. CellProfiler might not operate correctly if a .csv file used by LoadData is being used by Excel or some other program simultaneously due to file sharing issues.
 
 Thank you to everyone that sent us feedback and bug reports!
 
 = Version 9978 (beta) released on 2010-05-20=
-* Many bug fixes (see [[Fixes_by_version]]).
+* Many bug fixes (see [[Fixes-by-version#wiki-Bugs_fixed_in_version_9978_3rd_Beta]]).
 * Very preliminary support for ImageJ plugins (currently Windows only)
 
 = Version 9777 (beta) released on 2010-04-12 =
@@ -51,7 +51,7 @@ Thank you to everyone that sent us feedback and bug reports!
 * Orientation screen on startup
 * Bug fixes
 * Complete rewrite in python.
-* Many new features: See [http://cellprofiler.org/wiki/index.php/New_features_in_CP_2.0 here]
+* Many new features: See [https://github.com/CellProfiler/CellProfiler/wiki here]
 * Limitations: The 32-bit Windows release may run out of memory when run on large images, pipelines that use many images simultaneously or pipelines that open many module display windows. We've taken steps to plug memory leaks and reduce the amount of memory that module display windows take up.  However, if memory issues still occur, Windows users should use the ConserveMemory module to delete intermediate images, should only keep the windows that they need open and should consider resizing very large images before processing with their pipeline. Alternately, users with 64-bit machines may use our new 64-bit beta Windows release (r9777) which will help with some of the memory issues.
 
 = Version 9717 released on 2010-04-02=
