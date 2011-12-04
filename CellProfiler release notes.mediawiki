@@ -27,7 +27,7 @@ Details:
 * CellProfiler uses [http://loci.wisc.edu/software/bio-formats Bioformats] version 4.2 to load and save many file formats; this is a stable, heavily-tested version.
 * CellProfiler can run ImageJ macros on the Macintosh
 * Plugins support: Write your own module for CellProfiler
-* Many bug fixes (see [[Fixes_by_version#wiki-Bugs_fixed_in_version_10415_released_on_20100820]]).
+* Many bug fixes (see [[Fixes_by_version#wiki-Bugs_fixed_in_version_10415_released_on_20100820|here]]).
 
 = Version 10211 released on 2010-07-16=
 * Memory leaks in UI dialogs fixed (particularly EditObjectsManually).
@@ -37,7 +37,7 @@ Details:
 Thank you to everyone that sent us feedback and bug reports!
 
 = Version 9978 (beta) released on 2010-05-20=
-* Many bug fixes (see [[Fixes-by-version#wiki-Bugs_fixed_in_version_9978_3rd_Beta]]).
+* Many bug fixes (see [[Fixes-by-version#wiki-Bugs_fixed_in_version_9978_3rd_Beta|here]]).
 * Very preliminary support for ImageJ plugins (currently Windows only)
 
 = Version 9777 (beta) released on 2010-04-12 =
