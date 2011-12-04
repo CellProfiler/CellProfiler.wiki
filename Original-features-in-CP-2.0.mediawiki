@@ -74,6 +74,6 @@ all user-defined object measurements, or as separate tables, one for each object
 <li><i>SQLite support:</i> Data can be exported in SQLite, a 
 self-contained database format. Users can create their own local databases and 
 no longer need access to a separate database server. Because CellProfiler 
-Analyst also supports SQLite, any user can access CellProfiler Analyst's
+Analyst also supports SQLite, any user can access CellProfiler Analyst's 
 suite of data exploration and machine-leaning tools.</li>
 </ul>
