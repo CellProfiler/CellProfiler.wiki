@@ -21,12 +21,12 @@ If you are missing development files for the GTK toolkit, you can compile and in
   make -f Makefile.CP2 PREFIX="${HOME}/usr/cp2" gtk all
 
 Several options are available to be set on make invocation, by overriding one or more of the following variables:
-<pre>
+<code>
  PREFIX="/path/to/installation/destination"
  TMPDIR="/path/to/temporary/compile/files"
  SRCDIR="/path/to/downloaded/source/files"
  CELLPROFILER_CO_ARGS="-r[revision]"
-</pre>
+</code>
 So a rather complete example that requires about 2GB of temporary storage in "/tmp/$USER" would be the following:
 
   make -f Makefile.CP2 PREFIX="${HOME}/usr/cp2" TMPDIR="/tmp/$USER" CELLPROFILER_CO_ARGS="-rHEAD" gtk all
