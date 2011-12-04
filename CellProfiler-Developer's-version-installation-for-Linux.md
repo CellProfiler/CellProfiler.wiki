@@ -22,7 +22,9 @@ If you are missing development files for the GTK toolkit, you can compile and in
 
 Several options are available to be set on make invocation, by overriding one or more of the following variables:
 <tt> PREFIX="/path/to/installation/destination"<br>
+
  TMPDIR="/path/to/temporary/compile/files"<br>
+
  SRCDIR="/path/to/downloaded/source/files"<br>
  CELLPROFILER_CO_ARGS="-r[revision]"</tt><br>
 <pre> PREFIX="/path/to/installation/destination"<br>
