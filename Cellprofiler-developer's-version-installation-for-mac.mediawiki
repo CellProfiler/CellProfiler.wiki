@@ -85,20 +85,28 @@ Note that Ray had to do the following to build mysql: [[Building MySQL for the M
 
 '''For matplotlib, we need to fix an issue with Tkinter.'''
 Matplotlib looks for a revision number and errors.  David changed the Revision # manually in the Tkinter.py file:
- python
- import Tkinter
- Tkinter.__version__
+
+<tt>
+ python<br>
+ import Tkinter<br>
+ Tkinter.__version__</tt>
+
 The revision should say something like  "$Revision: 73770 $", however it probably says simply "$Revision$".
 Find the Tkinter,py file with
- help(Tkinter)
+
+<tt>help(Tkinter)</tt>
+
 and then change the Tkinter.py line with the Revision # to something like that above 
 
- HDF5_DIR=/usr/local/HDF5-universal pip install h5py
+<tt> HDF5_DIR=/usr/local/HDF5-universal pip install h5py</tt>
+
 or if this doesn't work, try
- HDF5_DIR=/usr/local/HDF5-universal python setup.py
+
+<tt> HDF5_DIR=/usr/local/HDF5-universal python setup.py</tt>
 
 and finally, last package!!
- pip install -f http://pypi.python.org/packages/source/s/scikits.learn/scikits.learn-0.8.tar.gz scikits.learn
+
+<tt> pip install -f http://pypi.python.org/packages/source/s/scikits.learn/scikits.learn-0.8.tar.gz scikits.learn</tt>
 
 '''Now you need to run the makefile.'''
 #Create a file called Makefile in some temp directory and paste in the code from the [[Media:makefile.rtf | Makefile]]. Run 'sudo make' from that temp directory.
