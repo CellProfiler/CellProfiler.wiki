@@ -30,45 +30,58 @@ sh setuptools-0.6c11-py2.7.egg<br>
 #* mv python python_vanilla
 #* mv pythonw python 
 #* Activate you virtualenv with 
- source activate
+
+<tt>source activate</tt>
+
 # Install wx [http://downloads.sourceforge.net/wxpython/wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg]
 copy wxredirect.pth to VENV27/lib/python2.7/site-packages/
 
 wxredirect.pth file contents should be: import site; site.addsitedir('/usr/local/lib/wxPython-2.9.1.1/lib/python2.7/')
 # Install pip
- easy_install pip
+
+<tt> easy_install pip</tt>
+
 (note: David had to use sudo /usr/bin/easy_install-2.6 pip)
 # Install the rest of the libraries
- sudo pip install Cython==0.12.1
- pip install Decorator
- pip install nose
- pip install numpy
- pip install scipy
 
+<tt> sudo pip install Cython==0.12.1<br>
+ pip install Decorator<br>
+ pip install nose<br>
+ pip install numpy<br>
+ pip install scipy<br>
+</tt>
 '''For scipy, add links to use gcc-4.0, instead of gcc-4.2''' (or higher) http://www.scipy.org/Installing_SciPy/Mac_OS_X
 
- mkdir ~/gcc_paths
- cd gcc_paths
- ln -s /usr/bin/g++-4.0 g++
- ln -s /usr/bin/g++-4.0 c++
+<tt> mkdir ~/gcc_paths<br>
+ cd gcc_paths<br>
+ ln -s /usr/bin/g++-4.0 g++<br>
+ ln -s /usr/bin/g++-4.0 c++</tt>
 
 OR do the following:
 Set:
- CC = gcc-4.0
- CXX = g++-4.0
 
+<tt>
+ CC = gcc-4.0<br>
+ CXX = g++-4.0<br>
+</tt>
 Add this to ~/.bash_profile (or something that will add to your PATH)
- # Add gcc paths for SciPy (http://www.scipy.org/Installing_SciPy/Mac_OS_X)
- PATH="~/gcc_paths:${PATH}"
- export PATH
- pip install -e 'svn+http://pylibtiff.googlecode.com/svn/trunk#egg=pylibtiff'
+
+<tt>
+ # Add gcc paths for SciPy (http://www.scipy.org/Installing_SciPy/Mac_OS_X)<br>
+ PATH="~/gcc_paths:${PATH}"<br>
+ export PATH<br>
+ pip install -e 'svn+http://pylibtiff.googlecode.com/svn/trunk#egg=pylibtiff'</tt>
+
 Note that to get SaveImages to work correctly on mac, you need to edit the LD_LIBRARY_PATH to find pylibtiff.
- pip install -f http://downloads.sourceforge.net/project/mysql-python/mysql-python/1.2.3/MySQL-python-1.2.3.tar.gz MySQL
+
+<tt> pip install -f http://downloads.sourceforge.net/project/mysql-python/mysql-python/1.2.3/MySQL-python-1.2.3.tar.gz MySQL</tt>
 
 Note that Ray had to do the following to build mysql: [[Building MySQL for the Mac]]<br>
 
- pip install -f http://dist.repoze.org/ -U PIL
- pip install -f http://downloads.sourceforge.net/project/matplotlib/matplotlib/matplotlib-0.99.1/matplotlib-0.99.1.2.tar.gz matplotlib
+<tt>
+ pip install -f http://dist.repoze.org/ -U PIL<br>
+ pip install -f http://downloads.sourceforge.net/project/matplotlib/matplotlib/matplotlib-0.99.1/matplotlib-0.99.1.2.tar.gz matplotlib<br>
+</tt>
 
 '''For matplotlib, we need to fix an issue with Tkinter.'''
 Matplotlib looks for a revision number and errors.  David changed the Revision # manually in the Tkinter.py file:
