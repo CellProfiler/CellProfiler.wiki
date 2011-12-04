@@ -3,9 +3,11 @@ Download [http://subversion.apache.org/ Subversion] and check out the CellProfil
 ==Downloading Python-2.7 32 bit==
 Some of CellProfiler's dependencies will not work on 64-bit python; you need to install Python 2.6.x or 2.7.x 32bit (even if you have a 64 bit processor).
 If you want, you can remove any old python installations with these commands: (from here [http://stackoverflow.com/questions/3819449/how-to-uninstall-python-2-7-on-a-mac-os-x-10-6-4])
- sudo rm -rf /Library/Frameworks/Python.framework/Versions/2.7
- sudo rm -rf "/Applications/Python 2.7"
- sudo rm /usr/local/bin/python
+
+<tt>sudo rm -rf /Library/Frameworks/Python.framework/Versions/2.7</br>
+ sudo rm -rf "/Applications/Python 2.7"<br>
+ sudo rm /usr/local/bin/python<br></tt>
+
 From [http://python.org/download/ here], choose the 32-bit installer (some dependencies, like wx, may not work with 64-bit yet).  This is the one you want : "Python 2.7.2 Mac OS X 64-bit/32-bit x86-64/i386 Installer (for Mac OS X 10.6 and 10.7)". You may get a postflight error, but python has installed OK.
 
 ==Installing XCode 3.2.2==
@@ -14,13 +16,16 @@ From [http://python.org/download/ here], choose the 32-bit installer (some depen
 #* or use the employee self service app and download and install XCode 3.2.x (This didn't work for me, even after a reboot. --[[User:Dlogan|Dlogan]] 18:29, 22 July 2011 (UTC))
 #* XCode 3.4 WILL NOT WORK
 #** Note: My MBP machine came with XCode 4 installed ([[User:Dlogan|Dlogan]] 17:08, 22 July 2011 (UTC)).  I had to uninstall it with this:
- sudo /Developer/Library/uninstall-devtools --mode=all
+
+<tt>sudo /Developer/Library/uninstall-devtools --mode=all</tt>
 
 ==Downloading CellProfiler's libraries and dependencies==
 ===Using a virtualenv/pip===
 # If you don't have easy_install, do the following: 
- curl -O http://cellprofiler.org/linked_files/CP_VENV_files/setuptools-0.6c11-py2.7.egg
- sh setuptools-0.6c11-py2.7.egg
+<tt>
+curl -O http://cellprofiler.org/linked_files/CP_VENV_files/setuptools-0.6c11-py2.7.egg <br>
+sh setuptools-0.6c11-py2.7.egg<br>
+</tt>
 # Download the files here (https://github.com/gldnspud/virtualenv-pythonw-osx) and run the script to create pythonw in your ~/venv/bin
 #* mv python python_vanilla
 #* mv pythonw python 
