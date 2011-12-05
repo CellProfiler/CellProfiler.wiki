@@ -136,7 +136,7 @@ Measurements are made on objects to obtain the value for a feature.
     constraint foreign key fk_blob_measurement_object (object_id) references object(object_id) on delete cascade);<br>
 </tt>
 == Relationship table ==
-The relationship table records a relationship between two objects. The feature_id gives the feature that describes the relationship between the two objects.
+The relationship table records a relationship between two objects. The feature_id gives the feature that describes the relationship between the two objects.<br>
 <tt>
   create table relationship (<br>
     feature_id integer not null,<br>
@@ -210,6 +210,7 @@ A view that gives you the relationships between objects.
       and m_primary_object_id.feature_id = -11<br>
       and m_secondary_object_id.feature_id = -12<br>
 </tt>
+
 = Usage examples =
 
 And now, find the average integrated intensity per well of all nuclei with an area under 100 in the analysis, 12345:
@@ -225,6 +226,7 @@ And now, find the average integrated intensity per well of all nuclei with an ar
   and analysis_id = 12345<br>
   group by plate_name, well_name;<br>
 </tt>
+
 == Proposed standard features ==
 
 It would be great if the database were populated with a number of features with hardcoded feature_ids so that queries and views could skip the join to the features table. Here's a list:
