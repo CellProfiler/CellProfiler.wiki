@@ -73,7 +73,7 @@ Then follow these instructions and run the pip commands. (note: some commands re
 Check the virtualenv for correct libraries and universality (see [[#Checking_the_distribution]], below).
 
 You may want to make pythonw the default python in the virtualenv.
-afraser had to do this:
+afraser had to do this:<br>
 <tt>
  mv VENV254/bin/python VENV254/bin/python_vanilla<br>
  mv VENV254/bin/pythonw VENV254/bin/python<br>
