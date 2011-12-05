@@ -1,5 +1,3 @@
-For 64-bit setup, see [[Mac_64bit_CP]]
-
 = Prereqs =
 
 
@@ -8,27 +6,33 @@ There is a [[Makefile for Virtual Environment]] that runs all the commands to th
 
 This is the easiest way to get all the non-python libraries installed, even if you decide to use a different version of Python.
 
-'''Alternatively''' you may follow the instructions here: [[CP Library Prereqs]] and then set up the Virtual Env as follows:
-  easy_install virtualenv  # if not installed
-  virtualenv --no-site-packages CellProfilerVirtualenv
-  cd CellProfilerVirtualenv
-  source bin/activate
+'''Alternatively''' you may follow the instructions here: [[CP Library Prereqs]] and then set up the Virtual Env as follows:<br>
+<tt>
+  easy_install virtualenv  # if not installed<br>
+  virtualenv --no-site-packages CellProfilerVirtualenv<br>
+  cd CellProfilerVirtualenv<br>
+  source bin/activate<br>
+</tt>
 
 * Next, open the virtual environment makefile (VENV254/lib/python2.5/config/Makefile), and set the following:
- CC = gcc-4.0
- CXX = g++-4.0
+<tt>
+ CC = gcc-4.0<br>
+ CXX = g++-4.0<br>
+</tt>
 * run this command in your new virtualenv directory to activate this new virtualenv:
  source bin/activate
 
 == Make sure virtualenv's python default to building universal ==
 (This is only important if you're going to be distributing universal binaries for Mac)
 
-Check CellProfilerVirtualenv/lib/python2.5/config/Makefile.  The following variables should look something like this (the important parts are the "-arch" flags, and the /Developer/SDKs/MacOSX10.4u.sdk bits)
- BASECFLAGS=     -arch i386 -arch ppc -isysroot /Developer/SDKs/MacOSX10.4u.sdk  -fno-strict-aliasing -no-cpp-precomp -mno-fused-madd -fno-common -dynamic
- LDFLAGS=        -arch i386 -arch ppc -isysroot /Developer/SDKs/MacOSX10.4u.sdk -g
- UNIVERSALSDK=/Developer/SDKs/MacOSX10.4u.sdk
- CONFIG_ARGS=    '-C' '--enable-framework' '--enable-universalsdk=/Developer/SDKs/MacOSX10.4u.sdk' 'LDFLAGS=-g ' 'OPT=-g -O3 '
- MACOSX_DEPLOYMENT_TARGET=10.3
+Check CellProfilerVirtualenv/lib/python2.5/config/Makefile.  The following variables should look something like this (the important parts are the "-arch" flags, and the /Developer/SDKs/MacOSX10.4u.sdk bits)<br>
+<tt>
+ BASECFLAGS=     -arch i386 -arch ppc -isysroot /Developer/SDKs/MacOSX10.4u.sdk  -fno-strict-aliasing -no-cpp-precomp -mno-fused-madd -fno-common -dynamic<br>
+ LDFLAGS=        -arch i386 -arch ppc -isysroot /Developer/SDKs/MacOSX10.4u.sdk -g<br>
+ UNIVERSALSDK=/Developer/SDKs/MacOSX10.4u.sdk<br>
+ CONFIG_ARGS=    '-C' '--enable-framework' '--enable-universalsdk=/Developer/SDKs/MacOSX10.4u.sdk' 'LDFLAGS=-g ' 'OPT=-g -O3 '<br>
+ MACOSX_DEPLOYMENT_TARGET=10.3<br>
+</tt>
 
 It may be necessary to edit the Makefile to use gcc-4.0 explicitly if you have gcc-4.0 and gcc-4.2 installed.
 
@@ -48,28 +52,32 @@ Make sure you've activated the new Virtual Environment
  source VENV254/bin/activate
 
 Then follow these instructions and run the pip commands. (note: some commands required sudo for me since they installed some files outside of the venv --[[User:Afraser|Afraser]] 22:17, 29 January 2011 (UTC))
- sudo pip install Cython==0.12.1
- pip install Decorator
- sudo pip install nose
- sudo pip install -e 'svn+http://svn.scipy.org/svn/numpy/tags/1.4.1#egg=numpy'
- pip install -e 'svn+http://svn.scipy.org/svn/scipy/tags/0.8.0rc3#egg=scipy'
- pip install -e 'svn+http://pylibtiff.googlecode.com/svn/trunk#egg=pylibtiff'
- pip install -f http://downloads.sourceforge.net/project/mysql-python/mysql-python/1.2.3/MySQL-python-1.2.3.tar.gz MySQL
- sudo pip install -f http://dist.repoze.org/ -U PIL
- pip install -f http://downloads.sourceforge.net/project/matplotlib/matplotlib/matplotlib-0.99.1/matplotlib-0.99.1.2.tar.gz matplotlib
- #
- # install pythonw, if you can't run a simple wx example in the virtualenv, e.g. http://wiki.wxpython.org/Simple%20wx.Notebook%20Example
- # http://github.com/gldnspud/virtualenv-pythonw-osx
+<tt>
+ sudo pip install Cython==0.12.1<br>
+ pip install Decorator<br>
+ sudo pip install nose<br>
+ sudo pip install -e 'svn+http://svn.scipy.org/svn/numpy/tags/1.4.1#egg=numpy'<br>
+ pip install -e 'svn+http://svn.scipy.org/svn/scipy/tags/0.8.0rc3#egg=scipy'<br>
+ pip install -e 'svn+http://pylibtiff.googlecode.com/svn/trunk#egg=pylibtiff'<br>
+ pip install -f http://downloads.sourceforge.net/project/mysql-python/mysql-python/1.2.3/MySQL-python-1.2.3.tar.gz MySQL<br>
+ sudo pip install -f http://dist.repoze.org/ -U PIL<br>
+ pip install -f http://downloads.sourceforge.net/project/matplotlib/matplotlib/matplotlib-0.99.1/matplotlib-0.99.1.2.tar.gz matplotlib<br>
+ #<br>
+ # install pythonw, if you can't run a simple wx example in the virtualenv, e.g. http://wiki.wxpython.org/Simple%20wx.Notebook%20Example<br>
+ # http://github.com/gldnspud/virtualenv-pythonw-osx<br>
+<br>
+ # Install scikits.learn if you want to use SVM classifier in CPA <br>
+ pip install -f http://pypi.python.org/packages/source/s/scikits.learn/scikits.learn-0.8.tar.gz scikits.learn<br>
+</tt>
 
- # Install scikits.learn if you want to use SVM classifier in CPA 
- pip install -f http://pypi.python.org/packages/source/s/scikits.learn/scikits.learn-0.8.tar.gz scikits.learn
-  
 Check the virtualenv for correct libraries and universality (see [[#Checking_the_distribution]], below).
 
 You may want to make pythonw the default python in the virtualenv.
 afraser had to do this:
- mv VENV254/bin/python VENV254/bin/python_vanilla
- mv VENV254/bin/pythonw VENV254/bin/python
+<tt>
+ mv VENV254/bin/python VENV254/bin/python_vanilla<br>
+ mv VENV254/bin/pythonw VENV254/bin/python<br>
+</tt>
 
 At this point, you should be able to check out and run CellProfiler in the virtualenv.
 
@@ -80,8 +88,10 @@ Then
   pip install py2app
 
 After that, you can run
-  python CellProfiler.py # to build the extensions
-  python setup.py py2app
+<tt>
+  python CellProfiler.py # to build the extensions<br>
+  python setup.py py2app<br>
+</tt>
 
 Note:
 *if py2app 0.5.2 fails in build_app.py when calling copy_file(), comment out lines 778-790  (from <tt>if os.path.exists(os.path.join(sys.prefix, ".Python")):</tt> to <tt>else:</tt> and indent <tt>self.copy_file(sys.executable, execdst)</tt> in the else clause. --[[User:Afraser|Afraser]] 19:58, 5 January 2011 (UTC)
@@ -92,13 +102,18 @@ All of the following commands must be executed within trunk/CellProfiler/dist/
 Remove all x86_64 entries from the universal .so files:
   find . -name \*.so | xargs -n 1 -I % lipo % -remove x86_64 -output %
 Check that you have used the correct universal libraries by running
-  cd dist
-  find . -name \*.o -o -name \*.so | xargs file
-everything should look like this:
-  .../Contents/Resources/lib/python2.5/lib-dynload/zlib.so:                         Mach-O universal binary with 2 architectures
-  .../Contents/Resources/lib/python2.5/lib-dynload/zlib.so (for architecture i386):	Mach-O bundle i386
-  .../Contents/Resources/lib/python2.5/lib-dynload/zlib.so (for architecture ppc):	Mach-O bundle ppc
-not like this:
+<tt>
+  cd dist<br>
+  find . -name \*.o -o -name \*.so | xargs file<br>
+</tt>
+
+everything should look like this:<br>
+<tt>
+  .../Contents/Resources/lib/python2.5/lib-dynload/zlib.so:                         Mach-O universal binary with 2 architectures<br>
+  .../Contents/Resources/lib/python2.5/lib-dynload/zlib.so (for architecture i386):	Mach-O bundle i386<br>
+  .../Contents/Resources/lib/python2.5/lib-dynload/zlib.so (for architecture ppc):	Mach-O bundle ppc<br>
+</tt>
+not like this:<br>
   .../Contents/Resources/lib/python2.5/scipy/ndimage/_nd_image.so:                  Mach-O bundle i386
 A command that will fail if these are bad is:
     ! find . -name \*.o -o -name \*.so | xargs file | grep -v "for architecture" | grep -v 'binary with [234] architectures'
@@ -137,5 +152,4 @@ Then grab the latest version of h5py from [http://code.google.com/p/h5py/downloa
   python setup.py test
   python setup.py install
 
-   
 You may need to add "arch -arch i386" before the python calls, above.
