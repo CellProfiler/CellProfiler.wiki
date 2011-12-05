@@ -39,7 +39,6 @@ The developer community contributes to a [[CellProfiler Roadmap|Roadmap]] for fu
 *[[CellProfiler Developer's version installation for Linux]]<br>
 *[[CellProfiler Developer's version installation for Mac]]<br>
 *[[CellProfiler Developer's version installation for PC]]<br>
-*[[Mac_64bit_CP]] documents our progress in moving towards a 64-bit CP on Mac OS<br>
 *Installation instructions for compiled versions of CellProfiler are available at [http://www.cellprofiler.org www.cellprofiler.org].
 
 = Creating/retrieving executables =
