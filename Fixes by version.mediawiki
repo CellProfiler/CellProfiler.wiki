@@ -129,12 +129,128 @@ The following fixes may result in different measurement values than produced by 
 
 == Bugs fixed in version 10211 ==
 
-<br>* Fix measureobjectintensity to work with scipy 0.8, 
-<br>* IMG-896 - prepend ./ when creating batch files in some cases
-<br>* img-974 - added guiding image + tests. imshow_labels applies the color map explicitly
-<br>* Fix: IMG-982 PlateViewer Error upon launching another instance
-<br>* derobotify main panel, add splitter window between modules & file browser IMG-741 IMG-952<br>* img-906 - Added "Mask" option + tests* img-906 - handle masking in makeprojection / minimum properly + tests<br>* img-978 - Fixed input/output subfolders + regression tests<br>* img-978 - Fixed input/output subfolders + regression tests<br>* img-971 - handle totally masked objects in MeasureObjectIntensity + regression test<br>* img-970 - handle missing values + regression test<br>* img-897: Removed notice in help re: manual cropping not implemented.
-<br>* Fixed the high colorbar slider tooltip (IMG-950)<br>* img-961 - Handle bad sizes in identify modules, measureneurons, overlayoutlines + tests for displaydataonimage<br>* img-961 - Handle bad sizes in maskobjects and relateobjects<br>* img-961 - Fix broken build<br>* img-961 - updates to some modules to handle label size / image size conflicts<br>* img-836 - Made identifyobjectsingrid yield measurements for all objects, but missing ones have no labels and have location_center_{x,y} = NaN. Also some hacking to try to save the image dimensions, see IMG-961<br>* img-945 - don't get results / prevents warnings<br>* img-677 - Implemented movie frame grouping in LoadImages. Compile win64 using distutil compiler choice. Refresh module view on text control edit and don't update GUI if numerically equal.<br>* img-826,IMG-949: Changed Test mode warnings to validate_module_warnings<br>* img-949,IMG-957: Added validate_module_warnings<br>* img-957: Initialize rescaling option properly for new pipelines<br>* img-949 - Added validate_module_warnings in cpmodule which should throw an exception if the user should be warned + associated display infrastructure. IMG-937 - fixed in order to test IMG-949<br>* img-922 - fixed tests<br>* img-922 - scaling added to erode / dilate/ open / close / bothat / tophat + tests<br>* img-907 - override image provider's release_memory method to prevent warning message<br>* img-957: Yet another bug that slipped past<br>* img-957: Removed defunct tests + corrected error in upgrade_settings (causing build failure)<br>* img-957: Keep settings values for tests<br>* img-957: Removed rescaling option, with warning to user<br>* img-735 ShowDataOnImage works as a datatool.<br>* img-956 - fall back to absolute path for help image directories<br>* img-743: Added link to tutorials page from welcome screen<br>* img-946 fix.<br>* img-948,IMG-680: Added help for menu bar items<br>* img-947: Changed ImageNameSubscriber to OutlineNameSubscriber for relabeled primary objects
+* Fix measureobjectintensity to work with scipy 0.8, 
+* IMG-896 - prepend ./ when creating batch files in some cases
+* img-974 - added guiding image + tests. imshow_labels applies the color map explicitly
+* Fix: IMG-982 PlateViewer Error upon launching another instance
+* derobotify main panel, add splitter window between modules & file browser IMG-741 IMG-952
+* img-906 - Added "Mask" option + tests* img-906 - handle masking in makeprojection / minimum properly + tests
+* img-978 - Fixed input/output subfolders + regression tests
+* img-978 - Fixed input/output subfolders + regression tests
+* img-971 - handle totally masked objects in MeasureObjectIntensity + regression test
+* img-970 - handle missing values + regression test
+* img-897: Removed notice in help re: manual cropping not implemented.
+* Fixed the high colorbar slider tooltip (IMG-950)
+* img-961 - Handle bad sizes in identify modules, measureneurons, overlayoutlines + tests for displaydataonimage
+* img-961 - Handle bad sizes in maskobjects and relateobjects
+* img-961 - Fix broken build
+* img-961 - updates to some modules to handle label size / image size conflicts
+* img-836 - Made identifyobjectsingrid yield measurements for all objects, but missing ones have no labels and have location_center_{x,y} = NaN. Also some hacking to try to save the image dimensions, see IMG-961
+* img-945 - don't get results / prevents warnings
+* img-677 - Implemented movie frame grouping in LoadImages. Compile win64 using distutil compiler choice. Refresh module view on text control edit and don't update GUI if numerically equal.
+* img-826,IMG-949: Changed Test mode warnings to validate_module_warnings
+* img-949,IMG-957: Added validate_module_warnings
+* img-957: Initialize rescaling option properly for new pipelines
+* img-949 - Added validate_module_warnings in cpmodule which should throw an exception if the user should be warned + associated display infrastructure. IMG-937 - fixed in order to test IMG-949
+* img-922 - fixed tests
+* img-922 - scaling added to erode / dilate/ open / close / bothat / tophat + tests
+* img-907 - override image provider's release_memory method to prevent warning message
+* img-957: Yet another bug that slipped past
+* img-957: Removed defunct tests + corrected error in upgrade_settings (causing build failure)
+* img-957: Keep settings values for tests
+* img-957: Removed rescaling option, with warning to user
+* img-735 ShowDataOnImage works as a datatool.
+* img-956 - fall back to absolute path for help image directories
+* img-743: Added link to tutorials page from welcome screen
+* img-946 fix.
+* img-948,IMG-680: Added help for menu bar items
+* img-947: Changed ImageNameSubscriber to OutlineNameSubscriber for relabeled primary objects
 
 == Bugs fixed in version 9978 (3rd Beta) ==
-<br>* img-41	Propagate as an alternative to watershed in IdentifyPrimAutomatic<br>* img-68	ShowPlateMapData: Local-to-remote pathname mapping option<br>* img-173	allow user to rename/renumber files with additional params<br>* img-214	Should LoadImages automatically be placed at the beginning of the pipeline when people startup CellProfiler?<br>* img-257	TrackObjects: Add counts for number of unique objects that appeared/dissappeared for a given frame<br>* img-275	RunMultiplePipelines<br>* img-403	bus error when loading old pipeline<br>* img-426	Remove period from end of settings<br>* img-468	Bypassing flagged images<br>* img-588	DisplayDataOnImage: select number of decimal places shown<br>* img-637	weird error on cluster- urlretrieve<br>* img-639	"TrackObjects: If saving color-coded image, save the image only, not the entire figure window (EOM)"<br>* img-651	Show Pixel Data should stay on when selected<br>* img-680	Convert to CP 2.0: Restart<br>* img-681	Problems re: drag and drop modules below end of module list<br>* img-697	Metadata can't be a number if used for grouping<br>* img-702	Replacement of period and ampersand for I/O specification<br>* img-727	Preferences: Add option for change outline colors for color-blind people<br>* img-728	"Upon CP 2.0 release, add it to BioFormats' list of software using it"<br>* img-744	ExampleGridImages pipeline doesn't display all info on image<br>* img-770	Lazy load of icons<br>* img-783	Relpath: Fails due to path case sensivity<br>* img-790	"MemoryError in Test Mode, with limited numbers of figures displayed"<br>* img-792	Close all windows<br>* img-818	Move CP1.0 TODO's to JIRA<br>* img-819	Fix slashes in manual image generation<br>* img-823	Mismatches in grouping should put up helpful dialog<br>* img-824	"If Java isn't found, display a dialog"<br>* img-826	Display dismissable warning when first starting Test mode that ExportToDB/ExprtToSpreadsheet will not produce output (EOM)<br>* img-833	Flex files crash<br>* img-834	Auto-check for updates not working<br>* img-836	ExportToSpreadsheet truncating rows<br>* img-838	Nikon TIF format not read by CP<br>* img-839	Add Cellomics .c01 images to supported files<br>* img-840	ExportToDatabase datatool doesn't work<br>* img-844	ExportToDatabase output broken<br>* img-846	Archive of completed work as of December 2008: CP<br>* img-847	Module view remains disabled after canceling run<br>* img-850	"CPCluster, BatchProfiler: Problems with path names with spaces"<br>* img-852	"Enable ""Smooth to average"" in more modules"<br>* img-856	DisplayHistogram: Permit user to specify bins<br>* img-857	32-bit image handling<br>* img-859	Display warning if no write permission/not enough space for write<br>* img-861	ExpandOrShrinkObjs: Fails to fill in hole in Example pipeline<br>* img-862	Make CP export data in FCS format (flow cytometry data format) (EOM)<br>* img-863	"ImageMath, CalculateMath should be standardized"<br>* img-870	Use -r bsub switch in BatchProfiler to resubmit bad jobs<br>* img-872	IdentifyPrimaryObjects: Integration of blob detection code<br>* img-873	"Upon module error during analysis run, indicate graphically which module has the error"<br>* img-874	Make sure spawned images/tools aren't overwritten on subsequent cycles<br>* img-880	Datatools should not show module notes<br>* img-881	Can't choose intensity measurement in displayscatterplot<br>* img-882	LoadSingleImage: No measurements generated in pipeline if used as the only input module.<br>* img-883	Bioformats error upon opening tifs- but tifs still open (somehow?)<br>* img-884	Settings are blank after double-clicking module in module list<br>* img-885	"""Multiple SLF4J bindings"" warning on CP startup"<br>* img-887	ExportToSpreadsheet exports Experiment even if CalculateStatistics module does not exist<br>* img-888	"CalculateMath: Add ""None"" to operations so user can mutiply a measurement by a constant"<br>* img-891	IdentifyObjsInGrid: Index out of range error<br>* img-892	ExportToDatabase: Export metadata columns to SQLite db<br>* img-893	Document LoadSingleImage behavior if used singly (EOM)<br>* img-896	Check slashes in output modules for DirectoryPath<br>* img-897	Crop: Implement cropping with mouse<br>* img-898	ExportToDatabase: Errors on export if special characters in path<br>* img-899	CPCluster: No module named decorator<br>* img-901	Help link is broken<br>* img-905	Impement conditional image cycle skipping in analysis run<br>* img-906	MakeProjection: Doesn't actually make a projection<br>* img-908	libtiff is not found<br>* img-909	Clicking in settings area causes unintended scroll<br>* img-911	Include the position number within a group as a measurement<br>* img-912	FilterObjects: Filtered obj outlines not saved properly<br>* img-913	Test Mode startup slow (for long pipelines)<br>* img-915	ExportToDatabase: Error with CREATE statement in SQLite using truncated column header<br>* img-919	export to db duplicating math columns<br>* img-920	ExportToDatabase: Exporting thumbnails not yet working<br>* img-923	CalculateImageOverlap: Failed on calculation of F-factor if true positive pixels count = 0<br>* img-924	"""Debug in pdb..."" hangs"<br>* img-925	ExportToDatabase error - Column X cannot be null<br>* img-927	Settings not shown upon clicking<br>* img-928	Images in Help broken on Mac compilation (EOM)<br>* img-929	ExportToDatabase with multiple object tables has wrong Per_Object table name in properties file<br>* img-931	"LoadImages: If ""Text that these images have in common..."" is empty, pipeline is still able to run"<br>* img-935	Do not default ExportToDatabase to separate Per_Object tables<br>* img-942	BatchProfiler error - stops after 10 modules?<br>* img-943	SaveImages fails on grayscale image when scaled<br>* img-947	IdentifySecondary: Filtered obj outlines not saved properly
+* img-41	Propagate as an alternative to watershed in IdentifyPrimAutomatic
+* img-68	ShowPlateMapData: Local-to-remote pathname mapping option
+* img-173	allow user to rename/renumber files with additional params
+* img-214	Should LoadImages automatically be placed at the beginning of the pipeline when people startup CellProfiler?
+* img-257	TrackObjects: Add counts for number of unique objects that appeared/dissappeared for a given frame
+* img-275	RunMultiplePipelines
+* img-403	bus error when loading old pipeline
+* img-426	Remove period from end of settings
+* img-468	Bypassing flagged images
+* img-588	DisplayDataOnImage: select number of decimal places shown
+* img-637	weird error on cluster- urlretrieve
+* img-639	"TrackObjects: If saving color-coded image, save the image only, not the entire figure window (EOM)"
+* img-651	Show Pixel Data should stay on when selected
+* img-680	Convert to CP 2.0: Restart
+* img-681	Problems re: drag and drop modules below end of module list
+* img-697	Metadata can't be a number if used for grouping
+* img-702	Replacement of period and ampersand for I/O specification
+* img-727	Preferences: Add option for change outline colors for color-blind people
+* img-728	"Upon CP 2.0 release, add it to BioFormats' list of software using it"
+* img-744	ExampleGridImages pipeline doesn't display all info on image
+* img-770	Lazy load of icons
+* img-783	Relpath: Fails due to path case sensivity
+* img-790	"MemoryError in Test Mode, with limited numbers of figures displayed"
+* img-792	Close all windows
+* img-818	Move CP1.0 TODO's to JIRA
+* img-819	Fix slashes in manual image generation
+* img-823	Mismatches in grouping should put up helpful dialog
+* img-824	"If Java isn't found, display a dialog"
+* img-826	Display dismissable warning when first starting Test mode that ExportToDB/ExprtToSpreadsheet will not produce output (EOM)
+* img-833	Flex files crash
+* img-834	Auto-check for updates not working
+* img-836	ExportToSpreadsheet truncating rows
+* img-838	Nikon TIF format not read by CP
+* img-839	Add Cellomics .c01 images to supported files
+* img-840	ExportToDatabase datatool doesn't work
+* img-844	ExportToDatabase output broken
+* img-846	Archive of completed work as of December 2008: CP
+* img-847	Module view remains disabled after canceling run
+* img-850	"CPCluster, BatchProfiler: Problems with path names with spaces"
+* img-852	"Enable ""Smooth to average"" in more modules"
+* img-856	DisplayHistogram: Permit user to specify bins
+* img-857	32-bit image handling
+* img-859	Display warning if no write permission/not enough space for write
+* img-861	ExpandOrShrinkObjs: Fails to fill in hole in Example pipeline
+* img-862	Make CP export data in FCS format (flow cytometry data format) (EOM)
+* img-863	"ImageMath, CalculateMath should be standardized"
+* img-870	Use -r bsub switch in BatchProfiler to resubmit bad jobs
+* img-872	IdentifyPrimaryObjects: Integration of blob detection code
+* img-873	"Upon module error during analysis run, indicate graphically which module has the error"
+* img-874	Make sure spawned images/tools aren't overwritten on subsequent cycles
+* img-880	Datatools should not show module notes
+* img-881	Can't choose intensity measurement in displayscatterplot
+* img-882	LoadSingleImage: No measurements generated in pipeline if used as the only input module.
+* img-883	Bioformats error upon opening tifs- but tifs still open (somehow?)
+* img-884	Settings are blank after double-clicking module in module list
+* img-885	"""Multiple SLF4J bindings"" warning on CP startup"
+* img-887	ExportToSpreadsheet exports Experiment even if CalculateStatistics module does not exist
+* img-888	"CalculateMath: Add ""None"" to operations so user can mutiply a measurement by a constant"
+* img-891	IdentifyObjsInGrid: Index out of range error
+* img-892	ExportToDatabase: Export metadata columns to SQLite db
+* img-893	Document LoadSingleImage behavior if used singly (EOM)
+* img-896	Check slashes in output modules for DirectoryPath
+* img-897	Crop: Implement cropping with mouse
+* img-898	ExportToDatabase: Errors on export if special characters in path
+* img-899	CPCluster: No module named decorator
+* img-901	Help link is broken
+* img-905	Impement conditional image cycle skipping in analysis run
+* img-906	MakeProjection: Doesn't actually make a projection
+* img-908	libtiff is not found
+* img-909	Clicking in settings area causes unintended scroll
+* img-911	Include the position number within a group as a measurement
+* img-912	FilterObjects: Filtered obj outlines not saved properly
+* img-913	Test Mode startup slow (for long pipelines)
+* img-915	ExportToDatabase: Error with CREATE statement in SQLite using truncated column header
+* img-919	export to db duplicating math columns
+* img-920	ExportToDatabase: Exporting thumbnails not yet working
+* img-923	CalculateImageOverlap: Failed on calculation of F-factor if true positive pixels count = 0
+* img-924	"""Debug in pdb..."" hangs"
+* img-925	ExportToDatabase error - Column X cannot be null
+* img-927	Settings not shown upon clicking
+* img-928	Images in Help broken on Mac compilation (EOM)
+* img-929	ExportToDatabase with multiple object tables has wrong Per_Object table name in properties file
+* img-931	"LoadImages: If ""Text that these images have in common..."" is empty, pipeline is still able to run"
+* img-935	Do not default ExportToDatabase to separate Per_Object tables
+* img-942	BatchProfiler error - stops after 10 modules?
+* img-943	SaveImages fails on grayscale image when scaled
+* img-947	IdentifySecondary: Filtered obj outlines not saved properly
