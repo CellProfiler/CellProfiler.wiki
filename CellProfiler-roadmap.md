@@ -88,8 +88,7 @@ For Imaging Platform members, see also the [http://dev.broadinstitute.org/imagin
 * '''Plan:'''
 ** Change the data output format to an on-disk store
 *** We decided to continue to support output files (both HDF5 and MAT) since the overhead is low.
-*** '''To decide:''' HDF5 vs. sqlite vs. <strike>Matlab</strike> vs. ImageRail/SDCubes vs. ?
-**** Mark: SciLab/Octave? (ref. user suggestion [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5528 here])
+*** '''To decide:''' HDF5 vs. sqlite vs. <strike>Matlab</strike> vs. ImageRail/SDCubes vs. SciLab/Octave? (ref. user suggestion via Mark [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5528 here])
 *** '''Decided: 2011_11_22:'''
 **** Stay with current HDF5 based format, with index+data arrays.
 **** If ISAC standard comes up with something better, we can move to that.  Lee will stay involved in the ISAC process.
