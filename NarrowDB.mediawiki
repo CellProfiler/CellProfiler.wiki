@@ -126,101 +126,105 @@ Measurements are made on objects to obtain the value for a feature.
   create index idx_string_measurement_fv on string_measurement (feature_id, value);<br>
 </tt>
 === Blob_measurement table ===
-  create table blob_measurement (
-    feature_id integer not null,
-    object_id integer not null,
-    value blob,
-    constraint primary key pk_blob_measurement (feature_id, object_id),
-    constraint foreign key fk_blob_measurement_feature (feature_id) references feature(feature_id) on delete cascade,
-    constraint foreign key fk_blob_measurement_object (object_id) references object(object_id) on delete cascade);
-
+<tt>
+  create table blob_measurement (<br>
+    feature_id integer not null,<br>
+    object_id integer not null,<br>
+    value blob,<br>
+    constraint primary key pk_blob_measurement (feature_id, object_id),<br>
+    constraint foreign key fk_blob_measurement_feature (feature_id) references feature(feature_id) on delete cascade,<br>
+    constraint foreign key fk_blob_measurement_object (object_id) references object(object_id) on delete cascade);<br>
+</tt>
 == Relationship table ==
 The relationship table records a relationship between two objects. The feature_id gives the feature that describes the relationship between the two objects.
-
-  create table relationship (
-    feature_id integer not null,
-    object1_id integer not null,
-    object2_id integer not null,
-    constraint primary key pk_relationship (feature_id, object1_id, object2_id),
-    constraint foreign key fk_relationship_object1 (object1_id) references object (object_id) on delete cascade,
-    constraint foreign key fk_relationship_object2 (object2_id) references object (object_id) on delete cascade);
-
+<tt>
+  create table relationship (<br>
+    feature_id integer not null,<br>
+    object1_id integer not null,<br>
+    object2_id integer not null,<br>
+    constraint primary key pk_relationship (feature_id, object1_id, object2_id),<br>
+    constraint foreign key fk_relationship_object1 (object1_id) references object (object_id) on delete cascade,<br>
+    constraint foreign key fk_relationship_object2 (object2_id) references object (object_id) on delete cascade);<br>
+</tt>
 = Views =
 
 Here are some useful possible views:
 
 A view that can be used to retrieve object_ids and their integer measurement values by feature name.
-
-  create view v_integer_measurement as
-  select f.name as feature_name, m.object_id as object_id, m.value as value
-  from features f
-  natural join integer_measurement m;
-
+<tt>
+  create view v_integer_measurement as<br>
+  select f.name as feature_name, m.object_id as object_id, m.value as value<br>
+  from features f<br>
+  natural join integer_measurement m;<br>
+</tt>
 (and similarly for string and float)
 
 A view that can be used to retrieve objects by their object_name (e.g. "Nuclei").
-
-  create view v_object_name as
-  select m_name.object_id as object_id, m_name.value as object_name
-  from string_measurements m_name
-  where m_name.feature_id = -2;
+<tt>
+  create view v_object_name as<br>
+  select m_name.object_id as object_id, m_name.value as object_name<br>
+  from string_measurements m_name<br>
+  where m_name.feature_id = -2;<br>
+</tt>
 
 A view to retrieve the images for a particular channel.
-
-  create view v_image_name as
-  select m_name.object_id as object_id, m_name.value as image_name
-  from string_measurements m_name
-  where m_name.feature_id = -1;
-
+<tt>
+  create view v_image_name as<br>
+  select m_name.object_id as object_id, m_name.value as image_name<br>
+  from string_measurements m_name<br>
+  where m_name.feature_id = -1;<br>
+</tt>
 A view that gives you the analysis_id, plate, well and site name for a cell (and assumes that your experiment's location hierarchy is organized that way).
 
-  create view v_plate_location as
-  select m_analysis.value as analysis_id,
-         m_analysis.object_id as plate_id, pm_name.value as plate_name, 
-         m_plate.object_id as well_id, wm_name.value as well_name,
-         m_well.object_id as site_id, sm_name.value as site_name,
-         m_site.object_id as object_id
-  from integer_measurement m_site
-  join integer_measurement m_well on m_well.object_id = m_site.value
-  join integer_measurement m_plate on m_plate.object_id = m_well.value
-  join integer_measurement m_analysis on m_analysis.object_id = m_plate.value
-  join pm_name on pm_name.object_id = m_plate.value
-  join wm_name on wm_name.object_id = m_well.value
-  where m_site.feature_id = -3
-  and sm_name.feature_id = -7
-  and m_well.feature_id = -4
-  and sw_name.feature_id = -8
-  and m_plate.feature_id = -5
-  and sm_plate.feature_id = -9
-  and m_analysis.feature_id = -6
+<tt>
+  create view v_plate_location as<br>
+  select m_analysis.value as analysis_id,<br>
+         m_analysis.object_id as plate_id, pm_name.value as plate_name, <br>
+         m_plate.object_id as well_id, wm_name.value as well_name,<br>
+         m_well.object_id as site_id, sm_name.value as site_name,<br>
+         m_site.object_id as object_id<br>
+  from integer_measurement m_site<br>
+  join integer_measurement m_well on m_well.object_id = m_site.value<br>
+  join integer_measurement m_plate on m_plate.object_id = m_well.value<br>
+  join integer_measurement m_analysis on m_analysis.object_id = m_plate.value<br>
+  join pm_name on pm_name.object_id = m_plate.value<br>
+  join wm_name on wm_name.object_id = m_well.value<br>
+  where m_site.feature_id = -3<br>
+  and sm_name.feature_id = -7<br>
+  and m_well.feature_id = -4<br>
+  and sw_name.feature_id = -8<br>
+  and m_plate.feature_id = -5<br>
+  and sm_plate.feature_id = -9<br>
+  and m_analysis.feature_id = -6<br>
+</tt>
 
 A view that gives you the relationships between objects.
-
-  create view v_relationship as
-  select m_relationship_type.value as relationship_type, m_primary_object_id.object_id as relationship_id, 
-         m_primary_object_id.value as primary_object_id, m_secondary_object_id.value as secondary_object_id
-    from string_measurement m_relationship_type
-    natural join integer_measurement m_primary_object_id
-    natural join integer_measurement m_secondary_object_id
-    where m_relationship_type.feature_id = -10
-      and m_primary_object_id.feature_id = -11
-      and m_secondary_object_id.feature_id = -12
-
+<tt>
+  create view v_relationship as<br>
+  select m_relationship_type.value as relationship_type, m_primary_object_id.object_id as relationship_id, <br>
+         m_primary_object_id.value as primary_object_id, m_secondary_object_id.value as secondary_object_id<br>
+    from string_measurement m_relationship_type<br>
+    natural join integer_measurement m_primary_object_id<br>
+    natural join integer_measurement m_secondary_object_id<br>
+    where m_relationship_type.feature_id = -10<br>
+      and m_primary_object_id.feature_id = -11<br>
+      and m_secondary_object_id.feature_id = -12<br>
+</tt>
 = Usage examples =
 
 And now, find the average integrated intensity per well of all nuclei with an area under 100 in the analysis, 12345:
-
-  select plate_name, well_name, mean(m_intensity.value)
-  from v_plate_location 
-  natural join v_objects_name
-  natural join v_float_measurement m_intensity
-  natural join v_float_measurement m_area
-  where m_intensity.feature_name = "Intensity_IntegratedIntensity"
-  and m_area.feature_name = "AreaShape_Area" and m_area.value < 100
-  and objects_name = "Nuclei" and localization = "Region"
-  and analysis_id = 12345
-  group by plate_name, well_name;
-
+<tt>
+  select plate_name, well_name, mean(m_intensity.value)<br>
+  from v_plate_location <br>
+  natural join v_objects_name<br>
+  natural join v_float_measurement m_intensity<br>
+  natural join v_float_measurement m_area<br>
+  where m_intensity.feature_name = "Intensity_IntegratedIntensity"<br>
+  and m_area.feature_name = "AreaShape_Area" and m_area.value < 100<br>
+  and objects_name = "Nuclei" and localization = "Region"<br>
+  and analysis_id = 12345<br>
+  group by plate_name, well_name;<br>
+</tt>
 == Proposed standard features ==
 
 It would be great if the database were populated with a number of features with hardcoded feature_ids so that queries and views could skip the join to the features table. Here's a list:
