@@ -30,23 +30,25 @@ should probably be blobs because they could be longer than 255 characters
 whereas object names should be strings because their values will appear
 in query where clauses.
 
-  create table feature (
-    feature_id integer primary key,
-    name varchar(255) not null,
-    data_type enum ('integer', 'float', 'string', 'blob') not null,
-    description text);
-  insert into feature (feature_id, name, data_type) values ( -1, 'Image name', 'string');
-  insert into feature (feature_id, name, data_type) values ( -2, 'Object name', 'string');
-  insert into feature (feature_id, name, data_type) values ( -3, 'Parent site', 'integer');
-  insert into feature (feature_id, name, data_type) values ( -4, 'Parent well', 'integer');
-  insert into feature (feature_id, name, data_type) values ( -5, 'Parent plate', 'integer');
-  insert into feature (feature_id, name, data_type) values ( -6, 'Analysis', 'integer');
-  insert into feature (feature_id, name, data_type) values ( -7, 'Site name', 'string');
-  insert into feature (feature_id, name, data_type) values ( -8, 'Well name', 'string');
-  insert into feature (feature_id, name, data_type) values ( -9, 'Plate name', 'string');
-  insert into feature (feature_id, name, data_type) (-10, 'Relationship type', 'string');
-  insert into feature (feature_id, name, data_type) (-11, 'Primary object id', 'object');
-  insert into feature (feature_id, name, data_type) (-12, 'Secondary object id', 'object');
+<tt>
+  create table feature (<br>
+    feature_id integer primary key,<br>
+    name varchar(255) not null,<br>
+    data_type enum ('integer', 'float', 'string', 'blob') not null,<br>
+    description text);<br>
+  insert into feature (feature_id, name, data_type) values ( -1, 'Image name', 'string');<br>
+  insert into feature (feature_id, name, data_type) values ( -2, 'Object name', 'string');<br>
+  insert into feature (feature_id, name, data_type) values ( -3, 'Parent site', 'integer');<br>
+  insert into feature (feature_id, name, data_type) values ( -4, 'Parent well', 'integer');<br>
+  insert into feature (feature_id, name, data_type) values ( -5, 'Parent plate', 'integer');<br>
+  insert into feature (feature_id, name, data_type) values ( -6, 'Analysis', 'integer');<br>
+  insert into feature (feature_id, name, data_type) values ( -7, 'Site name', 'string');<br>
+  insert into feature (feature_id, name, data_type) values ( -8, 'Well name', 'string');<br>
+  insert into feature (feature_id, name, data_type) values ( -9, 'Plate name', 'string');<br>
+  insert into feature (feature_id, name, data_type) (-10, 'Relationship type', 'string');<br>
+  insert into feature (feature_id, name, data_type) (-11, 'Primary object id', 'object');<br>
+  insert into feature (feature_id, name, data_type) (-12, 'Secondary object id', 'object');<br>
+</tt>
 
 == Object_type table ==
 The concept of "Object" is a little broader than in CellProfiler. There still
@@ -56,68 +58,73 @@ us assign features to them, for instance metadata or aggregate results. The
 object_type table has the names of the objects supported by a particular
 database.
 
-  create table object_type (
-    object_type_id integer primary_key,
-    name varchar(255) not null,
-    description text,
-    constraint unique u_object_type_name (name));
-  insert into object_type (object_type_id, name, description) ( 0, 'Subobject', 'An object embedded in another object');
-  insert into object_type (object_type_id, name, description) (-1, 'Object', 'A region in a visual field, such as a particle or cell');
-  insert into object_type (object_type_id, name) (-2, 'Image');
-  insert into object_type (object_type_id, name) (-3, 'Image set', 'A set of images of the same visual field');
-  insert into object_type (object_type_id, name) (-4, 'Relationship', 'A many-to-many relationship of objects');
-  insert into object_type (object_type_id, name) (-5, 'Site');
-  insert into object_type (object_type_id, name) (-6, 'Well');
-  insert into object_type (object_type_id, name) (-7, 'Plate');
-  insert into object_type (object_type_id, name) (-8, 'Experiment');
-  insert into object_type (object_type_id, name) (-9, 'Analysis');
+<tt>
+  create table object_type (<br>
+    object_type_id integer primary_key,<br>
+    name varchar(255) not null,<br>
+    description text,<br>
+    constraint unique u_object_type_name (name));<br>
+  insert into object_type (object_type_id, name, description) ( 0, 'Subobject', 'An object embedded in another object');<br>
+  insert into object_type (object_type_id, name, description) (-1, 'Object', 'A region in a visual field, such as a particle or cell');<br>
+  insert into object_type (object_type_id, name) (-2, 'Image');<br>
+  insert into object_type (object_type_id, name) (-3, 'Image set', 'A set of images of the same visual field');<br>
+  insert into object_type (object_type_id, name) (-4, 'Relationship', 'A many-to-many relationship of objects');<br>
+  insert into object_type (object_type_id, name) (-5, 'Site');<br>
+  insert into object_type (object_type_id, name) (-6, 'Well');<br>
+  insert into object_type (object_type_id, name) (-7, 'Plate');<br>
+  insert into object_type (object_type_id, name) (-8, 'Experiment');<br>
+  insert into object_type (object_type_id, name) (-9, 'Analysis');<br>
+</tt>
 
 == Object table ==
-
-  create table object (
-    object_id integer primary key,
-    object_type_id integer,
-    constraint foreign key fk_object_object_type (object_type_id) references object_type (object_type_id));
-  create view v_object as select object_id from object natural join object_type where name = 'Object';
-  create view v_image as select object_id from object natural join object_type where name = 'Image';
-  create view v_image_set as select object_id from object natural join object_type where name = 'Image set';
+<tt>
+  create table object (<br>
+    object_id integer primary key,<br>
+    object_type_id integer,<br>
+    constraint foreign key fk_object_object_type (object_type_id) references object_type (object_type_id));<br>
+  create view v_object as select object_id from object natural join object_type where name = 'Object';<br>
+  create view v_image as select object_id from object natural join object_type where name = 'Image';<br>
+  create view v_image_set as select object_id from object natural join object_type where name = 'Image set';<br>
+</tt>
 
 == Measurement tables ==
 Measurements are made on objects to obtain the value for a feature. 
 
 === Integer_measurement table ===
-  create table integer_measurement (
-    feature_id integer not null,
-    object_id integer not null,
-    value integer not null,
-    constraint primary key pk_integer_measurement (feature_id, object_id),
-    constraint foreign key fk_integer_measurement_feature (feature_id) references feature(feature_id) on delete cascade,
-    constraint foreign key fk_integer_measurement_object (object_id) references object(object_id) in delete cascade);
-
-  create index idx_integer_measurement_fv on integer_measurement (feature_id, value);
+<tt>
+  create table integer_measurement (<br>
+    feature_id integer not null,<br>
+    object_id integer not null,<br>
+    value integer not null,<br>
+    constraint primary key pk_integer_measurement (feature_id, object_id),<br>
+    constraint foreign key fk_integer_measurement_feature (feature_id) references feature(feature_id) on delete cascade,<br>
+    constraint foreign key fk_integer_measurement_object (object_id) references object(object_id) in delete cascade);<br>
+  create index idx_integer_measurement_fv on integer_measurement (feature_id, value);<br>
+</tt>
 
 === Float_measurement table ===
-
-  create table float_measurement (
-    feature_id integer not null,
-    object_id integer not null,
-    value number not null,
-    constraint primary key pk_float_measurement (feature_id, object_id),
-    constraint foreign key fk_float_measurement_feature (feature_id) references feature(feature_id) on delete cascade,
-    constraint foreign key fk_float_measurement_object (object_id) references object(object_id) in delete cascade);
+<tt>
+  create table float_measurement (<br>
+    feature_id integer not null,<br>
+    object_id integer not null,<br>
+    value number not null,<br>
+    constraint primary key pk_float_measurement (feature_id, object_id),<br>
+    constraint foreign key fk_float_measurement_feature (feature_id) references feature(feature_id) on delete cascade,<br>
+    constraint foreign key fk_float_measurement_object (object_id) references object(object_id) in delete cascade);<br>
+</tt>
 
 === String_measurement table ===
+<tt>
+  create table string_measurement (<br>
+    feature_id integer not null,<br>
+    object_id integer not null,<br>
+    value varchar(255) not null,<br>
+    constraint primary key pk_string_measurement (feature_id, object_id),<br>
+    constraint foreign key fk_string_measurement_feature (feature_id) references feature(feature_id) on delete cascade,<br>
+    constraint foreign key fk_string_measurement_object (object_id) references object(object_id) in delete cascade);<br>
 
-  create table string_measurement (
-    feature_id integer not null,
-    object_id integer not null,
-    value varchar(255) not null,
-    constraint primary key pk_string_measurement (feature_id, object_id),
-    constraint foreign key fk_string_measurement_feature (feature_id) references feature(feature_id) on delete cascade,
-    constraint foreign key fk_string_measurement_object (object_id) references object(object_id) in delete cascade);
-
-  create index idx_string_measurement_fv on string_measurement (feature_id, value);
-
+  create index idx_string_measurement_fv on string_measurement (feature_id, value);<br>
+</tt>
 === Blob_measurement table ===
   create table blob_measurement (
     feature_id integer not null,
