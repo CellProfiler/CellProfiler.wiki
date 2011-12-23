@@ -9,10 +9,10 @@ This wiki orients developers to CellProfiler-related resources, the structure of
 
 == SVN Repositories ==
 
-The source code for the CellProfiler project is hosted in a [https://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler web-browsable] subversion (SVN) repository administered by the Broad Institute, which can be checked out at these locations:
+The source code for the CellProfiler project is hosted in Git repositories administered by GitHub. The code can be checked out from these locations:
 
-* CellProfiler 2.0 (Python 2.5): https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/
-* CellProfiler Analyst 2.0 (Python 2.5): https://svn.broadinstitute.org/CellProfiler/trunk/CPAnalyst/  
+* CellProfiler 2.0 (Python 2.5): https://github.com/CellProfiler/CellProfiler/
+* CellProfiler Analyst 2.0 (Python 2.5): https://github.com/CellProfiler/CellProfiler-Analyst/
 * Deprecated versions, no longer actively developed:
 * CellProfiler 1.0 (MATLAB, no longer under development): https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler_old_matlab/
 * CellProfiler Analyst 1.0 (Java 1.6, no longer under development): https://svn.broadinstitute.org/CellProfiler/trunk/oldCPA/
