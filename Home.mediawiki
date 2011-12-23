@@ -30,7 +30,7 @@ Release note [[CellProfiler release notes|summaries]] and [[fixes by version|det
 
 == Bugs and Feature Requests ==
 
-Bug reports and feature requests can be submitted through the [http://cellprofiler.org/forum forum]. Our bug tracking is unfortunately not yet visible to users outside the Broad Institute.
+Bug reports and feature requests can be submitted via [https://github.com/CellProfiler/CellProfiler/issues Github] (see the "New issue" button at the top right of that page).  If you want to include an attachment with the issue, you will need to use our home-grown [http://cellprofiler.org/issues form].  For those not familiar with Github, suggestions can be submitted by posting on the CellProfiler [http://cellprofiler.org/forum forum].
 
 == Roadmap==
 The developer community contributes to a [[CellProfiler Roadmap|Roadmap]] for future development of CellProfiler.
