@@ -1,5 +1,6 @@
 ==Accessing CellProfiler 2.0 source code==
-Download [http://subversion.apache.org/ Subversion] and check out the CellProfiler source code from [https://vc.broadinstitute.org/CellProfiler/ https://vc.broadinstitute.org/CellProfiler/].
+Clone the CellProfiler repository from https://github.com/CellProfiler/CellProfiler/ (or from your own fork of that repository).
+
 ==Downloading Python-2.7 32 bit==
 Some of CellProfiler's dependencies will not work on 64-bit python; you need to install Python 2.6.x or 2.7.x 32bit (even if you have a 64 bit processor).
 If you want, you can remove any old python installations with these commands: (from here [http://stackoverflow.com/questions/3819449/how-to-uninstall-python-2-7-on-a-mac-os-x-10-6-4])
