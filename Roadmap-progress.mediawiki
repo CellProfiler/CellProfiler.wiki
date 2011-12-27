@@ -1,0 +1,18 @@
+= Roadmap progress =
+This page documents the progress of the CellProfiler file UI project. It records the items that have been completed and the work that is either underway or is next in line to be started.
+
+* Subimager
+** Subimager server
+*** Complete including unit tests
+*** Repository location: github.com/CellProfiler/Subimager
+*** Uses proprietary N-d floating point arrays to exchange image data with the client
+** Subimager client
+*** Complete including unit tests
+*** Repository location : github.com/LeeKamentsky/CellProfiler - subimager branch
+* User interface
+** Needs a branch / location for development
+** Need to agree on underlying formats
+*** Format for saving image locations and metadata
+*** Pipeline format
+** Need a development plan
+** Need to divide the work
