@@ -157,10 +157,12 @@ Note also that separating the GUI from the processing would more readily enable 
 **** in charge of dispatching  image sets for execution
 *** Worker process
 **** responsible for executing pipeline
-*** Bioformats webserver
-**** image request - decode URL, fetch file, return image format binary blob (e.g. 16-bit .png)
+*** Bioformats webserver '''Complete'''
+**** Subimager = web server, project is http://www.github.com/CellProfiler/Subimager
+**** Client currently resides at http://www.github.com/LeeKamentsky/CellProfiler in the Subimager branch
+**** image request - decode URL, fetch file, return compressed array of 64-bit floating point values in proprietary format (accurate representation of all file formats, essentially no difference in transfer size after compression, alternate uses for webserver are not a design goal, proprietary format eliminates need for BioFormats to write a .TIF to disk and to read that .TIF on the webserver and for CellProfiler to write the .TIF to disk and read it using LIBTIFF.)
 **** metadata request - turn metadata into XML and transmit
-**** image save request - write file as directed by URL
+**** image save request - write file as directed by URL - transfer of data in proprietary format.
 *** ImageJ server
 *** Pipeline execution wire protocol
 **** UI packages pipeline + URL measurements in an HDF5-encoded binary,
