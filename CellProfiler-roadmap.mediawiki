@@ -5,6 +5,8 @@ The roadmap is not intended to replace our detailed bug-tracking/feature request
 
 For Imaging Platform members, see also the [http://dev.broadinstitute.org/imaging/privatewiki/index.php/2008_09_01_CellProfiler_Software_grant_%28Imaging_Platform%29#Workplan workplan] specific to aims of the CellProfiler software grant.
 
+Roadmap progress can be followed at [[Roadmap-progress]]
+
 
 ==Project improvements==
 ==== '''Problem:''' CellProfiler's developer community lacks good mechanisms for input and contributions ====
