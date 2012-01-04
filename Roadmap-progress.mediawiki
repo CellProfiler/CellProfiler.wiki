@@ -10,7 +10,7 @@ This page documents the progress of the CellProfiler file UI project. It records
 *** Complete including unit tests
 *** Repository location : github.com/LeeKamentsky/CellProfiler - subimager branch
 * User interface
-** Needs a branch / location for development
+** Branch is file_ui
 ** Need to agree on underlying formats
 *** Format for saving image locations and metadata
 *** Pipeline format
