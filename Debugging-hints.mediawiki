@@ -25,4 +25,5 @@ We use [http://www.wingware.com Wing] as our Python IDE for developing CellProfi
 *** Select "Nose" as your default test framework
 * Open the "Testing" tool window (Window/New Tool Window/Testing from the menu if you can't see the Testing tab). You should see the full list of unit tests. You can run and debug tests from this window.
 
-For WingIDE, you can easily install [https://bitbucket.org/stj/pep8panel/wiki/Home this PEP8 integration panel]
+For WingIDE, you can easily install these [https://bitbucket.org/stj/pep8panel/wiki/Home PEP8] and [http://bitbucket.org/stj/pyflakespanel/wiki/Home pyflakes] integration panels.
+* If installing under Windows, open the .py file, and adjust the run arguments for your Python installation.
