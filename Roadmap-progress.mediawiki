@@ -14,5 +14,12 @@ This page documents the progress of the CellProfiler file UI project. It records
 ** Need to agree on underlying formats
 *** Format for saving image locations and metadata
 *** Pipeline format
+**** I've added a fairly simple CSV-like section after the modules to capture image locations and their metadata. There are two header lines, one with key/value properties for things like version, etc and one which has the column headers. URL / series / index / channel are fixed and after that are metadata columns.
 ** Need a development plan
 ** Need to divide the work
+** Modules
+*** Images
+**** Demonstrable and functional. Uses a background thread to do directory listings and to ask Subimager for image metadata. Integrates filtering and a tree-view of the images.
+*** Metadata
+*** Names and types
+*** Groups
