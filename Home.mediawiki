@@ -17,6 +17,9 @@ The source code for the CellProfiler project is hosted in Git repositories admin
 * CellProfiler 1.0 (MATLAB, no longer under development): https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler_old_matlab/
 * CellProfiler Analyst 1.0 (Java 1.6, no longer under development): https://svn.broadinstitute.org/CellProfiler/trunk/oldCPA/
 
+== Trunk Builds ==
+
+We perform regular builds of our source code for both CellProfiler and CellProfiler Analyst. They are not as heavily vetted as our releases, but are available [[TrunkBuild|here]].
 == Mailing Lists ==
 
 There are development lists for the CellProfiler ([https://imap.broadinstitute.org/archive/cellprofiler-dev/ archive]) and CellProfiler Analyst tools ([https://imap.broadinstitute.org/archive/cpa-dev/ archive]). These are not high-traffic lists and are intended for discussions or questions ranging from code details to long-term plans for the projects.To subscribe, send mail with "Subscribe" in the Subject field to:
