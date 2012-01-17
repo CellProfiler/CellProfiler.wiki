@@ -2,4 +2,8 @@ The CellProfiler development team maintains three CruiseControl installations, o
 
 Also, keep in mind that saving a pipeline with the latest build version means that it will probably not be backward-compatible with the previous release. That means if you choose to revert CellProfiler back to the release version available from our website, your new pipeline may display setting errors when you try to load it. However, pipelines created/saved with a trunk build should be forward-compatible with future releases.
 
-Given the above caveats, along with the standard ones in our copyright notices, here is the link to our trunk build download page: [http://www.cellprofiler.org/cgi-bin/trunk_build.cgi Trunk builds]
+We also have a CruiseControl installation for CellProfiler Analyst, one to build the Macintosh .dmg, another to build the 32-bit Windows version. No tests exist for either of these builds.
+
+Given the above caveats, along with the standard ones in our copyright notices, here is the link to our trunk build download page: 
+* [http://www.cellprofiler.org/cgi-bin/trunk_build.cgi Trunk builds for CellProfiler]
+* [http://www.cellprofiler.org/cgi-bin/trunk_build_cpa.cgi Trunk builds for CellProfiler Analyst]
