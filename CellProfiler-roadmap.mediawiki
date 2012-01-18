@@ -23,50 +23,26 @@ Roadmap progress can be followed at [[Roadmap-progress]]
 *** Frequency: perhaps every 6 months
 ** Update content of Developer's wiki (DONE)
 ** Move Developer's wiki to github's wiki.  This makes it possible to unify contributor management and wiki access, vs. managing two separate logins.  It would also give us the ability to edit wiki pages offline and resolve conflicts, via a git repository. (TODO: Mark will fix some remaining broken formatting)
-** Open bug-tracking to outsiders by importing current Jira system to github's issue tracker. This solves [https://jira.broadinstitute.org/browse/IMG-9 IMG-9].  (DONE: Ray, using scripts to import current JIRAs into github; [http://develop.github.com/p/issues.html Issues API]).
+** Open bug-tracking to outsiders by importing current Jira system to github's issue tracker. This solves [https://jira.broadinstitute.org/browse/IMG-9 IMG-9].  (DONE for CP, not for CPA: Ray, using scripts to import current JIRAs into github; [http://develop.github.com/p/issues.html Issues API]).
 * '''Proposed plans for enabling external developers to contribute to the CellProfiler project'''
-** Underlying philosophy: The CellProfiler project is currently largely developed at the Imaging Platform, missing out on the opportunity to leverage helpful work from a larger community of developers, and to meet the needs of a larger user community represented by this diversity.  Still, we want CellProfiler to be high quality and our experience so far is that people implement features for CellProfiler without investing the effort to check that they work properly and to write sufficient tests for them. We want to support the developer community without it draining too much time nor creating a maintenance nightmare.
+** Underlying philosophy: The CellProfiler project is currently largely developed at the Imaging Platform.  We would like to encourage more contributions from the community while maintaining CellProfiler's high quality, and without creating a maintenance nightmare.
 ** The official version of CellProfiler will be managed by the Imaging Platform team. This ensures that the official version of CellProfiler for release is maintained at very high quality, keeping maintenance to a manageable level, which is an important constraint for the project. Changes to this main version are accepted as follows:
 ** Relatively small changes (bug fixes, patches, changes to a particular module, etc):
 *** Lee, other Imaging Platform members and a few other people in the outside CP community have direct access to commit changes to this version. All are required to submit unit tests for their code.
-*** Those without permissions to commit directly, or wanting to submit code without unit tests can submit patches by email to cp-dev, for Lee to assess, create unit tests, and commit 
+*** Those without permissions to commit directly, or wanting to submit code without unit tests can open a Pull Request on github or submit patches by email to cp-dev, for us to assess, create unit tests, and commit.
 ** Relatively extensive changes (e.g., that require changes in multiple places in the code)
-*** Developers can create a branch to implement and test their changes. When stable, the developer can request that Lee assess it prior to merging back into the main version.  
+*** Developers can create a branch to implement and test their changes. When stable, the developer can request that we assess it prior to merging back into the main version.  
 *** To prevent branches from becoming permanently forked from the project:
 **** The developer should keep their branch current by pulling changes from the main project
-**** Prior to embarking on a branch, the developer should coordinate in advance the direction they are planning as well as technical details of their plan, to ensure that the plans are not inherently incompatible with the planned directions for CellProfiler (through CellProfiler hackathons, informal visits with Lee, or via the cellprofiler-dev mailing list)
+**** Prior to embarking on a branch, the developer should coordinate in advance the direction they are planning as well as technical details of their plan, to ensure that the plans are not inherently incompatible with the planned directions for CellProfiler.
 **** Each branch should have as small, constrained a goal as possible (as opposed to a branch that contains multiple massive changes).  This will ease the ability and likelihood that the branches will eventually be successfully merged back into the project.
-* Vebjorn's comments:
-** This is what I initially understood alternative #1 to be. Is it accurate to say that the difference between alternatives #1 and #3 is the size of the group that can commit to the core branch? (In #1, it's a large group consisting of most people who contribute to CP with some regularity, in #3 it's Lee and his most trusted lieutenants.) If so, then:
-*** Alternative #3 is essentially the github model: easy for people outside the core group to branch and add their improvements in the own branch, keep the branch alive, and ask for it to be merged. And #1 is the CVS/SVN model, where merging from other repositories and branches is so painful that it's easier to let a bunch of people commit to the trunk and fix any problems later. I suppose #2 is the world before version control, where people email patches to the maintainer?
-*** I like #3.
-* Ray's comments:
-** If we replace "email to cp-dev"  with "open a pull request on github" (or send a patch to cp-dev in git format, if they prefer), this is the github model.  Lee + lieutenants have write access to the github repo.
-** Question: does this still use the three-branch model (release/stable/dev), or are we trying to stick to a single branch of development with less sweeping changes?
-*** (Lee) In general, I like having release branches for releases and patches to releases and a main branch which is stable. With the GIT model, extensive development could happen in a cloned repository or on a branch - I wouldn't want in any way to imply that the branch was usable and I think that stable/dev implies that the dev branch is somewhat useable. I'm in favor of having one main stable development branch (hope that is not a contradiction), one branch per release, and development that is not stable done in a cloned repository or a branch whose name makes it clear that it is completely unsupported.
-**** Ray says: This sounds a lot like GitHub's (the company's) workflow: [http://scottchacon.com/2011/08/31/github-flow.html].  I'm good with that.
-* Lee's comments
-** I want to set people's expectations
-*** New modules should NOT be added to CellProfiler/cellprofiler/modules/plugins: they should be submitted to the Drupal repository (with minimal review).
 *** New modules added to CellProfiler/cellprofiler/modules would be accepted after review and would have to be accompanied by unit tests, but acceptance of new modules is exceedingly rare since most often new functionality is added as options in existing modules.
-**** I think the process would be to Jira a pull request and then I would handle the Jira as I would others
-***** Ray asks: When you say "Jira" do you mean the actual Jira at the Broad?  Or can we use the pull requests at github to handle enhancements and proposed bugfixes, and bug reports for handling enhancement requests and bug reports?  Jira is a less-good choice for many reasons.  Same question for the next bullet.
-***** Lee answers: sorry - we should replace Jira with that's open to viewing at the least. It's a balancing act:
-****** users who file accurate bug reports to clear problems should be able to do that easily (see just about any Jira filed by Mark)
-****** we don't want the bug tracking system to be used to answer questions that should be addressed in the forum. Example of what I don't want: [http://drupal.org/node/1326056] [http://drupal.org/node/1232146] [http://drupal.org/node/1325890] [http://drupal.org/node/569244]
-******* Ray says: I think the multiple chain of: (using cellprofiler, knowing the website, finding the source at github, creating an account, opening an issue) should filter out most of these.  I think you might have to trust your lieutenants to filter out this sort of thing.
-******** Ray also says: almost all bugs seem to come in through the forum.
-******* Rays says: Speaking of lieutenants, I think we need an  '''open''' and simple bug tracker, so you can actually have trusted lieutenants do some of the work of dealing with bugs and pull requests (classifying, filtering, closing).  Jira is not simple, nor particularly open (even when exposed to the world, unlike the Broad's tracker, it's too baroque to be truly open, I think).
-******* Ray finally adds: I think we should be open to multiple flows of bugs and patches:
-******** bug report leads to pull request leads to an enhancement request targeted to the particular pull request / branch to add tests, fix up code, etc.
-******** pull requests lead to new named branches with additional bug reports for fixing up parts of that branch lead to future pull requests.
-******** I think separating the two ideas (bug report = problem or request for enhancement, pull request = code to address problem or enhance code) can be useful.
-*** Bug fixes would be Jira'ed and a pull request would be accepted rapidly for clear bugs and less rapidly if it wasn't clear that there was a bug. Any bug fix accompanied by a regression test would be accepted almost instantaneously for a clear bug
+*** Bug fixes should have a new issue opened, and a pull request would be accepted rapidly for clear bugs and less rapidly if it wasn't clear that there was a bug. Any bug fix for something that's definitely a bug and accompanied by a regression test would be accepted almost instantaneously.
 *** New features
 **** Hannes's sampling code is an example of a new feature which I quickly integrated. He was careful to make a minimum of assumptions about the code base and made sure his code touched the code base at very few points. I would be more likely to pull that sort of request.
-**** Any feature that changes analysis results for existing pipelines has to be compelling to be considered for inclusion
-**** Changes to existing modules
-***** Changes that make outstanding improvements, but don't have documentation, provide for backwards compatibility for pipeline files or have unit tests will have to be Jira'ed so that I can do the necessary work
+**** Any feature that changes analysis results for existing pipelines has to be compelling to be considered for inclusion.
+**** Changes to existing modules:
+***** Changes that make outstanding improvements, but don't have documentation, don't provide for backwards compatibility for pipeline files, or don't have unit tests will need the CellProfiler development team to do some work before being merged.
 ***** Changes that make outstanding improvements and do have tests and backwards compatibility would be accepted after minimal review
 ***** Changes that add new functionality of questionable value need to be reviewed by the group - developers should consider whether a plugin module could be submitted
 **** Changes to CellProfiler internals
@@ -77,12 +53,6 @@ Roadmap progress can be followed at [[Roadmap-progress]]
 *** Nice people
 **** Writing unit tests, making high quality build scripts or contributing thoughtful, high-quality changes should get you commit privileges quickly
 **** People who write plugin modules deserve attention and encouragement. They should get checkin privileges and write access to the Wiki to document their work.
-** '''To decide''': decide between SVN and Github (and/or hybrid/mirror approaches)
-*** Ray says: I would argue for git/github.  It's a much better approach: git and github are very oriented towards attracting new developers and making it easy to contribute, creating branches for new features and pulling those changes back in is much easier, git is much faster and allows one to work offline (with full history, commits, switching between branches).  It also gives us a lot more flexibility for adding external lieutenants to the project.
-**** For similar reasons, I would argue for using the github issue tracker.  It's not perfect, but I don't think it's worse than Jira.
-**** We shouldn't try to mirror to SVN, as it's a pain and loses history from merges.
-**** We should use release branches and "master" for stable development in the github/CellProfiler/CellProfiler repository.  github provides SVN access [https://github.com/blog/626-announcing-svn-support],[https://github.com/blog/644-subversion-write-support] though it's still a bit limited and perhaps possibly confusing to the git history.
-***** I also like the idea of using CruiseControl or Jenkins to run the unit tests on every named branch in the repository, as github (the company) does in their workflow.
 
 ==Infrastructure improvements==
 ===='''Problem:''' CellProfiler cannot handle very large analysis runs, except for on a cluster.  The memory usage for the measurements structure is too high.====
