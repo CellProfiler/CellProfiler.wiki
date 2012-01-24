@@ -14,12 +14,20 @@ This page documents the progress of the CellProfiler file UI project. It records
 ** Need to agree on underlying formats
 *** Format for saving image locations and metadata
 *** Pipeline format
+**** Records representing 2-d image planes are stored in ImagePlaneDescriptors - these can have attached metadata too.
 **** I've added a fairly simple CSV-like section after the modules to capture image locations and their metadata. There are two header lines, one with key/value properties for things like version, etc and one which has the column headers. URL / series / index / channel are fixed and after that are metadata columns.
+**** Right now, the mechanism to extract the image sets from the ImagePlaneDescriptor records is pretty ad-hoc. The pipeline looks for an "Images" module to filter its IPDs, then applies an additional layer of metadata by looking for a "Metadata" module. NamesAndTypes is not hooked into this, so there's nothing in the pipeline that synthesizes an image set out of the settings for these modules.
 ** Need a development plan
 ** Need to divide the work
 ** Modules
 *** Images
 **** Demonstrable and functional. Uses a background thread to do directory listings and to ask Subimager for image metadata. Integrates filtering and a tree-view of the images.
 *** Metadata
+**** Metadata by regexp is complete.
+**** CSV metadata load, needs some discussion.
 *** Names and types
+**** The default method (all images -> one channel) is complete
+**** Rules filters per channel is complete
+**** Implemented a control for the metadata joins which is working
+**** Table at bottom is functional, but probably needs colors to indicate errors.
 *** Groups
