@@ -31,3 +31,4 @@ This page documents the progress of the CellProfiler file UI project. It records
 **** Implemented a control for the metadata joins which is working
 **** Table at bottom is functional, but probably needs colors to indicate errors.
 *** Groups
+**** Groups module is somewhat functional
