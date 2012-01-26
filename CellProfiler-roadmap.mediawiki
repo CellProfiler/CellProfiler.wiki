@@ -221,6 +221,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Two types of files can be imported via this module:
 **# A linear list of files (e.g., output of Images)
 **# An image set list of files (e.g., output of NamesAndTypes and/or Grouping; see below).
+*** (Lee) Should there be a File / Import menu command or should there be something on the Images page that lets you load a file that has the image paths in it? Note that the user may have one of a number of intentions: totally bypass the purposes of these modules with a .CSV that gives the files and metadata for an image set / specify files and their metadata as a replacement or augmentation of data in Images / specify metadata for files.
 *** Both of these file types can be decorated with columns so that Images can distinguish between them.
 ** Someday, we may let it connect straight to an instruments's DB and grab all files and metadata.
 * We are all agreed that we want to get rid of the default input/output folder boxes in the main GUI. However, we would like to keep the default folder concept, e.g., the same pipeline can be applied to different sets of images by just changing the input folders in the Image module without fear of accidentally forgetting to change the pathnames in several different modules
