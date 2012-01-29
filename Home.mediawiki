@@ -1,11 +1,11 @@
 {{TOCright}}
 This wiki orients developers to CellProfiler-related resources, the structure of CellProfiler’s code, the details of how modules function, the proper use of settings and their display in the user interface, and how image and object measurements are processed and stored.
 
-= News =
+== News ==
 <!-- When placing new news items here, be sure to also place the information elsewhere on the page, as news items go away eventually.  Please remove news items over 1 year old -->
 * 2011-10-20: A [[CellProfiler Roadmap|Roadmap]] was launched to plot future development of CellProfiler as a community.
 
-= Developer resources =
+== Developer resources ==
 
 == SVN Repositories ==
 
