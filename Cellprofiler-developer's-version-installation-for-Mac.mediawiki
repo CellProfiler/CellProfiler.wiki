@@ -64,4 +64,4 @@ and start CellProfiler using
 ==Starting CellProfiler2.0==
 You should now be able to navigate to CellProfiler source code directory and run:
 
-<tt>python CellProfiler.py</tt>
+<tt>pythonw32 CellProfiler.py</tt>
