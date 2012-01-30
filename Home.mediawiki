@@ -7,7 +7,7 @@ This wiki orients developers to CellProfiler-related resources, the structure of
 
 == Developer resources ==
 
-=== SVN Repositories ===
+=== Source code ===
 
 The source code for the CellProfiler project is hosted in Git repositories administered by GitHub. The code can be checked out from these locations:
 
