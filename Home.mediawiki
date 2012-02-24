@@ -90,6 +90,7 @@ The following procedure will create a PDF manual composed of the module and non-
 * After creating the PDF, to insert page numbers, do the following with the PDF open in Acrobat Pro 
 ** Select ''Document > Header & Footer > Add...''
 ** Click in the Center Footer Text box and then click ''Insert Page Number''.
+** Set the top and bottom margins to 0.25 inches (or whatever you've chosen for the Page Layout above)
 ** Click ''Page Range Options...'', select the ''Pages from'' radio button and enter the beginning page for the numbering to begin. This should be the first page after the Table of Contents.
 ** Click OK, and then OK again to add the text.
 
