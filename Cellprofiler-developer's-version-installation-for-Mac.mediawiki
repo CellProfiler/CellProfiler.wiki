@@ -11,13 +11,20 @@ If you want, you can remove any old python installations with these commands: (f
 
 From [http://python.org/download/ here], choose the 32-bit installer (some dependencies, like wx, may not work with 64-bit yet).  This is the one you want : "Python 2.7.2 Mac OS X 64-bit/32-bit x86-64/i386 Installer (for Mac OS X 10.6 and 10.7)". You may get a postflight error, but python has installed OK.
 
-==Installing XCode 3.2.2==
-# First you need XCode 3.2.x installed.
-#* get it here: /imaging/analysis/People/afraser/xcode322_2148_developerdvd.dmg
-#* or use the employee self service app and download and install XCode 3.2.x (This didn't work for me, even after a reboot. --[[User:Dlogan|Dlogan]] 18:29, 22 July 2011 (UTC))
-#* XCode 3.4 WILL NOT WORK
-#** Note: My MBP machine came with XCode 4 installed ([[User:Dlogan|Dlogan]] 17:08, 22 July 2011 (UTC)).  I had to uninstall it with this:
+==Installing an appropriate version of XCode==
 
+Gfortran only works with particular versions of Xcode. At the moment, the supported versions are:
+* XCode 3.1.4 on OS X 10.5.x
+* XCode 3.2.2/3.2.3 -- 4.0 on OS X 10.6.x
+* XCode 4.1 or newer on OS X 10.7.x
+Note that it is possible to have multiple versions of Xcode installed. Use <tt>xcode-select</tt> to switch between the installed versions.
+
+How to get Xcode:
+* Xcode 3.2.6 can be downloaded from [https://developer.apple.com/downloads/index.action Apple] if you have a free developer account.
+* Xcode 4 for Leopard can be installed from the Mac App Store.
+* The Broad's Self Service app no longer has Xcode 3, but it does have Xcode 4.
+
+If you need to uninstall Xcode at any point, the procedure is:
 <tt>sudo /Developer/Library/uninstall-devtools --mode=all</tt>
 
 ==Using Homebrew==
