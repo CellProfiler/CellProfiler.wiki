@@ -19,6 +19,7 @@ This page contains a very detailed list of bugs fixed in each version.  For brie
 ** Fixed exception caused by worm segments of length 1
 * User interface
 ** Fixed a module display problem that could result in a segmentation fault on the Macintosh (IMG-1516, IMG-1491)
+** Enabled menu options for [http://www.comp.leeds.ac.uk/scsajp/applications/paramorama/index.html  Paramorama]. To use Paramorama, open the Preferences dialog (File / Preferences... in the menu) and make sure the entry, "Show the sampling menu" is checked. Restart CellProfiler and the Sampling menu will be available. Details for running Paramorama are available on its website.
 
 == Bugs fixed in version 10977 released on 2011-03-03 ==
 
