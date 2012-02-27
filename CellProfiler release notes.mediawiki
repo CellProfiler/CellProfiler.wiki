@@ -3,6 +3,14 @@
 * This page contains brief release notes; detailed descriptions of improvements and bug fixes are on our [[Fixes by version]] page.
 * We keep a listing of [http://cellprofiler.org/forum/viewtopic.php?f=14&t=806&p=3221 unimplemented modules/data tools vs. CellProfiler 1.0]
 
+= Version 11710 released on 2012-02-27 =
+This release updates CellProfiler to include the features and code base as detailed in two upcoming papers. It is a patch release and does not include most of the improvements from the development version. The details are [[Fixes-by-version#wiki-Bugs_fixed_in_version_11710_released_on_20120227 | here]]:
+
+Highlights:
+* CellProfiler can be configured to work with [http://www.comp.leeds.ac.uk/scsajp/applications/paramorama/index.html  Paramorama], an application by Hannes Pretorious that can be used to visually explore and optimize pipeline settings.
+* We have added many new measurements to MeasureImageQuality. These can be used to diagnose image artifacts such as inappropriate focus. MeasureImageQuality will be described in an upcoming paper.
+* We have incorporated a number of fixes to the worm toolbox which will be described in an upcoming paper.
+
 = Version 10977 released on 2011-03-03 =
 We have released a new version of CellProfiler. This release includes numerous small improvements and bug fixes (details [[Fixes-by-version#wiki-Bugs_fixed_in_version_10977_released_on_20110303 | here]]).
 
