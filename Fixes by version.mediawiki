@@ -1,6 +1,25 @@
 == Overview==
 This page contains a very detailed list of bugs fixed in each version.  For brief overviews of each release, see the [[CellProfiler release notes]].
 
+== Bugs fixed in version 11710 released on 2012-02-27 ==
+
+=== Fixes that may result in changes in measurements ===
+* MeasureImageQuality - Added FocusScore, LocalFocusScore, Correlation and PowerLogLogSlope measurements.
+* UntangleWorms
+** Limit the number of worms per tangle - A setting was added to UntangleWorms that discards a worm tangle if its complexity would require an undue amount of processing time. The user can control the maximum degree of complexity allowed.
+
+=== Other fixes ===
+* LoadImages 
+** scan for a wider range of image extensions (.ppm, .grib, .im, .rgba, .rgb, .pcd, .h5, .jpe, .jfif, .jpg, .fli, .sgi, .gbr, .pcx, .mpeg, .jpeg, .ps, .flc, .tif, .hdf, .icns, .gif, .palm, .mpg, .fits, .pgm, .mic, .fit, .xbm, .eps, .emf, .dcx, .bmp, .bw, .pbm, .dib, .ras, .cur, .fpx, .png, .msp, .iim, .wmf, .tga, .bufr, .ico, .psd, .xpm, .arg, .pdf, .tiff)
+** Use BioFormats to load JPG and PNG
+* StraightenWorms - Fixed bug that occurs if image contains a single worm
+* UntangleWorms
+** Fixed exception caused by worms of zero length (IMG-1543)
+** Fixed exception caused by worm skeletons of zero length (IMG-1541)
+** Fixed exception caused by worm segments of length 1
+* User interface
+** Fixed a module display problem that could result in a segmentation fault on the Macintosh (IMG-1516, IMG-1491)
+
 == Bugs fixed in version 10977 released on 2011-03-03 ==
 
 === Fixes that may result in changes in measurements ===
