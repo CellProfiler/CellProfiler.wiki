@@ -23,7 +23,7 @@ Roadmap progress can be followed at [[Roadmap-progress]]
 *** Frequency: perhaps every 6 months
 ** Update content of Developer's wiki (DONE)
 ** Move Developer's wiki to github's wiki.  This makes it possible to unify contributor management and wiki access, vs. managing two separate logins.  It would also give us the ability to edit wiki pages offline and resolve conflicts, via a git repository. (DONE)
-** Open bug-tracking to outsiders by importing current Jira system to github's issue tracker. This solves [https://jira.broadinstitute.org/browse/IMG-9 IMG-9].  (DONE for CP, not for CPA: Ray, using scripts to import current JIRAs into github; [http://develop.github.com/p/issues.html Issues API]).
+** Open bug-tracking to outsiders by importing current Jira system to github's issue tracker. This solves [https://jira.broadinstitute.org/browse/IMG-9 IMG-9].  (DONE for CP and CPA; old issues have been left in Jira and write-protected).
 * '''Proposed plans for enabling external developers to contribute to the CellProfiler project'''
 ** Underlying philosophy: The CellProfiler project is currently largely developed at the Imaging Platform.  We would like to encourage more contributions from the community while maintaining CellProfiler's high quality, and without creating a maintenance nightmare.
 ** The official version of CellProfiler will be managed by the Imaging Platform team. This ensures that the official version of CellProfiler for release is maintained at very high quality, keeping maintenance to a manageable level, which is an important constraint for the project. Changes to this main version are accepted as follows:
