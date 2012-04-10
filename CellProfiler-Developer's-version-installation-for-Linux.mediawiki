@@ -83,7 +83,7 @@ This is one user's log of getting CP running on Ubuntu 9.10 (note that much of s
 
 <br> 7 - Get CellProfiler:
 
-<tt>$ svn co https://svnrepos.broadinstitute.org/CellProfiler/trunk/CellProfiler/ <CellProfiler path location>/CellProfiler</tt>
+<tt>$ svn co https://github.com/CellProfiler/CellProfiler.git/trunk/ {CellProfiler path location}/CellProfiler</tt>
 
 <br> 8 - Install and configure Java:
 
@@ -98,7 +98,7 @@ This is one user's log of getting CP running on Ubuntu 9.10 (note that much of s
 
 <br> 10 - Restart system
 <br> 11 - Running CellProfiler:
-<tt>$ cd <CellProfiler path location>/CellProfiler<br>
+<tt>$ cd {CellProfiler path location}/CellProfiler<br>
         $ python CellProfiler.py<br>
   
   ==========================================<br>
