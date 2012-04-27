@@ -1,14 +1,6 @@
 ==Accessing CellProfiler 2.0 source code==
 Clone the CellProfiler repository from https://github.com/CellProfiler/CellProfiler/ (or from your own fork of that repository).
 
-==Install an appropriate version of Python==
-
-If you need to, you can delete an old python framework installations [http://stackoverflow.com/questions/3819449/how-to-uninstall-python-2-7-on-a-mac-os-x-10-6-4 as described].
-
-On Mac OS X 10.5, you should install a 32-bit build of Python 2.7. On Mac OS X 10.6 and above, you should install a universal (32-bit and 64-bit) build of Python 2.7. The builds can be downloaded from [http://python.org/download/ python.org].
-
-It should in theory be possible to use Homebrew to install either a 32-bit build or a universal build, but so far nobody has gotten that to work.
-
 ==Installing an appropriate version of XCode==
 
 Gfortran only works with particular versions of Xcode. At the moment, the supported versions are:
@@ -24,6 +16,18 @@ How to get Xcode:
 
 If you need to uninstall Xcode at any point, the procedure is:
 <tt>sudo /Developer/Library/uninstall-devtools --mode=all</tt>
+
+==Install an appropriate version of Python==
+
+If you need to, you can delete an old python framework installations [http://stackoverflow.com/questions/3819449/how-to-uninstall-python-2-7-on-a-mac-os-x-10-6-4 as described].
+
+On Mac OS X 10.5, you should install a 32-bit build of Python 2.7. On Mac OS X 10.6 and above, you should install a universal (32-bit and 64-bit) build of Python 2.7. The builds can be downloaded from [http://python.org/download/ python.org].
+
+It should in theory be possible to use Homebrew to install either a 32-bit build or a universal build, but so far nobody has gotten that to work.
+
+==Install wxPython==
+
+Download [http://downloads.sourceforge.net/wxpython/wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg] from [http://www.wxpython.org/download.php wxpython.org] and install.
 
 ==Using Homebrew==
 FIRST!
