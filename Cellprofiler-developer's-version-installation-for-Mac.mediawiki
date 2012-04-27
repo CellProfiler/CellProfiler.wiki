@@ -56,7 +56,6 @@ Vebjorn had to comment out the following lines (related to matplotlib)
 
 and replace them with
 
- ./pip install PIL
  ./pip install matplotlib
 
 ==Starting CellProfiler==
