@@ -1,4 +1,9 @@
+= The methods that works =
+
 ==Accessing CellProfiler 2.0 source code==
+
+If you need to install Git, you can download it from [http://git-scm.com/ git-scm.com].
+
 Clone the CellProfiler repository from https://github.com/CellProfiler/CellProfiler/ (or from your own fork of that repository).
 
 ==Installing an appropriate version of XCode==
@@ -25,8 +30,6 @@ On Mac OS X 10.5, you should install a 32-bit build of Python 2.7. On Mac OS X 1
 
 After installing, verify that typing <tt>python</tt> gives you python build you just installed. The command <tt>type -a python</tt> shows which pythons are found in which order in your path.
 
-It should in theory be possible to use Homebrew to install either a 32-bit build or a universal build, but so far nobody has gotten that to work.
-
 ==Install virtualenv==
 
 Download the virtualenv source code from [http://pypi.python.org/pypi/virtualenv#downloads PyPI], unpack it, and install it with
@@ -37,18 +40,22 @@ Download the virtualenv source code from [http://pypi.python.org/pypi/virtualenv
 
 Download [http://downloads.sourceforge.net/wxpython/wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg] from [http://www.wxpython.org/download.php wxpython.org] and install.
 
-==Using Homebrew==
-FIRST!
-# Download WXpython 2.8. [http://www.wxpython.org/download.php]
-# Download Virtualenv [http://pypi.python.org/pypi/virtualenv]
-# Download git [http://git-scm.com/]
-Now, do the following....
+==Installing the rest of CP's dependencies using Homebrew==
 # git clone git://github.com/thouis/homebrew.git CPhomebrew
 # CPhomebrew/bin/brew install -v cellprofiler-dev
 You can start the virtualenv w/ this command
  source CPhomebrew/bin/activate-cpdev
 and start CellProfiler using
  pythonw32 CellProfiler.py
+
+==Starting CellProfiler2.0==
+You should now be able to navigate to CellProfiler source code directory and run:
+
+<tt>pythonw32 CellProfiler.py</tt>
+
+= Experimental or cumbersome stuff =
+
+== Installing dependencies one at a time ==
 
 ===Installing each library one at a time (not an option we'd recommend!)===
 # [http://sourceforge.net/projects/matplotlib/files MatplotLib]: A Python plotting library for Numpy.
@@ -78,12 +85,8 @@ and start CellProfiler using
 #**[http://www.lfd.uci.edu/~gohlke/pythonlibs/#Qimage2ndarray Qimage2ndarray]: Numpy array <-> Qimage
 #**[http://www.lfd.uci.edu/~gohlke/pythonlibs/#Ilastik Ilastik]
 
-==Starting CellProfiler2.0==
-You should now be able to navigate to CellProfiler source code directory and run:
 
-<tt>pythonw32 CellProfiler.py</tt>
-
-== Experimental: All-homebrew method ==
+== All-homebrew method ==
 
 # Install appropriate version of Xcode (see above)
 
