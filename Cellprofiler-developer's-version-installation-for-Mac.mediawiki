@@ -70,7 +70,6 @@ You should now be able to navigate to CellProfiler source code directory and sta
 
 == Installing dependencies one at a time ==
 
-===Installing each library one at a time (not an option we'd recommend!)===
 # [http://sourceforge.net/projects/matplotlib/files MatplotLib]: A Python plotting library for Numpy.
 # [http://www.wxpython.org/download.php#binaries WxPython]: A wrapper for the cross-platform GUI API wxWidgets (which is written in C++) for Python 
 #: dmg here [http://downloads.sourceforge.net/wxpython/wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg]
