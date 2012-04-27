@@ -3,17 +3,11 @@ Clone the CellProfiler repository from https://github.com/CellProfiler/CellProfi
 
 ==Install an appropriate version of Python==
 
-===Alternative 1: Binary install of 32-bit build of Python 2.7===
-Some of CellProfiler's dependencies will not work on 64-bit python; you need to install Python 2.6.x or 2.7.x 32bit (even if you have a 64 bit processor).
-If you want, you can remove any old python installations with these commands: (from here [http://stackoverflow.com/questions/3819449/how-to-uninstall-python-2-7-on-a-mac-os-x-10-6-4])
+If you need to, you can delete an old python framework installations [http://stackoverflow.com/questions/3819449/how-to-uninstall-python-2-7-on-a-mac-os-x-10-6-4 as described].
 
-<tt>sudo rm -rf /Library/Frameworks/Python.framework/Versions/2.7<br>
- sudo rm -rf "/Applications/Python 2.7"<br>
- sudo rm /usr/local/bin/python<br></tt>
+On Mac OS X 10.5, you should install a 32-bit build of Python 2.7. On Mac OS X 10.6 and above, you should install a universal (32-bit and 64-bit) build of Python 2.7. The builds can be downloaded from [http://python.org/download/ python.org].
 
-From [http://python.org/download/ here], choose the 32-bit installer (some dependencies, like wx, may not work with 64-bit yet).  This is the one you want : "Python 2.7.2 Mac OS X 64-bit/32-bit x86-64/i386 Installer (for Mac OS X 10.6 and 10.7)". You may get a postflight error, but python has installed OK.
-
-===Alternative 2: Install universal (32-bit and 64-bit) build of Python 2.7 via Homebrew===
+It should in theory be possible to use Homebrew to install either a 32-bit build or a universal build, but so far nobody has gotten that to work.
 
 ==Installing an appropriate version of XCode==
 
