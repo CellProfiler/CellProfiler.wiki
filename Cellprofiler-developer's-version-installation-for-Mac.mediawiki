@@ -43,15 +43,28 @@ Download [http://downloads.sourceforge.net/wxpython/wxPython2.8-osx-unicode-2.8.
 ==Installing the rest of CP's dependencies using Homebrew==
 # git clone git://github.com/thouis/homebrew.git CPhomebrew
 # CPhomebrew/bin/brew install -v cellprofiler-dev
-You can start the virtualenv w/ this command
- source CPhomebrew/bin/activate-cpdev
-and start CellProfiler using
- pythonw32 CellProfiler.py
 
-==Starting CellProfiler2.0==
-You should now be able to navigate to CellProfiler source code directory and run:
+Vebjorn had to comment out the following lines (related to matplotlib)
 
-<tt>pythonw32 CellProfiler.py</tt>
+ # Cloning matplotlib from git takes a long time, so download just the source we need.
+ # This is a special version with tkagg turned off as a display option.
+ # The last bit is a tag, but this downloads as a .tar.gz.
+ /usr/bin/curl -k https://github.com/thouis/matplotlib/tarball/v1.0.1-notkagg -L -o /tmp/matplotlib.tgz
+ # We need to use the 32 version of python we created above for matplotlib, as it uses wx.
+ PKG_CONFIG_PATH=/usr/lib/pkgconfig:/usr/X11R6/lib/pkgconfig:${HBPREFIX}/lib/pkgconfig ./python32 ./pip  install /tmp/matplotlib.tgz
+ /bin/rm /tmp/matplotlib.tgz
+
+and replace them with
+
+ ./pip install PIL
+ ./pip install matplotlib
+
+==Starting CellProfiler==
+
+You can start the virtualenv with the following command:
+ <tt>. CPhomebrew/bin/activate-cpdev</tt>
+You should now be able to navigate to CellProfiler source code directory and start CellProfiler:
+ <tt>pythonw32 CellProfiler.py</tt>
 
 = Experimental or cumbersome stuff =
 
