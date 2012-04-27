@@ -23,7 +23,15 @@ If you need to, you can delete an old python framework installations [http://sta
 
 On Mac OS X 10.5, you should install a 32-bit build of Python 2.7. On Mac OS X 10.6 and above, you should install a universal (32-bit and 64-bit) build of Python 2.7. The builds can be downloaded from [http://python.org/download/ python.org].
 
+After installing, verify that typing <tt>python</tt> gives you python build you just installed. The command <tt>type -a python</tt> shows which pythons are found in which order in your path.
+
 It should in theory be possible to use Homebrew to install either a 32-bit build or a universal build, but so far nobody has gotten that to work.
+
+==Install virtualenv==
+
+Download the virtualenv source code from [http://pypi.python.org/pypi/virtualenv#downloads PyPI], unpack it, and install it with
+
+    python setup.py install
 
 ==Install wxPython==
 
