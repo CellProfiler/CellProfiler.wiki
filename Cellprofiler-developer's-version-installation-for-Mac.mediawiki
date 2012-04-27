@@ -61,9 +61,9 @@ and replace them with
 ==Starting CellProfiler==
 
 You can start the virtualenv with the following command:
- <tt>. CPhomebrew/bin/activate-cpdev</tt>
+ . CPhomebrew/bin/activate-cpdev
 You should now be able to navigate to CellProfiler source code directory and start CellProfiler:
- <tt>pythonw32 CellProfiler.py</tt>
+ pythonw32 CellProfiler.py
 
 = Experimental or cumbersome stuff =
 
