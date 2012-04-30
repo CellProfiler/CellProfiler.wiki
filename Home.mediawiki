@@ -59,7 +59,7 @@ To run CellProfiler 2.0 without the graphical user interface, use this:
 
 == What if I want to contribute to CellProfiler? ==
 
-We will be glad to take a look at any code you wish to contribute to the CellProfiler Python project, though we cannot guarantee that the code will be included. 
+We will be glad to take a look at any code you wish to contribute to the CellProfiler Python project, though we cannot guarantee that the code will be included. Keep in mind that any new modules can be run in CellProfiler by placing it in the  "plugins" directory for modules, and setting the plugins directory location in the preferences (accessible via File/Preferences in the CellProfiler menu). 
 
 If you are contributing code, keep these considerations in mind:
 
