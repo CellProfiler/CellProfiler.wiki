@@ -272,8 +272,8 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ==== Resultant outputs and displays ==== 
 * Files produced when running a CP pipeline:
 ** Plain pipeline file with settings (.cp): Text
-** Plain pipeline file with settings and image set listing (.cpi): Text (csv). A text file is created upon running the pipeline (or upon hitting a button within the module) that can be stored/shared/viewed outside of CP and can be loaded by Images in the future if desired. 
-*** Using plain-text csv may lead to large .cpi files (e.g., ~330k image set list csv was ~100MB) , but if it's prohibitive or readability is not useful, we will use binary compression instead.
+** Plain pipeline file with settings and image set listing (.cpi): An .h5 file.
+** Image set listing (.cpx): An .h5 file such that a pre-existing image set can be used with a different pipeline
 ** Output file (.cpo): Includes all the information in the above plus measurements
 *** A .cpo file will just be an .h5 file with a different extension so that dbl-clicking it will allow CP to open it.
 * We can write a file (.html?) for debugging purposes. Lee is concerned about debugging these new modules, particularly with their many complicated interactions.
