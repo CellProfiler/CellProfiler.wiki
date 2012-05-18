@@ -1,4 +1,4 @@
-= The methods that works =
+= The methods that work =
 
 ==Accessing CellProfiler 2.0 source code==
 
