@@ -60,7 +60,9 @@ and had to comment out the following lines in CPhomebrew/Library/Formula/cellpro
 
 and replace them with
 
- ./pip install matplotlib
+ ./pip install git+git://github.com/matplotlib/matplotlib.git
+
+(Just pip install matplotlib didn't work because the released version of matplotlib didn't work with clang.)
 
 ==Starting CellProfiler==
 
