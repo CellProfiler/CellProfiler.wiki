@@ -44,7 +44,11 @@ Download [http://downloads.sourceforge.net/wxpython/wxPython2.8-osx-unicode-2.8.
 # git clone git://github.com/thouis/homebrew.git CPhomebrew
 # CPhomebrew/bin/brew install -v cellprofiler-dev
 
-Vebjorn had to comment out the following lines (related to matplotlib)
+Vebjorn got the following error:
+
+    src/ft2font.h:14:10: fatal error: 'ft2build.h' file not found
+
+and had to comment out the following lines in CPhomebrew/Library/Formula/cellprofiler-dev.rb (related to matplotlib)
 
  # Cloning matplotlib from git takes a long time, so download just the source we need.
  # This is a special version with tkagg turned off as a display option.
