@@ -273,7 +273,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * Files produced when running a CP pipeline:
 ** Plain pipeline file with settings (.cp): Text
 ** Plain pipeline file with settings and image set listing (.cpi): An .h5 file.
-** <s>Image set listing (.cpx): An .h5 file such that a pre-existing image set can be used with a different pipeline<\s>: we decided that this file type is not necessary; a user should have the option to load just an image set listing from a .cpi file
+** <s>Image set listing (.cpx): An .h5 file such that a pre-existing image set can be used with a different pipeline</s>: we decided that this file type is not necessary; a user should have the option to load just an image set listing from a .cpi file
 ** Output file (.cpo): Includes all the information in the above plus measurements
 *** A .cpo file will just be an .h5 file with a different extension so that dbl-clicking it will allow CP to open it.
 * We can write a file (.html?) for debugging purposes. Lee is concerned about debugging these new modules, particularly with their many complicated interactions.
