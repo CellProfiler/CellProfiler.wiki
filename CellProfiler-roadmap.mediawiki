@@ -292,6 +292,9 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 === Take similar approach for Export modules ===
 * '''Plan:''' In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process.  SaveImages probably needs similar attention.
 
+===Other notes===
+* Whatever UI is decided upon, it needs to be capable of multiple instances running simultaneously.
+
 === Other UI improvements/wish list ===
 ==== '''Problem:''' Choosing settings for modules in CellProfiler can be overwhelming for new users ====
 * Ref. user requests [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here] and [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here]
