@@ -205,7 +205,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * We are assuming a conventional module approach (but see 'To decide' below), with the following modules:
 ==== "Module" #1: Images ====
 * '''Function:''' The location of all files to be used in the pipeline is specified based on rules or based on manual selection of folders/subfolders or based on a user-provided text/csv file of image locations or by dragging and dropping. 
-*: [[Images_module_mockup.png|500px|thumb|center|Images mockup]]
+*: [[Images_module_mockup.png|1000px|thumb|center|Images mockup]]
 ** Visual feedback is provided to the user so they can see which files will be processed.
 *** Re: movies, stacks - Just the files will be shown, rather than component slices.
 *** Hover over filename: Shows tooltip/thumbnail
@@ -233,7 +233,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 
 ==== "Module" #2: Metadata====
 * '''Function:''' Handles metadata that is externally stored. Enables either metadata extraction from image filenames/paths or loading a text/csv file of information that the user can match to the images from Images
-*: [[Metadata_module_mockup.png|500px|thumb|center|AssociateMetadata mockup]]
+*: [[Metadata_module_mockup.png|1000px|thumb|center|AssociateMetadata mockup]]
 * This module can use add regexps or an automatic extraction method TBA to pull more data out of paths/filenames
 * Visual feedback is provided to the user: Image file list from Images and extracted/collected metadata per image
 ** Re: movies/stacks - Individual slices from each files will be shown.
@@ -242,7 +242,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 
 ==== "Module" #3: NamesAndTypes ====
 * '''Function:''' The identity of different frames within and between files is associated (e.g., channels of the same field of view are defined)
-*: [[NamesAndTypes_module_mockup.png|500px|thumb|center|NamesAndTypes mockup]]
+*: [[NamesAndTypes_module_mockup.png|1000px|thumb|center|NamesAndTypes mockup]]
 ** Visual feedback is provided to the user of the final image set list, plus any image groupings that are defined.
 ** Metadata from the image header may be extracted and used to help with image set creation or prompt for user confirmation (a la Bio-Formats) 
 ** For handling the more complex cases (stacks, movies, etc): Define groups in next module
@@ -256,7 +256,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 
 ==== "Module" #4: Groups ====
 * '''Function:''' Groups/batches of images are defined (e.g., such as plates) as well as time or 3D relationships are defined.
-*: [[Groups_module_mockup.png|500px|thumb|center|Groups mockup]]
+*: [[Groups_module_mockup.png|1000px|thumb|center|Groups mockup]]
 * Image groups: Subsets of images which are processed independently; used for batches, movies and aggregation operations such as illumination correction and projections
 ** We decided to create groups at the outset rather than in the module which requests them?
 ** Should multiple (possibly overlapping) groupings be allowed? 
