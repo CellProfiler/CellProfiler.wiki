@@ -270,10 +270,11 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 * '''Groups:''' Check 'no' to defining groups
 
 ==== Resultant outputs and displays ==== 
+* The output of these four modules will be a "workspace", the information containing the image set list, the associated metadata and grouping(s) specified by the user, plus whatever else we see fit to include in the future.
 * Files produced when running a CP pipeline:
-** Plain pipeline file with settings (.cp): Text
-** Plain pipeline file with settings and image set listing (.cpi): An .h5 file.
-** <s>Image set listing (.cpx): An .h5 file such that a pre-existing image set can be used with a different pipeline</s>: we decided that this file type is not necessary; a user should have the option to load just an image set listing from a .cpi file
+** Plain pipeline file with settings (.cp): Plain text file
+** Plain pipeline file with settings, along with the current workspace (.cpi): An .h5 file
+** <s>Image set listing (.cpx): An .h5 file such that a pre-existing image set can be used with a different pipeline</s>: we decided that this file type is not necessary; a user should have the option to load just a workspace from a .cpi file
 ** Output file (.cpo): Includes all the information in the above plus measurements
 *** A .cpo file will just be an .h5 file with a different extension so that dbl-clicking it will allow CP to open it.
 * We can write a file (.html?) for debugging purposes. Lee is concerned about debugging these new modules, particularly with their many complicated interactions.
@@ -286,7 +287,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 *** Every imageset created.
 *** All the rules that resulted in this process, at appropriate points.
 ** The user can see what was found, what was extracted, why each file was grouped as it was, etc.  
-*** If we cache the image set lists in a separate file, rather than the .HDF5, it should be in a format like this (HTML, not XML, and not .CSV).  
+*** If we cache the workspaces in a separate file, rather than the .HDF5, it should be in a format like this (HTML, not XML, and not .CSV).  
 *** If we store them in the .HDF5, we should add to each of Images, Metadata, NamesAndTypes, Groups an HTML panel (as a new Settings object type: cps.Feedback, perhaps?) with the relevant information, so the user can see it easily, along with a right-click menu to allow the user to save the html in a file.
 
 === Take similar approach for Export modules ===
