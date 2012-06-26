@@ -209,6 +209,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Visual feedback is provided to the user so they can see which files will be processed.
 *** Re: movies, stacks - Just the files will be shown, rather than component slices.
 *** Hover over filename: Shows tooltip/thumbnail
+*** Double-clicking an image will open it for viewing.
 ** Rules can be used to narrow down the list of files (a la iTunes smart playlist UI)
 ** The file list is normally refreshed in a separate thread on every run of the pipeline or if files change, unless the user clicks "Pause refresh" (useful for cases of large directories that have not changed). 
 *** A warning may also be given allowing the user to abort refreshing if it's taking a long time (with the refreshing continuing in the background until the user responds).
@@ -289,6 +290,15 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** The user can see what was found, what was extracted, why each file was grouped as it was, etc.  
 *** If we cache the workspaces in a separate file, rather than the .HDF5, it should be in a format like this (HTML, not XML, and not .CSV).  
 *** If we store them in the .HDF5, we should add to each of Images, Metadata, NamesAndTypes, Groups an HTML panel (as a new Settings object type: cps.Feedback, perhaps?) with the relevant information, so the user can see it easily, along with a right-click menu to allow the user to save the html in a file.
+
+* With the above considerations in mind, we proposed the following changes to the File menu and will add a new load/save dialog
+*: [[Loading_Saving_options.png|1000px|thumb|center|Load/Save mockup]]
+* Additional notes/clarifications:
+**Menu item list:
+***Use "Load..." instead of "Load Pipeline..." as menu item. Same for "Save".
+*** Remove "Open image" from list of menu items
+**Load/save dialog:
+*** Include warning upon loading if existing pipeline/workspace is not saved. Dialog box will include "Don't show warning again" checkbox, with option to disable/re-enable in preferences.
 
 === Take similar approach for Export modules ===
 * '''Plan:''' In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process.  SaveImages probably needs similar attention.
