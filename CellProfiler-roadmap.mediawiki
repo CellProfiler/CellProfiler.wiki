@@ -291,7 +291,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 *** If we cache the workspaces in a separate file, rather than the .HDF5, it should be in a format like this (HTML, not XML, and not .CSV).  
 *** If we store them in the .HDF5, we should add to each of Images, Metadata, NamesAndTypes, Groups an HTML panel (as a new Settings object type: cps.Feedback, perhaps?) with the relevant information, so the user can see it easily, along with a right-click menu to allow the user to save the html in a file.
 
-* With the above considerations in mind, we proposed the following changes to the File menu and will add a new load/save dialog
+* With the above considerations in mind, we proposed the following changes to the File menu and <s>will add</s> have added (lee) a new load/save dialog
 *: [[Loading_Saving_options.png|1000px|thumb|center|Load/Save mockup]]
 * Additional notes/clarifications:
 **Menu item list:
