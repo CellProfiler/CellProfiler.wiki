@@ -1,3 +1,4 @@
+<img src="images/leek-with-pony-300px.jpg" class="right">
 {{TOCright}}
 This wiki orients developers to CellProfiler-related resources, the structure of CellProfiler’s code, the details of how modules function, the proper use of settings and their display in the user interface, and how image and object measurements are processed and stored.
 
