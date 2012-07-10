@@ -303,6 +303,18 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 === Take similar approach for Export modules ===
 * '''Plan:''' In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process.  SaveImages probably needs similar attention.
 
+=== Legacy pipeline handling ===
+* We have considered the following options:
+*# Attempt to convert settings in LoadImages/LoadData modules to fit those of the workspace modules, remove LoadImages/LoadData, and display the rest
+*#* This approach can get messy since LoadImages covers a lot of functionality (single images, movies, etc)
+*#* We don't want to do this silently since the user probably wouldn't know what to do next afterwards, i.e., LoadImages would be missing and they'd have to figure out that the default image folder has been deprecated
+*#* An alternative is to only attempt conversion for the simplest LoadImages cases
+*#* Might still be doable with judicious messages and prompts to walk the user through the process. 
+*# ''Don't '' attempt to convert LoadImages/LoadData settings but instead just load the pipeline in its entirety
+*#* Either the workspace modules remain unpopulated/disabled or don't appear at all.
+*#* Would need links/text in place to assist users with later conversion if they wish.
+*#* Reassure the user that their pipeline will still work if they choose not to convert at the present time. 
+* We opted for 
 ===Other notes===
 * Whatever UI is decided upon, it needs to be capable of multiple instances running simultaneously.
 
