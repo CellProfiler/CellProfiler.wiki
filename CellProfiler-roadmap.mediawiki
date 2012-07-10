@@ -306,7 +306,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 === Legacy pipeline handling ===
 * We have considered the following options:
 *# Attempt to convert settings in LoadImages/LoadData modules to fit those of the workspace modules, remove LoadImages/LoadData, and display the rest
-*#* This approach can get messy since LoadImages covers a lot of functionality (single images, movies, etc)
+*#: This approach can get messy since LoadImages covers a lot of functionality (single images, movies, etc)
 *#* We don't want to do this silently since the user probably wouldn't know what to do next afterwards, i.e., LoadImages would be missing and they'd have to figure out that the default image folder has been deprecated
 *#* An alternative is to only attempt conversion for the simplest LoadImages cases
 *#* Might still be doable with judicious messages and prompts to walk the user through the process. 
