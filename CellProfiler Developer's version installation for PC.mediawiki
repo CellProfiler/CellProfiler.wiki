@@ -1,6 +1,5 @@
 ==Accessing CellProfiler 2.0 Source Code==
-*To obtain the source code from our SVN repository, we recommend using [http://tortoisesvn.tigris.org/ Tortoise SVN]
-*: Download and install the Tortoise software, then right-click on a drive or folder to bring up the context menu. From there, select "SVN checkout..." and specify the URL of our repository and the destination on your computer. 
+*To obtain the source code from our GitHub repository, we recommend using [http://windows.github.com/ GitHub for Windows]
 ==Downloading CellProfiler's libraries and dependencies==
 * Download and install packages for '''[http://www.python.org/download/ Python 2.7]''' on your machine.
 * You need a Microsoft Compiler installed. It is recommended to obtain and install the free-of-charge [http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11310 Microsoft Windows SDK] for Windows Server 2008 and .NET Framework 3.5. Note that the newer Windows SDK for Windows 7 is not yet supported. Using Visual Studio 2008 Professional might work as well.
