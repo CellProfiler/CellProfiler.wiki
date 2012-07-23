@@ -11,6 +11,8 @@ to install the plugin. There are two ways to enable the plugin. You can define a
 
     nosetests --exe -m "(?:^)test_.*" --with-kill-vm
 
+There are some tests that use images stored in the old SVN respository (https://svn.broadinstitute.org/CellProfiler/trunk/TestImages and ExampleImages). You can either checkout each of these directories to the parent directory of your CellProfiler source or you can define the environment variables, CP_EXAMPLEIMAGES and CP_TESTIMAGES to point to their location elsewhere. Also, for testing the new FileUI branch, you need not install killjavabridge and you should not specify the --with-kill-vm switch to nose.
+
 ===Integrated development environment===
 We use [http://www.wingware.com Wing] as our Python IDE for developing CellProfiler. You can set Wing up to test CellProfiler as follows:
 
