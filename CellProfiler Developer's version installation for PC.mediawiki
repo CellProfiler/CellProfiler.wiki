@@ -22,7 +22,7 @@
 ** Distributed-mode dependencies:
 **# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#zope.interface Zope.interface]: Object interfaces for Python
 **# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#Twisted Twisted]: An event-driven networking engine
-**# Nuageux: Cloud computing package. Use easy_install to install it from the command-line, like this:<br><blockquote>python -m easy_install nuageux</blockquote>
+**# Nuageux: Cloud computing package. Use easy_install to install it from the command-line, like this:</br><blockquote>python -m easy_install nuageux</blockquote>
 ** Ilastik dependencies
 **# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#boost.python Boost.Python]: C++ access from Python
 **# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyq PyQt]: UI framework used by Ilastik
