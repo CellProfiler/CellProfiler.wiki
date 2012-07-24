@@ -4,32 +4,32 @@
 * Download and install packages for '''[http://www.python.org/download/ Python 2.7]''' on your machine.
 * You need a Microsoft Compiler installed. It is recommended to obtain and install the free-of-charge [http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11310 Microsoft Windows SDK] for Windows Server 2008 and .NET Framework 3.5. Note that the newer Windows SDK for Windows 7 is not yet supported. Using Visual Studio 2008 Professional might work as well.
 *: Once installed, set the system environment variables DISTUTILS_USE_SDK and MSSdk to 1 (see [http://docs.python.org/distutils/apiref.html#module-distutils.msvccompiler here] for details). If they are not present, create them.
+
 * Install [http://www.java.com/en/download/index.jsp Java] and the [http://www.oracle.com/technetwork/java/javase/downloads/index.html Java Development Kit]
+
 * Obtain the following packages from this [http://www.lfd.uci.edu/~gohlke/pythonlibs/ site]
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#cython Cython]: Generates C extensions to Python. 
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#mysql-python MySQLdb]: A Python interface to MySQL
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy NumPy]: A Python extension which provides convenient and fast N-dimensional array manipulation. '''Important note:''' You will need to download the NumPy MKL version of the package for compatibility with Scipy.
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy SciPy]:  A library of algorithms and mathematical tools for Python; depends on Numpy.
-*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#wxpython wx]:provides bindings to the wxWidgets cross-platform toolkit. '''Install wxPython-common first, then wxPython'''
-*#: After installing wx, create the text file wx.pth in ''[python_folder]\Lib\site-packages\''. Edit the file so that it has the single line:
-*#: <blockquote>wx-2.8-msw-unicode</blockquote>
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#wxpython wx]:provides bindings to the wxWidgets cross-platform toolkit.'''Install wxPython-common first, then wxPython'''<br>After installing wx, create the text file wx.pth in ''[python_folder]\Lib\site-packages\''. Edit the file so that it has the single line:<br><blockquote>wx-2.8-msw-unicode</blockquote>
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pil Python Imaging Library (PIL)]: Adds support for opening, manipulating, and saving many different image file formats in Python.
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#matplotlib Matplotlib]: A plotting library similar to Matlab's
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#h5py H5py]: for reading and writing HDF5 files
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#setuptools Setuptools] for downloading Python packages
+
 * Install optional packages if you want to run [http://www.ilastik.org Ilastik] or use CellProfiler in distributed computing mode
 ** Distributed-mode dependencies:
 **# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#zope.interface Zope.interface]: Object interfaces for Python
 **# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#Twisted Twisted]: An event-driven networking engine
-**# Nuageux: Cloud computing package. Use easy_install to install it from the command-line, like this:
-**#:<pre>python -m easy_install nuageux</pre>
+**# Nuageux: Cloud computing package. Use easy_install to install it from the command-line, like this:<br><blockquote>python -m easy_install nuageux</blockquote>
 ** Ilastik dependencies
-**#[http://www.lfd.uci.edu/~gohlke/pythonlibs/#boost.python Boost.Python]: C++ access from Python
-**#[http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyq PyQt]: UI framework used by Ilastik
-**#[http://www.lfd.uci.edu/~gohlke/pythonlibs/#vigra Vigra]: Imaging library used by Ilastik
-**#[http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyopengl PyOpenGL]: Python binding of the 3-d OpenGL graphics library
-**#[http://www.lfd.uci.edu/~gohlke/pythonlibs/#qimage2ndarray Qimage2ndarray]: Numpy array <-> Qimage
-**#[http://www.lfd.uci.edu/~gohlke/pythonlibs/#ilastik Ilastik]
+**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#boost.python Boost.Python]: C++ access from Python
+**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyq PyQt]: UI framework used by Ilastik
+**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#vigra Vigra]: Imaging library used by Ilastik
+**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyopengl PyOpenGL]: Python binding of the 3-d OpenGL graphics library
+**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#qimage2ndarray Qimage2ndarray]: Numpy array <-> Qimage
+**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#ilastik Ilastik]
 
 ==Starting CellProfiler==
 * At this point, run <i>python CellProfiler.py</i> from the Microsoft Windows x64 DEBUG build environment command line
