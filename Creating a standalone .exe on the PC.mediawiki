@@ -1,4 +1,4 @@
-You must have [http://www.jrsoftware.org/isinfo.php InnoSetup] and [http://www.py2exe.org/ py2exe] installed on your computer.
+You must have [http://www.jrsoftware.org/isinfo.php InnoSetup] and [http://www.lfd.uci.edu/~gohlke/pythonlibs/#py2exe py2exe] installed on your computer.
 
 To make an installer, cd to the CellProfiler directory and run
 
