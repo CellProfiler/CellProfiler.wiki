@@ -18,18 +18,18 @@
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#h5py H5py]: for reading and writing HDF5 files
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#setuptools Setuptools] for downloading Python packages
 
-* Install optional packages if you want to run [http://www.ilastik.org Ilastik] or use CellProfiler in distributed computing mode
-** Distributed-mode dependencies:
-**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#zope.interface Zope.interface]: Object interfaces for Python
-**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#Twisted Twisted]: An event-driven networking engine
-**# Nuageux: Cloud computing package. Use easy_install to install it from the command-line, like this:</br><blockquote>python -m easy_install nuageux</blockquote>
-** Ilastik dependencies
-**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#boost.python Boost.Python]: C++ access from Python
-**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyq PyQt]: UI framework used by Ilastik
-**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#vigra Vigra]: Imaging library used by Ilastik
-**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyopengl PyOpenGL]: Python binding of the 3-d OpenGL graphics library
-**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#qimage2ndarray Qimage2ndarray]: Numpy array <-> Qimage
-**# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#ilastik Ilastik]
+* Install optional packages if you want to use CellProfiler in distributed computing mode 
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#zope.interface Zope.interface]: Object interfaces for Python
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#Twisted Twisted]: An event-driven networking engine
+*# Nuageux: Cloud computing package. Use easy_install to install it from the command-line, like this:</br><blockquote>python -m easy_install nuageux</blockquote>
+
+* Install optional packages if you want to run [http://www.ilastik.org Ilastik] 
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#boost.python Boost.Python]: C++ access from Python
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyq PyQt]: UI framework used by Ilastik
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#vigra Vigra]: Imaging library used by Ilastik
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyopengl PyOpenGL]: Python binding of the 3-d OpenGL graphics library
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#qimage2ndarray Qimage2ndarray]: Numpy array <-> Qimage
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#ilastik Ilastik]
 
 ==Starting CellProfiler==
 * At this point, run <i>python CellProfiler.py</i> from the Microsoft Windows x64 DEBUG build environment command line
