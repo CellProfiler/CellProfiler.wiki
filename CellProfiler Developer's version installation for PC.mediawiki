@@ -17,7 +17,7 @@
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#matplotlib Matplotlib]: A plotting library similar to Matlab's
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#h5py H5py]: for reading and writing HDF5 files
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#setuptools Setuptools] for downloading Python packages
-
+</br>
 * Install optional packages if you want to use CellProfiler in distributed computing mode 
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#zope.interface Zope.interface]: Object interfaces for Python
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#Twisted Twisted]: An event-driven networking engine
