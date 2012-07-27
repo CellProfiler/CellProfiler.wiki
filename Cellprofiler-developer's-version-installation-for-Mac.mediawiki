@@ -16,7 +16,7 @@ Note that it is possible to have multiple versions of Xcode installed. Use <tt>x
 
 How to get Xcode:
 * Xcode 3.2.6 can be downloaded from [https://developer.apple.com/downloads/index.action Apple] if you have a free developer account.
-* Xcode 4 for Leopard can be installed from the Mac App Store.
+* Xcode 4 for Lion can be installed from the Mac App Store.
 * The Broad's Self Service app no longer has Xcode 3, but it does have Xcode 4.
 
 If you need to uninstall Xcode at any point, the procedure is:
