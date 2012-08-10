@@ -74,28 +74,32 @@ In addition, these users probably have access to a number of powerful desktop co
 Note that this is not a high priority for the Broad environment.
 Note also that separating the GUI from the processing would more readily enable power users to use CP modules as a library (see cellprofiler-dev email from Roy Wollman 10-27)
 * '''Options:'''
-** Speed improvements - multiple approaches: multithreaded, multiprocessing, cluster, distributed processing
+** Speed improvements - multiple approaches: <del>multithreaded,</del> multiprocessing, cluster, distributed processing
 *** Costs/benefits of:
-**** Multithreading (see below, the section on responsiveness)
+<del>**** Multithreading (see below, the section on responsiveness)
 ***** Multithreading is logically breaking and executing a single job on the same processor simultaneously with the results being combined at the end of processing; the processor multitasks by switching between threads.
 ***** Cost: complexity
 ***** Benefit: easier to debug than multiprocessing
-***** Cost: GIL makes it difficult to get full benefit of multiple cores.
+***** Cost: GIL makes it difficult to get full benefit of multiple cores.</del>
 **** Multiprocessing
 ***** Multiprocessing is running several jobs at the same time, one per processor
 ***** Benefit: close to N times faster on N cores (assuming fast reading of images)
 ***** Cost: complexity
 ****** Need to have a mechanism to manage failure in managed processes.
-***** Cost: probably want to use something like 0MQ for communication, so we have a new dependency.
-***** Cost: difficult to debug subprocesses, unless we do some special hacking to manage stdin/stdout/stderr. Lee: If we structure this right, all code could be executed in-proc with a switch. Alternatively, you could start the debugger on the server process and debug there. There are some benefits here - imagine being able to package a "bad" example and consistently replay it into the server.
-***** Benefit: easy to separate bioformats into its own process.
+***** Cost: use 0MQ for communication, so we have a new dependency.
+***** Cost: difficult to debug subprocesses, unless we do some special hacking to manage stdin/stdout/stderr. Lee: If we structure this right, all code could be executed in-proc with a switch. Alternatively, you could start the debugger on the server process and debug there. There are some benefits here - imagine being able to package a "bad" example and consistently replay it into the server. As it stands, it is possible, but difficult to debug running workers, but module code can be debugged in test mode under most circumstances.
+***** Benefit: easy to separate Bioformats and ImageJ into their own process.
 ***** Benefit: 64-bit processing on Mac, while still using 32-bit wxpython for GUI.
 **** Cluster processing
 ***** Cluster processing is (generally) carefully managed and scheduled jobs running on a large, homogenous set of computers. (contrast Distributed processing)
+***** The multiprocessing CellProfiler will run batch jobs in a single thread when run from the command line. Subimager (BioFormats + ImageJ) will run in its own process.
 **** Distributed processing
 ***** Distributed processing is taking advantage of a heterogenous set of computers as they become available, often via using idle desktop machines. (contrast Cluster processing)
 ***** Unify website's distributed computing model with desktop model
 ***** Address issues of fault-tolerance
+***** Address security and permissions issues
+***** The multiprocessing communications core can take advantages of distributed workers
+****** The host needs to communicate with a central broadcaster and the workers need to discover hosts via that broadcaster.
 *****: Ray's thought: circular job queue, jobs removed when results are returned.  Requires careful error catching and reporting to make sure failing jobs don't circulate indefinitely.
 * 'Proposed solution' The following is the solution proposed at the 2001_11_20 meeting.
 
