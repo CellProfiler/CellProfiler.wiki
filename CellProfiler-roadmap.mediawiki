@@ -166,7 +166,7 @@ This issue is quite separable from the rest of the items on our list, so easy to
 *** RPM
 *** Cruise control on Linux
 ** '''Decided 2011_11_22''':
-*** Investigate  Hudson/Jenkins for testing, which might have better git integration.
+*** <del>Investigate  Hudson/Jenkins for testing, which might have better git integration.</del> CruiseControl has adequate GIT support.
 *** Investigate making CellProfiler more of a python+prereqs shell (infrequently updated) with an updatable set of python scripts (easily updatable).
 
 
@@ -191,7 +191,7 @@ Some modules aggregate the results from several image sets, producing results th
 ** Move bioformats to its own process, serving metadata and images to requests, similar to the ImageJ-on-Mac implementation
 **: Note - if implemented correctly, could make this switchable from command line.
 *** Possible Problem: Bioformats too slow in single-thread mode
-**** If bioformats is thread safe, make calls to it nogil and use multiple threads in server.
+**** <del>If bioformats is thread safe, make calls to it nogil and use multiple threads in server.</del>
 ** Solved by multiprocessing / bioformats server changes above.
 
 ==User interface improvements==
@@ -248,11 +248,16 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Visual feedback is provided to the user of the final image set list, plus any image groupings that are defined.
 ** Metadata from the image header may be extracted and used to help with image set creation or prompt for user confirmation (a la Bio-Formats) 
 ** For handling the more complex cases (stacks, movies, etc): Define groups in next module
-* Color handling: Include the same functionality of the ColorToGray module
+<del>* Color handling: Include the same functionality of the ColorToGray module
 ** By this point, RGB images have been identified as such. These images are automatically split apart, with the appropriate number of channel naming UIs (e.g., "[Metadata_Red] is named [OrigRed] and loaded as an [Image - grayscale])
 ** Modules which require handle color (e.g., UnmixColors) are prompted for the identity of the individual channels.
-*** (Lee) I'm wondering if we can use the "load image as grayscale" / "load image as color" to take care of this. I think a naive user with a color image (for instance, a picture of a petri dish taken with a digital camera) will want color images in black and white and will want to force them to be black and white. I can look at all of the images in question and if any are color, and the user chooses "load image as grayscale", I can offer a second choice: "Average of red, green and blue", "Red", "Green", "Blue". This would give users the ultimate flexibility and hopefully it's clear that if you want the red and green and blue channels, you create three separate channels. I don't like scanning all of the images in order to figure out whether or not to put up the choice box - it's expensive and, when the user hits the add button, it will scan all images and show something confusing and inappropriate.
-* This module should be able to recompute its output quickly enough that it's not an issue to recompute each time.  (If not, we can cache it, but not give the user control of regeneration.  It regenerates whenever it's necessary, i.e., its input changes). 
+*** (Lee) I'm wondering if we can use the "load image as grayscale" / "load image as color" to take care of this. I think a naive user with a color image (for instance, a picture of a petri dish taken with a digital camera) will want color images in black and white and will want to force them to be black and white. I can look at all of the images in question and if any are color, and the user chooses "load image as grayscale", I can offer a second choice: "Average of red, green and blue", "Red", "Green", "Blue". This would give users the ultimate flexibility and hopefully it's clear that if you want the red and green and blue channels, you create three separate channels. I don't like scanning all of the images in order to figure out whether or not to put up the choice box - it's expensive and, when the user hits the add button, it will scan all images and show something confusing and inappropriate.</del>
+* Color handling: The user chooses how to interpret image files.
+** Color: All image files have red, green and blue channels (for monochrome images, each channel has identical data). Use ColorToGray to split the channels.
+** Monochrome: All image files have a single monochrome channel. For color images, take the average of the red, green and blue channels.
+** Mask: All image files are interpreted as binary masks. Zero values are background and non-zero are foreground. Color images are converted to monochrome, then to mask.
+** Objects: Pixels that are zero are background. Pixels with identical values (for color images, pixels with identical colors) are grouped within the same object. Multi-plane images can be used to save and load overlapping objects.
+* <del>This module should be able to recompute its output quickly enough that it's not an issue to recompute each time.  (If not, we can cache it, but not give the user control of regeneration.  It regenerates whenever it's necessary, i.e., its input changes). </del> An experiment's image sets are cached in the workspace file after computation. They are computed or retrieved from cache when a run is started (or when entering test mode) or when the user explicitly asks for a refreshed view.
 ** This means we have to limit the ability of the user to modify the imagesets at this point, but having a "skip" (alternatively, an opt-in "include") checkbox for each imageset (possibly in tree form, to allow subdirectories to be toggled as desired?) is sufficient.  These choices should be stored as well.
 * The final image set list output will be stored in the .cpi file (see below).
 
@@ -372,6 +377,7 @@ Ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 
 * Lee: Line up a bunch of example files and try to find the smallest edit distance between each. Use that information to discern a pattern of variability between the files to find the fields that need to be extracted.
 * Ray: Keep a list of perviously used regexps (in the user preferences), and present them to the user ordered by some heuristic like # of of metadata fields extracted * fraction of images matched.
 * Lean on BioFormats to knows the naming conventions/channel IDs for some microscopes and will extract metadata using those convention
+* Implemented solution - added a "Guess" button to the regular expression editor. When pressed, the editor scans through a list of regular expressions for typical microscope output filename formats and selects the first that can successfully parse the example file name.
 '''When to implement:''' Consider this issue later, after Image module is built.
 
 ==== '''Problem:'''  Users are sometimes disoriented when skimming through their list of modules in a pipeline ====
@@ -443,7 +449,7 @@ User ostensibly do this to save memory. This is not a big deal, except in test m
 
 * Create new algorithms for worms (especially on agar)
 
-* If we switch to git, we need to figure out how to use git-hash based version checking.  Or just start hardcoding in versions.
+* If we switch to git, we need to figure out how to use git-hash based version checking.  Or just start hardcoding in versions. (largely done)
 ** For batch profiler, read the GIT hash or SVN:ID from the pipeline and either find or build the appropriate CellProfiler from github:CellProfiler.
 *** Also store 12-digit timestamp.
 ** For compiled versions, display a "nice" version number, starting at "2.0.0"
