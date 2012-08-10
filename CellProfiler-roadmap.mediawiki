@@ -61,11 +61,8 @@ Roadmap progress can be followed at [[Roadmap-progress]]
 * '''Plan:'''
 ** Change the data output format to an on-disk store
 *** We decided to continue to support output files (both HDF5 and MAT) since the overhead is low.
-*** '''To decide:''' HDF5 vs. sqlite vs. <strike>Matlab</strike> vs. ImageRail/SDCubes vs. SciLab/Octave? (ref. user suggestion via Mark [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5528 here])
-*** '''Decided: 2011_11_22:'''
 **** Stay with current HDF5 based format, with index+data arrays.
-**** If ISAC standard comes up with something better, we can move to that.  Lee will stay involved in the ISAC process.
-**** If future HDF5 (HDF6?) has some sort of sparse/masked array type, we could move to a 2D data format indexed by imagenumber/objectnumber.
+**** Consider investigating performance of sparsely allocated (chunked) HDF5 object measurements indexed by imagenumber and objectnumber.
 **** We will leave in .MAT as an output format.
 *** This Problem/Plan is intricately linked to the UI improvements under consideration, so they have to be considered together.
 *** This is a high priority for Lee.
