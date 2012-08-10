@@ -12,7 +12,7 @@ Roadmap progress can be followed at [[Roadmap-progress]]
 ==== '''Problem:''' CellProfiler's developer community lacks good mechanisms for input and contributions ====
 
 * '''Plans (mostly settled):'''
-** Encourage people to write and distribute modules, by hosting a public repository for contributed modules and pipelines (TODO: Peggy Anthony)
+** Encourage people to write and distribute modules, by hosting a public repository for contributed modules and pipelines (TODO: Administrator)
 *** We will use Drupal, linked from cp.org
 *** As modules become popular, vet them, and include them in the main distribution of CellProfiler
 *** As pipelines become popular, include them as example pipelines on cellprofiler.org
@@ -23,7 +23,7 @@ Roadmap progress can be followed at [[Roadmap-progress]]
 *** Frequency: perhaps every 6 months
 ** Update content of Developer's wiki (DONE)
 ** Move Developer's wiki to github's wiki.  This makes it possible to unify contributor management and wiki access, vs. managing two separate logins.  It would also give us the ability to edit wiki pages offline and resolve conflicts, via a git repository. (DONE)
-** Open bug-tracking to outsiders by importing current Jira system to github's issue tracker. This solves [https://jira.broadinstitute.org/browse/IMG-9 IMG-9].  (DONE for CP and CPA; old issues have been left in Jira and write-protected).
+** Open bug-tracking to outsiders by importing current Jira system to github's issue tracker for CP and CPA; leave old issues in Jira and write-protected. This solves [https://jira.broadinstitute.org/browse/IMG-9 IMG-9].  (DONE).
 * '''Proposed plans for enabling external developers to contribute to the CellProfiler project'''
 ** Underlying philosophy: The CellProfiler project is currently largely developed at the Imaging Platform.  We would like to encourage more contributions from the community while maintaining CellProfiler's high quality, and without creating a maintenance nightmare.
 ** The official version of CellProfiler will be managed by the Imaging Platform team. This ensures that the official version of CellProfiler for release is maintained at very high quality, keeping maintenance to a manageable level, which is an important constraint for the project. Changes to this main version are accepted as follows:
@@ -38,14 +38,14 @@ Roadmap progress can be followed at [[Roadmap-progress]]
 **** The developer should keep their branch current by pulling changes from the main project.
 **** Prior to embarking on a branch, the developer should coordinate in advance the direction they are planning as well as technical details of their plan, to ensure that the plans are not inherently incompatible with the planned directions for CellProfiler.
 **** Each branch should have as small, constrained a goal as possible (as opposed to a branch that contains multiple massive changes).  This will ease the ability and likelihood that the branches will eventually be successfully merged back into the project.
-*** New modules added to cellprofiler/modules may be accepted after review and should be accompanied by unit tests, but acceptance of new modules is exceedingly rare since more often new functionality is added as options to existing modules.
+*** New modules added to the main release of CellProfiler (by placement in cellprofiler/modules) may be accepted after review and should be accompanied by unit tests, but acceptance of new modules is exceedingly rare since more often new functionality is added as options to existing modules.
 *** New features:
-**** Hannes's sampling code is an example of a new feature which was quickly integrated. He was careful to make a minimum of assumptions about the code base and made sure his code touched the code base at very few points.  
+**** Hannes Pretorius' sampling code is an example of a new feature which was quickly integrated. He was careful to make a minimum of assumptions about the code base and made sure his code touched the code base at very few points.  
 **** Any feature that changes analysis results for existing pipelines has to be compelling to be considered for inclusion.
 **** Changes to existing modules:
 ***** Changes that make outstanding improvements, but don't have documentation, don't provide for backwards compatibility for pipeline files, or don't have unit tests will need the CellProfiler development team to do some work before being merged.
 ***** Changes that make outstanding improvements and do have tests and backwards compatibility would be accepted after minimal review
-***** Changes that add new functionality of questionable value need to be reviewed by the group - developers should consider whether a plugin module could be submitted
+***** Changes that add new functionality of questionable value need to be reviewed by the group - developers should consider whether a plugin module could be submitted instead
 **** Changes to CellProfiler internals
 ***** The architecture should be discussed on cellprofiler-dev.
 ***** The developer should consider alternative ways to solve the problem. For instance, if someone wants to integrate a connection to a LIMS, s/he should consider ways to run CellProfiler as a process instead.
