@@ -11,13 +11,14 @@ This page contains instructions on how to interface other software with CellProf
 #Download and install [http://knime.org/download-desktop Knime Desktop]
 #Download the [http://www.mysql.com/downloads/connector/j/ MySQL driver] and unzip it somewhere on your local machine 
 #Launch Knime
-## In Knime -> Preferences, open the settings for Knime->Database Driver
-### Add a new driver file and point it to the MySQL driver .jar file you just unzipped.  Click OK and exit Preferences 
-##Add the Database Reader Node 
-###Choose com.mysql.jdbc.Driver (others not tested)
-### EnterDatabase URL, e.g.,  "jdbc:mysql://<''host''>:<''port''>/<''database''>"
+##In Knime -> Preferences, open the settings for Knime->Database Driver
+###Add a new driver file and point it to the MySQL driver .jar file you just unzipped.  Click OK and exit Preferences 
+##Add the Database Reader Node
+###Right-click and Configure Database Reader Node  
+###Choose Database Driver from dropdown as "com.mysql.jdbc.Driver" (others not tested)
+###EnterDatabase URL, e.g.,  "jdbc:mysql://''YourHost'':''YourPort''/''YourDatabase''"
 ###Fill in MySQL username and password
-###Need to fill in SQL statement to get the columns of data you want to work with, e.g. "SELECT ''COL'' FROM ''TABLE''"
-## You can now connect this node to other analysis nodes and access the database columns Selected above   
-
+###Need to fill in "SQL statement" to get the columns of data you want to work with, e.g. "SELECT ''COL'' FROM ''TABLE''"
+###The Database Browser->Fetch Metadata button may help guide you to the database entries.  Double-click entries to enter them into the SQL Statement field
+## You can now connect this node to other analysis nodes and access the database columns SELECTed above   
 ----
