@@ -66,6 +66,10 @@ and replace them with
 
 (Just pip install matplotlib didn't work because the released version of matplotlib didn't work with clang.)
 
+The same fix was effective for the following error, which Vebjorn got on 2013-01-25:
+
+ agg24/include/agg_renderer_outline_aa.h:1368:45: error: binding of reference to type 'agg::line_profile_aa' to a value of type 'const agg::line_profile_aa' drops qualifiers
+
 ==Starting CellProfiler==
 
 You can start the virtualenv with the following command:
