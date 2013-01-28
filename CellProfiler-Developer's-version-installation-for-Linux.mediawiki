@@ -9,7 +9,7 @@ Note that with CellProfiler 2, there is no need for a separate CPCluster anymore
 These instructions will compile and install CellProfiler into a specific directory. If you are looking for an installation on your Linux desktop computer, you might prefer the instructions in the next section.
 
 To fully automatically download, compile and install all prerequisites from scratch, you can use the supplied "Makefile.CP2" from CellProfiler Subversion. It will install almost all prerequisites that are not to be expected in Linux Standard Base installation, except for Java. Start with creating an empty build directory and fetching the Makefile.CP2 alone:<br>
-<tt>svn export https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/Makefile.CP2</tt>
+<tt>https://github.com/CellProfiler/CellProfiler/blob/master/Makefile.CP2</tt>
 
 In the most simple case, the following invocation will download all required packages to this directory, and compile and install CellProfiler 2 trunk version into the directory specified with PREFIX:
 
