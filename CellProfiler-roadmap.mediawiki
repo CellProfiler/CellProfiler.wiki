@@ -185,6 +185,7 @@ Some modules aggregate the results from several image sets, producing results th
 ** Handling aggregation (e.g. CorrectIllumination_calculate / apply, TrackObjects) by running the part of the pipeline to the point of aggregation on all image sets being aggregated, then running the remainder using the aggregate result.
 *** This sort of pipeline will need to either store or recreate partial results that are computed prior to aggregation and used afterwards - for instance, if an image is filtered prior to aggregation and used afterwards, either all filtered images in the aggregate will have to be saved or the filtering step will have to be performed before and after aggregation.
 ** '''Decided 2011_11_22:''' Table until "next" (after UI and multiprocessing)
+*** Note that we aren't convinced it's a great idea to enable this.  It gets tricky when analyses take a ton of time and you don't want to repeat steps later when you tweak something. Example: Yes, it's annoying to have to do an illumination correction pipeline first, then run a separate pipeline for analysis of cells. But it's even more annoying to have them built together in a single pipeline, when you usually need to tweak the analysis pipeline after seeing how the illumination correction pipeline turns out.
 
 ==== '''Problem:''' Bioformats (and Java) do not play well with WX on Mac====
 * '''Possible Plan:'''
