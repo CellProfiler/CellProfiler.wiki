@@ -56,13 +56,13 @@ Roadmap progress can be followed at [[Roadmap-progress]]
 **** People who write plugin modules deserve attention and encouragement. They should get commit privileges and write access to the Wiki to document their work.
 
 ==Infrastructure improvements==
-===='''Problem:''' CellProfiler cannot handle very large analysis runs, except for on a cluster.  The memory usage for the measurements structure is too high.====
+===='''Problem:''' CellProfiler cannot handle very large analysis runs, except for on a cluster.  The memory usage for the measurements structure is too high  ====
 (Secondarily, MAT-format is a poor choice, because there is poor support outside of Matlab.)
-* '''Plan:'''
+* '''Plan (DONE):'''
 ** Change the data output format to an on-disk store
 *** We decided to continue to support output files (both HDF5 and MAT) since the overhead is low.
 **** Stay with current HDF5 based format, with index+data arrays.
-**** Consider investigating performance of sparsely allocated (chunked) HDF5 object measurements indexed by imagenumber and objectnumber.
+**** Consider investigating performance of sparsely allocated (chunked) HDF5 object measurements indexed by imagenumber and objectnumber
 **** We will leave in .MAT as an output format.
 *** This Problem/Plan is intricately linked to the UI improvements under consideration, so they have to be considered together.
 *** This is a high priority for Lee.
@@ -76,12 +76,12 @@ Note also that separating the GUI from the processing would more readily enable 
 * '''Options:'''
 ** Speed improvements - multiple approaches: <del>multithreaded,</del> multiprocessing, cluster, distributed processing
 *** Costs/benefits of:
-<del>**** Multithreading (see below, the section on responsiveness)
+**** <del>Multithreading (see below, the section on responsiveness)
 ***** Multithreading is logically breaking and executing a single job on the same processor simultaneously with the results being combined at the end of processing; the processor multitasks by switching between threads.
 ***** Cost: complexity
 ***** Benefit: easier to debug than multiprocessing
 ***** Cost: GIL makes it difficult to get full benefit of multiple cores.</del>
-**** Multiprocessing
+**** Multiprocessing '''(DONE)'''
 ***** Multiprocessing is running several jobs at the same time, one per processor
 ***** Benefit: close to N times faster on N cores (assuming fast reading of images)
 ***** Cost: complexity
@@ -90,10 +90,10 @@ Note also that separating the GUI from the processing would more readily enable 
 ***** Cost: difficult to debug subprocesses, unless we do some special hacking to manage stdin/stdout/stderr. Lee: If we structure this right, all code could be executed in-proc with a switch. Alternatively, you could start the debugger on the server process and debug there. There are some benefits here - imagine being able to package a "bad" example and consistently replay it into the server. As it stands, it is possible, but difficult to debug running workers, but module code can be debugged in test mode under most circumstances.
 ***** Benefit: easy to separate Bioformats and ImageJ into their own process.
 ***** Benefit: 64-bit processing on Mac, while still using 32-bit wxpython for GUI.
-**** Cluster processing
+**** Cluster processing '''(DONE)'''
 ***** Cluster processing is (generally) carefully managed and scheduled jobs running on a large, homogenous set of computers. (contrast Distributed processing)
 ***** The multiprocessing CellProfiler will run batch jobs in a single thread when run from the command line. Subimager (BioFormats + ImageJ) will run in its own process.
-**** Distributed processing
+**** Distributed processing '''(TABLED AS "NEXT", REQUIRES ADD'L INFRASTRUCTURE)'''
 ***** Distributed processing is taking advantage of a heterogenous set of computers as they become available, often via using idle desktop machines. (contrast Cluster processing)
 ***** Unify website's distributed computing model with desktop model
 ***** Address issues of fault-tolerance
@@ -106,39 +106,34 @@ Note also that separating the GUI from the processing would more readily enable 
 [[Multiprocessing_board.JPG]]
 
 ** Use cases
-*** 32-bit Mac GUI, 64-bit executable, can't run Java AWT in same process as WX
-*** Interactive pipeline execution
+*** '''(DONE)''' 32-bit Mac GUI, 64-bit executable, can't run Java AWT in same process as WX
+*** '''(DONE)''' Interactive pipeline execution
 **** Modules can have an interactive user-interface component
 *** Pipeline with grouping and aggregation
 **** Modules need the input of all images in a group to produce a single aggregate output
 **** Modules need all measurements in a group before performing a final analysis
+**** We have a dependency graph for this but we don't use yet
 *** 8-core desktop machine processing a pipeline at microscope acquisition speed
-*** Informal distributed processing using spare cycles of desktop computers
-*** Cluster image processing
-*** Worker machines do not use the same file namespace as the UI process for multiprocessing
-*** ImageJ plugin execution
+*** '''(TABLED AS "NEXT")''' Distributed processing specific 
+****Informal distributed processing using spare cycles of desktop computers
+**** Cluster image processing
+**** Worker machines do not use the same file namespace as the UI process for multiprocessing
+**** ImageJ plugin execution
 ** Requirements inferred from use cases
-*** UI must be in a separate process from pipeline execution
+*** '''(DONE)''' UI must be in a separate process from pipeline execution
 **** 32-bit Mac GUI, 64-bit executable
-**** multiprocessing
-*** Images must be servable from the UI machine
+**** Multiprocessing
+*** '''(TABLED AS "NEXT", AFTER DISTRIBUTED PROCESSING)''' Images must be servable from the UI machine
 **** UI machine is in different file namespace / filesystem is inaccessible
-*** ImageJ in separate process
+*** '''(DONE)''' ImageJ in separate process
 **** can't run Java AWT in same process as WX
 ** Plan
-*** UI process
+*** UI process '''(DONE)'''
 **** in charge of displaying and editing pipeline
 **** in charge of dispatching  image sets for execution
-*** Worker process
+*** Worker process '''(DONE)'''
 **** responsible for executing pipeline
-*** Bioformats webserver '''Complete'''
-**** Subimager = web server, project is http://www.github.com/CellProfiler/Subimager
-**** Client currently resides at http://www.github.com/LeeKamentsky/CellProfiler in the Subimager branch
-**** image request - decode URL, fetch file, return compressed array of 64-bit floating point values in proprietary format (accurate representation of all file formats, essentially no difference in transfer size after compression, alternate uses for webserver are not a design goal, proprietary format eliminates need for BioFormats to write a .TIF to disk and to read that .TIF on the webserver and for CellProfiler to write the .TIF to disk and read it using LIBTIFF.)
-**** metadata request - turn metadata into XML and transmit
-**** image save request - write file as directed by URL - transfer of data in proprietary format.
-*** ImageJ server
-*** Pipeline execution wire protocol
+*** Pipeline execution wire protocol '''(CHANGED STRATEGY: TO BE DETAILED BY LEE)'''
 **** UI packages pipeline + URL measurements in an HDF5-encoded binary,
 **** UI send the binary to the worker process with instructions:
 ***** Am I in test mode? (if so, UI communicates with a single worker which holds onto pipeline state)
@@ -153,12 +148,12 @@ Note also that separating the GUI from the processing would more readily enable 
 ***** Interactive modules can pickle some data into a blob from within the worker process. The worker process sends the blob to the UI which runs the module's "run_interactive" method which returns data that can be used by the worker process (which continues when it gets the message back)
 
 ==== '''Problem:'''  UI unresponsive during processing====
-* '''Plan:'''  Improve CellProfiler pipeline threading model
+* '''Plan (DONE):'''  Improve CellProfiler pipeline threading model
 ** GUI thread / pipeline thread / message passing using GUI events
 
 ==== '''Problem:''' The build process for CellProfiler is problematic in some ways and for some platforms. ====
 This issue is quite separable from the rest of the items on our list, so easy to divide up the work.
-* '''Plan:'''
+* '''Plan (TO BE SOLVED BY BUILD ENGINEER):'''
 ** Mac 64-bit build
 ** Linux build (Student at WNEU is working on this)
 ** Run Cruise Control as a service in the Mac and PC platforms so that it starts if computers are rebooted
@@ -174,26 +169,22 @@ This issue is quite separable from the rest of the items on our list, so easy to
 * '''Plan:'''
 ** Work with Ilastik developers to come up with a way to automate CP's interaction with Ilastik via command line or some sort of client/server protocol.
 
-==== '''Problem:''' Database is not normalized====
-* '''Plan:''' 
-** Revisit the [[NarrowDB]] idea (and see that page for futher discussion of its benefits
-** '''Decided 2011_11_22''': Drop NarrowDB in favor of HDF5 for per-cell analysis.
-
 ==== '''Problem:''' Pipelines don't support aggregation====
 Some modules aggregate the results from several image sets, producing results that are used by each image set downstream. For instance, a user might want to train a worm model and apply it in the same pipeline or might want to create an illumination correction function and then apply it later in the pipeline. Users may want to aggregate over different metadata axes - for instance, illumination correction to time-lapse data where illumination correction might be done on an entire plate at a single time point (to account for that day's lamp intensity) and aggregation on all time points for a single site for tracking (e.g., user request [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5413 here]).  Note that there are workarounds (running a few pipelines sequentially) that have been working fairly well, making this less urgent.
 * '''Plan:'''
 ** Handling aggregation (e.g. CorrectIllumination_calculate / apply, TrackObjects) by running the part of the pipeline to the point of aggregation on all image sets being aggregated, then running the remainder using the aggregate result.
 *** This sort of pipeline will need to either store or recreate partial results that are computed prior to aggregation and used afterwards - for instance, if an image is filtered prior to aggregation and used afterwards, either all filtered images in the aggregate will have to be saved or the filtering step will have to be performed before and after aggregation.
-** '''Decided 2011_11_22:''' Table until "next" (after UI and multiprocessing)
+** '''(TABLED AS "NEXT")''' (after UI and multiprocessing)
 *** Note that we aren't convinced it's a great idea to enable this.  It gets tricky when analyses take a ton of time and you don't want to repeat steps later when you tweak something. Example: Yes, it's annoying to have to do an illumination correction pipeline first, then run a separate pipeline for analysis of cells. But it's even more annoying to have them built together in a single pipeline, when you usually need to tweak the analysis pipeline after seeing how the illumination correction pipeline turns out.
 
-==== '''Problem:''' Bioformats (and Java) do not play well with WX on Mac====
+==== '''Problem:''' Bioformats (and Java) do not play well with WX on Mac ====
 * '''Possible Plan:'''
 ** Move bioformats to its own process, serving metadata and images to requests, similar to the ImageJ-on-Mac implementation
 **: Note - if implemented correctly, could make this switchable from command line.
 *** Possible Problem: Bioformats too slow in single-thread mode
 **** <del>If bioformats is thread safe, make calls to it nogil and use multiple threads in server.</del>
 ** Solved by multiprocessing / bioformats server changes above.
+** 2013_03_26: MARKED AS DONE
 
 ==User interface improvements==
 
@@ -225,12 +216,14 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 **# A linear list of files (e.g., output of Images)
 **# An image set list of files (e.g., output of NamesAndTypes and/or Grouping; see below).
 *** (Lee) Should there be a File / Import menu command or should there be something on the Images page that lets you load a file that has the image paths in it? Note that the user may have one of a number of intentions: totally bypass the purposes of these modules with a .CSV that gives the files and metadata for an image set / specify files and their metadata as a replacement or augmentation of data in Images / specify metadata for files.
+**** 2013_03_26: DONE - EITHER USE LOADDATA OR TEXT DRAG/DROP
+
 *** Both of these file types can be decorated with columns so that Images can distinguish between them.
 ** Someday, we may let it connect straight to an instruments's DB and grab all files and metadata.
 * We are all agreed that we want to get rid of the default input/output folder boxes in the main GUI. However, we would like to keep the default folder concept, e.g., the same pipeline can be applied to different sets of images by just changing the input folders in the Image module without fear of accidentally forgetting to change the pathnames in several different modules
 ** There seems to be no need for a default input folder, since it will be replaced by the Image module functionality.
 ** The default output folder is asked for only by the Export modules, which will have their own separate section. Therefore, the output location should be obtained at that point, and referred to by a appropriate placeholder (name TBD) if needed by the upstream analysis modules (input folder caching and rebasing will need to be dealt with)
-* The output of the expensive file-system searching and file-based metadata extraction is the only output of these initial modules that should be cached.
+* (DONE) The output of the expensive file-system searching and file-based metadata extraction is the only output of these initial modules that should be cached.
 ** For speed's sake, the first time the director(ies) are searched, we cache every file found (we have to list all of them, anyway) regardless of any filters, along with the rules in Images used to filter those files for display, and any in-file metadata extracted by bioformats. 
 ** The user only sees the filtered files, but debugging Images from the cached result is still possible.
 
@@ -259,7 +252,8 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Mask: All image files are interpreted as binary masks. Zero values are background and non-zero are foreground. Color images are converted to monochrome, then to mask.
 ** Objects: Pixels that are zero are background. Pixels with identical values (for color images, pixels with identical colors) are grouped within the same object. Multi-plane images can be used to save and load overlapping objects.
 * <del>This module should be able to recompute its output quickly enough that it's not an issue to recompute each time.  (If not, we can cache it, but not give the user control of regeneration.  It regenerates whenever it's necessary, i.e., its input changes). </del> An experiment's image sets are cached in the workspace file after computation. They are computed or retrieved from cache when a run is started (or when entering test mode) or when the user explicitly asks for a refreshed view.
-** This means we have to limit the ability of the user to modify the imagesets at this point, but having a "skip" (alternatively, an opt-in "include") checkbox for each imageset (possibly in tree form, to allow subdirectories to be toggled as desired?) is sufficient.  These choices should be stored as well.
+** <strike>This means we have to limit the ability of the user to modify the imagesets at this point, but having a "skip" (alternatively, an opt-in "include") checkbox for each imageset (possibly in tree form, to allow subdirectories to be toggled as desired?) is sufficient.  These choices should be stored as well.</strike>
+** Not feasible to be keep track of all modifications to the imageset. User has only one path: Remove individual files/folders from image list.
 * The final image set list output will be stored in the .cpi file (see below).
 
 ==== "Module" #4: Groups ====
@@ -285,7 +279,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** <s>Image set listing (.cpx): An .h5 file such that a pre-existing image set can be used with a different pipeline</s>: we decided that this file type is not necessary; a user should have the option to load just a workspace from a .cpi file
 ** Output file (.cpo): Includes all the information in the above plus measurements
 *** A .cpo file will just be an .h5 file with a different extension so that dbl-clicking it will allow CP to open it.
-* We can write a file (.html?) for debugging purposes. Lee is concerned about debugging these new modules, particularly with their many complicated interactions.
+* (OPTIONAL) We can write a file (.html?) for debugging purposes. Lee is concerned about debugging these new modules, particularly with their many complicated interactions.
 ** If we provide a verbose but readable and navigable log of what each module is doing, we can allow the user to do more of their own debugging, and make it easier for us when they can't manage to fix problems on their own.
 ** Provide a dynamic display of:
 *** Every file we saw while walking the source directories, marking every file removed for not matching filters.
@@ -310,18 +304,19 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 === Take similar approach for Export modules ===
 * '''Plan:''' In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process.  SaveImages probably needs similar attention.
 
-=== Legacy pipeline handling ===
-* We have considered the following options:
-*# Attempt to convert settings in LoadImages/LoadData modules to fit those of the workspace modules, remove LoadImages/LoadData, and display the rest
-*#: This approach can get messy since LoadImages covers a lot of functionality (single images, movies, etc)
-*#: We don't want to do this silently since the user probably wouldn't know what to do next afterwards, i.e., LoadImages would be missing and they'd have to figure out that the default image folder has been deprecated
-*#: An alternative is to only attempt conversion for the simplest LoadImages cases
-*#: Might still be doable with judicious messages and prompts to walk the user through the process. 
-*#* ''Don't '' attempt to convert LoadImages/LoadData settings but instead just load the pipeline in its entirety
-*#*: Either the workspace modules remain unpopulated/disabled or don't appear at all.
-*#*: Would need links/text in place to assist users with later conversion if they wish.
-*#*: Reassure the user that their pipeline will still work if they choose not to convert at the present time. 
-* We opted for loading the pipeline in entirety, and disabling workspace modules
+=== Legacy pipeline handling  ===
+* '''Plan (DONE):'''
+**We have considered the following options:
+**# Attempt to convert settings in LoadImages/LoadData modules to fit those of the workspace modules, remove LoadImages/LoadData, and display the rest
+**#: This approach can get messy since LoadImages covers a lot of functionality (single images, movies, etc)
+**#: We don't want to do this silently since the user probably wouldn't know what to do next afterwards, i.e., LoadImages would be missing and they'd have to figure out that the default image folder has been deprecated
+**#: An alternative is to only attempt conversion for the simplest LoadImages cases
+**#: Might still be doable with judicious messages and prompts to walk the user through the process. 
+**#* ''Don't '' attempt to convert LoadImages/LoadData settings but instead just load the pipeline in its entirety
+**#*: Either the workspace modules remain unpopulated/disabled or don't appear at all.
+**#*: Would need links/text in place to assist users with later conversion if they wish.
+**#*: Reassure the user that their pipeline will still work if they choose not to convert at the present time. 
+** We opted for loading the pipeline in entirety, and disabling workspace modules
 
 ===Other notes===
 * Whatever UI is decided upon, it needs to be capable of multiple instances running simultaneously.
@@ -393,22 +388,22 @@ Ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 
 **This can be implemented as a "fake" module so as not to break the current moduleview model. The settings view will be a single setting allowing the user to edit the separator text.
 '''When to implement:''' Nicety, not a high priority.
 
-===='''Problem:''' Skip selected modules temporarily (e.g., saving images, object tracking)  ====
+===='''Problem:''' Skip selected modules temporarily (e.g., saving images, object tracking)   ====
 Ref. user request [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p6130 here]
-'''Plan:''' Allow user to disable/enable module from right-click context module on module name. Gray out a disabled module, and treat it as if it were absent; let the user handle things if down-stream modules complain/warn if dependencies lost.
+'''Plan (DONE):''' Allow user to disable/enable module from right-click context module on module name. Gray out a disabled module, and treat it as if it were absent; let the user handle things if down-stream modules complain/warn if dependencies lost.
 '''When to implement:''' Not a high priority, but should be easy.
 
-==== '''Problem:''' Users have trouble finding which module generated a particular output image or object. ====
-'''Plan:''' Create more informative image/object display
+==== '''Problem:''' Users have trouble finding which module generated a particular output image or object  ====
+'''Plan (DONE):''' Create more informative image/object display
 * Discreetly highlight the module when the user mouses over the image/object subscriber
 ** Ray says: This is going to be difficult or impossible on the Mac, at least via WX, and not that nice on Windows, even (it will have to be via the idle event, I think).
 * Display the originating module as a display next to the drop-down menu.
 * Decided not to display the module number to the left of the module in the pipeline view.
 '''When to implement:''' Implemented by Ray in ''more-navigable-subscribers'' branch
 
-==== '''Problem:''' Re-use of image names ====
+==== '''Problem:''' Re-use of image names  ====
 User ostensibly do this to save memory. This is not a big deal, except in test mode, when things break down.
-'''Plan:'''  Better handling of re-use of image names in pipeline. Do one of the following
+'''Plan (WON'T FIX):'''  Better handling of re-use of image names in pipeline. Do one of the following
 # (a) Warning to reuse names, (b) deprecate reusing names (possibly indefinitely), (c) fix the test mode bug above
 # (a) Error to reuse names (b) make pipeline.load() fix up old pipelines that reuse names
 * Decided to NOT error/warn and assume the user knows what they are doing.
