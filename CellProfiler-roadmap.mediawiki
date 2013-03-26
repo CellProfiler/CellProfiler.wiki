@@ -178,13 +178,12 @@ Some modules aggregate the results from several image sets, producing results th
 *** Note that we aren't convinced it's a great idea to enable this.  It gets tricky when analyses take a ton of time and you don't want to repeat steps later when you tweak something. Example: Yes, it's annoying to have to do an illumination correction pipeline first, then run a separate pipeline for analysis of cells. But it's even more annoying to have them built together in a single pipeline, when you usually need to tweak the analysis pipeline after seeing how the illumination correction pipeline turns out.
 
 ==== '''Problem:''' Bioformats (and Java) do not play well with WX on Mac ====
-* '''Possible Plan:'''
+* '''Possible Plan (DONE):'''
 ** Move bioformats to its own process, serving metadata and images to requests, similar to the ImageJ-on-Mac implementation
 **: Note - if implemented correctly, could make this switchable from command line.
 *** Possible Problem: Bioformats too slow in single-thread mode
 **** <del>If bioformats is thread safe, make calls to it nogil and use multiple threads in server.</del>
 ** Solved by multiprocessing / bioformats server changes above.
-** 2013_03_26: MARKED AS DONE
 
 ==User interface improvements==
 
