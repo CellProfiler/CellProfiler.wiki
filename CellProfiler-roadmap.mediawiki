@@ -109,7 +109,7 @@ Note also that separating the GUI from the processing would more readily enable 
 *** '''(DONE)''' 32-bit Mac GUI, 64-bit executable, can't run Java AWT in same process as WX
 *** '''(DONE)''' Interactive pipeline execution
 **** Modules can have an interactive user-interface component
-*** Pipeline with grouping and aggregation
+*** '''(TABLED AS "NEXT")''' Pipeline with grouping and aggregation
 **** Modules need the input of all images in a group to produce a single aggregate output
 **** Modules need all measurements in a group before performing a final analysis
 **** We have a dependency graph for this but we don't use yet
