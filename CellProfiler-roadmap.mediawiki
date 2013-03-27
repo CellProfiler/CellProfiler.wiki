@@ -21,9 +21,9 @@ Roadmap progress can be followed at [[Roadmap-progress]]
 *** Future session (hackathon): Invite cp-dev and cpa-dev mailing lists, hopefully bring in Ray, and people from ETH, EMBL, UToronto, etc
 *** Locations: often at the Broad Institute (Cambridge, MA, USA), but definitely hold some in Europe
 *** Frequency: perhaps every 6 months
-** Update content of Developer's wiki (DONE)
-** Move Developer's wiki to github's wiki.  This makes it possible to unify contributor management and wiki access, vs. managing two separate logins.  It would also give us the ability to edit wiki pages offline and resolve conflicts, via a git repository. (DONE)
-** Open bug-tracking to outsiders by importing current Jira system to github's issue tracker for CP and CPA; leave old issues in Jira and write-protected. This solves [https://jira.broadinstitute.org/browse/IMG-9 IMG-9].  (DONE).
+** Update content of Developer's wiki '''(DONE)'''
+** Move Developer's wiki to github's wiki.  This makes it possible to unify contributor management and wiki access, vs. managing two separate logins.  It would also give us the ability to edit wiki pages offline and resolve conflicts, via a git repository. '''(DONE)'''
+** Open bug-tracking to outsiders by importing current Jira system to github's issue tracker for CP and CPA; leave old issues in Jira and write-protected. This solves [https://jira.broadinstitute.org/browse/IMG-9 IMG-9]. '''(DONE)'''.
 * '''Proposed plans for enabling external developers to contribute to the CellProfiler project'''
 ** Underlying philosophy: The CellProfiler project is currently largely developed at the Imaging Platform.  We would like to encourage more contributions from the community while maintaining CellProfiler's high quality, and without creating a maintenance nightmare.
 ** The official version of CellProfiler will be managed by the Imaging Platform team. This ensures that the official version of CellProfiler for release is maintained at very high quality, keeping maintenance to a manageable level, which is an important constraint for the project. Changes to this main version are accepted as follows:
