@@ -208,7 +208,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ** Loading other input file types: Illumination correction, ilastik classifier, FilterObjects rules.
 *** All files found will be shown, not just BioFormats-compatible, because user can filter out unwanted ones
 *** Choose these files here, and have Metadata/NamesAndTypes sort them out/link to images, e.g., associate 1 rules file per plate.
-* We can now get rid of the file list panel (lower left window in GUI for default input folder)
+* '''(DONE)''' We can now get rid of the file list panel (lower left window in GUI for default input folder)
 ** Use ''File > Open Image'' and ''File > Load Pipeline''
 ** Or use Images to get visual feedback of what's in a folder
 ** Two types of files can be imported via this module:
@@ -216,7 +216,6 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 **# An image set list of files (e.g., output of NamesAndTypes and/or Grouping; see below).
 *** (Lee) Should there be a File / Import menu command or should there be something on the Images page that lets you load a file that has the image paths in it? Note that the user may have one of a number of intentions: totally bypass the purposes of these modules with a .CSV that gives the files and metadata for an image set / specify files and their metadata as a replacement or augmentation of data in Images / specify metadata for files.
 **** 2013_03_26: DONE - EITHER USE LOADDATA OR TEXT DRAG/DROP
-
 *** Both of these file types can be decorated with columns so that Images can distinguish between them.
 ** Someday, we may let it connect straight to an instruments's DB and grab all files and metadata.
 * We are all agreed that we want to get rid of the default input/output folder boxes in the main GUI. However, we would like to keep the default folder concept, e.g., the same pipeline can be applied to different sets of images by just changing the input folders in the Image module without fear of accidentally forgetting to change the pathnames in several different modules
