@@ -219,7 +219,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 *** Both of these file types can be decorated with columns so that Images can distinguish between them.
 ** Someday, we may let it connect straight to an instruments's DB and grab all files and metadata.
 * We are all agreed that we want to get rid of the default input/output folder boxes in the main GUI. However, we would like to keep the default folder concept, e.g., the same pipeline can be applied to different sets of images by just changing the input folders in the Image module without fear of accidentally forgetting to change the pathnames in several different modules
-** There seems to be no need for a default input folder, since it will be replaced by the Image module functionality.
+** There seems to be no need for a default input folder, since it will be replaced by the Image module functionality. '''(DONE)'''
 ** The default output folder is asked for only by the Export modules, which will have their own separate section. Therefore, the output location should be obtained at that point, and referred to by a appropriate placeholder (name TBD) if needed by the upstream analysis modules (input folder caching and rebasing will need to be dealt with)
 * '''(DONE)''' The output of the expensive file-system searching and file-based metadata extraction is the only output of these initial modules that should be cached.
 ** For speed's sake, the first time the director(ies) are searched, we cache every file found (we have to list all of them, anyway) regardless of any filters, along with the rules in Images used to filter those files for display, and any in-file metadata extracted by bioformats. 
