@@ -1,5 +1,5 @@
 ===Introduction ===
-We have provided a module template which illustrates the basic structure that is described below: [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/plugins/imagetemplate.py imagetemplate.py]
+We have provided a module template which illustrates the basic structure that is described below: [https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/plugins/imagetemplate.py imagetemplate.py]
 
 CellProfiler splits internal data into two broad categories: 
 * '''Pipeline data:''' Data that does not change from run to run, i.e., the modules in your pipeline and their settings. 
@@ -64,7 +64,7 @@ Below are the methods called while running a pipeline; the calling order corresp
 *** ''post_group:'' Perform any necessary post-group processing. Modules that aggregate can write their results during this stage. For instance, [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/saveimages.py?r=trunk SaveImages] writes out aggregate images during post_group.
 ** ''post_run:'' Tell each module to perform post-run processing (for instance, [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/exporttospreadsheet.py?r=trunk ExportToSpreadsheet] writes its spreadsheets in post_run)
 
-=== ''cpmodule'' ===
+===cpmodule===
 ''cellprofiler.cpmodule.CPModule'' is the Python class that represents a CellProfiler module. Modules have settings. These settings hold the parameters that control the module's operation. They are loaded and saved in the pipeline file and are displayed in the UI.
 
 A module has methods that do things as the pipeline is run. The module also has methods that tell pipeline users about what the module does. If you write a module, you'll have to fill in some or all of these methods in order to get your module to communicate with other modules and the user interface.
@@ -324,7 +324,7 @@ Modules get their data from images, objects and/or measurements. CellProfiler ha
                object_name, self.measurement.value)
            ...
 
-=== ''workspace'' ===
+=== workspace ===
 The [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/workspace.py?r=trunk workspace] is a central location for the data needed to process an image set.
 * A module's ''run'' method gets called with the workspace for the current image set.
 * A module's ''post_group'' method gets called with the workspace for the last image set in the group.
@@ -339,7 +339,7 @@ The workspace has properties that provide access to the image set and the image 
 
 Finally, the workspace controls a module's figure window.
 
-=== ''objects'' ===
+===objects===
 Segmentation (and other operations) group collections of pixel positions into ''objects''. CellProfiler represents this data as a two-dimensional array of integer values. The special value, "0", marks a position as being outside of any object; all pixels with the same value, other than zero, are part of the same object. This value is used in CellProfiler to represent the object; for instance, the value is used as the one-based index into the object's measurements and the value is used to identify the object as being the parent of some other object. We refer to the array as the "labels matrix" in the code.
 
 Each image set's workspace has an object set. This object set is a dictionary that links the name for an object to its representation. You can find the classes for ''ObjectSet'' and ''Objects'' [http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/objects.py?r=trunk here]. You can get objects by name like this:
@@ -364,7 +364,7 @@ There is a third labels matrix, "small_removed_segmented".  This is a labels mat
 
 You can access the image that was used during segmentation through the "parent_image" property. This image may have secondary properties that are useful during downstream analysis. The image mask and cropping can be used to exclude areas in other channels from consideration during measurement.
 
-=== ''cpimage'' ===
+===cpimage===
 ''cpimage'' holds the three classes that define how images are handled in CellProfiler: ''Image'', ''ImageSet'' and ''ImageSetList''. These correspond to three levels of image hierarchy: a single image, a set of images that are processed together by one iteration of the pipeline and the list of all image sets to be run by the pipeline. A module builds the image set list during ''prepare_run'', inserts images into image sets during ''prepare_run'' and ''run'' and processes the images during ''run''.
 
 ====Image====
@@ -427,7 +427,7 @@ The image set list operates in one of two modes: by image set index or by key. T
 
 Most modules make little or no use of image set lists; typically the image set list is used behind the scenes by CellProfiler and modules use the image set that's in the workspace.
 
-=== ''measurements''===
+===measurements===
 CellProfiler saves measurements made on images and objects in the ''Measurements'' structure which is accessible through the workspace. ''Measurements'' organizes measurements by object name, feature and image set. Image measurements are stored using the special object name, "Image" (cellprofiler.measurements.IMAGE is the symbolic name) and there are methods for saving and retrieving image measurements and object measurements. Each measurement is named by a measurement name; the measurement name should describe the measurement, for instance, "Intensity_MeanIntensity_GFP" is the feature name for the mean intensity measurement taken on the GFP channel.
 
 Most modules only save measurements. You can use the ''add_image_measurement'' method to record an image-wide measurement made on the current image set. For instance:
@@ -472,3 +472,15 @@ CellProfiler has a standardized nomenclature for features; this helps out in the
 * ''Scale:'' The "Scale" part of the measurement can be used to capture the scale in pixels that was used when making a measurement. It can also be used as a catch-all for parameters used when making the measurement in order to distinguish two measurements made using the same algorithm, image and/or object. For instance, texture measurements are made by correlating pixels that are a certain distance away from each other; "3" and "5" in "Texture_Gabor_Actin_3" and "Texture_Gabor_Actin_5" designate two measurements of the Gabor transform, made on the Actin image at scales of 3 and 5.
 
 Modules define the categories, feature names, objects, images and scales using the methods, "get_categories", "get_measurements", "get_measurement_images", "get_measurement_objects" and "get_measurement_scales". Modules also define the measurements they output using "get_measurement_columns". A module must report each measurement it makes using "get_measurement_columns". It should report each measurement it makes using the other methods in order to let the user select those measurements in the user interface. The [https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/measuretexture.py measuretexture.py] module is a good example of a module that defines these methods.
+====HDF5 Measurement and Workspace Format====
+Measurements are stored in an [http://www.hdfgroup.org/HDF5 HDF5] file. The workspace is also stored in an HDF5 file using an augmented measurements file format. HDF5 files are composed of three types of data:
+* '''Groups''': conceptually similar to folders, groups are containers that can hold other groups or datasets.
+* '''Datasets''': datasets are N-dimensional arrays that can hold string and numeric data.
+* '''Attributes''': attributes are small taglike items of data that can be used to decorate groups or datasets.
+Each group, dataset and attribute has a name that can be used to fetch it from its container. The names can be strung together to describe the path to an item, for instance, "/Measurements/2013-04-10-15-16-00/Images/Metadata_Plate" refers to the Metadata_Plate group within the Images group, etc.
+
+All Measurements files and workspaces have a dataset named "/Version" which contains a single integer version number. The current version number is "1".
+=====Measurements group=====
+Measurements are stored inside the "Measurements" group. We have added a two-level hierarchy to the group to allow a single file to store results from any number of CellProfiler runs, but at present, each measurements file contains only one set of measurements. Each set of measurements is designated with a timestamp whose format is YYYY-MM-DD-HH-mm-SS where YYYY is year, MM is month, DD is day, HH is a 0-23 hour, mm is minute and SS is second. The latest measurement set is the last alphabetically so the convention is to sort them all and take the last if there's any ambiguity about which should be used.
+
+Each measurement object has a corresponding group within the timestamp group. 
