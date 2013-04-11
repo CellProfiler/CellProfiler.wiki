@@ -483,4 +483,51 @@ All Measurements files and workspaces have a dataset named "/Version" which cont
 =====Measurements group=====
 Measurements are stored inside the "Measurements" group. We have added a two-level hierarchy to the group to allow a single file to store results from any number of CellProfiler runs, but at present, each measurements file contains only one set of measurements. Each set of measurements is designated with a timestamp whose format is YYYY-MM-DD-HH-mm-SS where YYYY is year, MM is month, DD is day, HH is a 0-23 hour, mm is minute and SS is second. The latest measurement set is the last alphabetically so the convention is to sort them all and take the last if there's any ambiguity about which should be used.
 
-Each measurement object has a corresponding group within the timestamp group. 
+Each measurement object has a corresponding group within the timestamp group. There are measurement objects for each of the "objects" created by identify and similar modules. The measurements also contain three special "objects", '''Experiment''', '''Images''' and '''Relationships''':
+* '''Images''': one data element is recorded per feature per image. Crucial image measurements are:
+** '''ImageNumber''': the image number for each image set. Image numbers uniquely identify an image set and are used elsewhere to refer to the image set.
+** '''GroupNumber''': for grouped image sets, all image sets in the same group have the same group number
+** '''GroupIndex''': for grouped image sets, image sets in the same group are numbered by group index
+** '''URL_'''image: Each input image in the image set has a URL or URL-encoded pathname. For instance, if a channel is named, "DNA", the path to its file is stored in the URL_DNA measurement.
+** '''Series_'''image and '''Frame_'''image: for .flex files, .tif stacks and movies, the '''Frame_''' measurement specifies the zero-based index of the image plane to be used in the image set. .flex files can contain multiple stacks. Each stack has a series index which is recorded by the '''Series_''' measurement.
+* '''Experiment''': one data element is recorded per experiment. '''Experiment''' contains several important data items, recorded as string measurements:
+** '''Pipeline_Pipeline''': This measurement contains the pipeline text for the pipeline that was used to produce the analysis.
+** '''ChannelType_''': The image set for an analysis is stored in the images table - one URL per channel is stored per image set. The experiment table has one ChannelType_''image-name'' measurement per channel with an indicator of the type of data for the channel, e.g. "Grayscale", "Color" or "Object".
+** '''Metadata_Tags''': The '''Metadata_Tags''' measurement contains a JSON-encoded list of the metadata tags that uniquely identify an image set for image sets ordered by metadata.
+* '''Relationships''': The '''Relationships''' group and its subgroups are used to store object-object relationships. Examples of relationships are frame-to-frame linking of objects in a time series or neighbor relationships recorded by the ''RelateObjects'' or ''MeasureObjectNeighbors'' modules.
+
+=====Measurement HDF5 structure=====
+CellProfiler uses two datasets to encode measurements, '''index''' and '''data'''. A measurement's datasets are stored in the group, "/Measurements/''timestamp''/''object-name''/''feature-name''".
+
+The '''index''' dataset is an Nx3 chunked array that is used to address the range of measurement values for each image set. Each row of the array is a 3-tuple of image number, start and end of the range of values within the '''data''' dataset. For object measurements, the first element of the range corresponds to the value recorded for object # 1 and subsequent objects' values appear afterwards. A single measurement is recorded in the '''data''' dataset for image measurements and a single measurement overall is recorded for experiment measurements.
+
+The '''data''' dataset can have a numeric or variable-length string type. Strings are stored using the utf-8 encoding.
+
+'''Example''': image set 1 has three objects and image set 2 has two. The AreaShape_Area measurement for the Nucleus object is recorded: image # 1's objects have areas of 25, 32, and 41 and image # 2's objects have areas of 27 and 35. The timestamp is "2013-04-11-09-40-00". The datasets for these are
+
+{|
+|+ '''/Measurements/2013-04-11-09-40-00/Nucleus/AreaShape_Area/index'''
+|-
+! Image number !! Start !! Stop
+|-
+| 1 || 0 || 3
+|-
+| 2 || 3 || 5
+|}
+
+{|
+|+ '''/Measurements/2013-04-11-09-40-00/Nucleus/AreaShape_Area/data'''
+! Index || 0 || 1 || 2 || 3 || 4
+|-
+! data  || 25 || 32 || 41 || 27 || 35
+|}
+
+=====Relationships HDF5 structure=====
+A relationship is recorded by a module and the relationship has a name and relates one object to another. Consequently, a relationship measurement is a conceptual tuple of module, relationship name, first object name and second object name. Each measurement instance records the image number and object number of the two related objects. CellProfiler creates a nested group structure to encode the parts of the tuple. The path to the relationship dataset is "/Measurements/''timestamp''/Relationships/''module-number''/''relationship-name''/''object1-name''/''object2-name''". ''module-number'' is the module number of the module that created the relationship - the actual module can be found by searching the pipeline for the module with the corresponding module number. ''relationship-name'' is the name assigned to the relationship by the module, for instance, "Parent". ''object1-name'' and ''object2-name'' are the names of the objects being related.
+
+The following datasets are stored per-relationship:
+* '''ImageNumber_First''' - the image number of the image set containing the first object
+* '''ObjectNumber_First''' - the object number of the first object
+* '''ImageNumber_Second''' - the image number of the image set containing the second object
+* '''ObjectNumber_Second''' - the object number of the second object
+The datasets are one-dimensional arrays of integer values. There is no guaranteed ordering of the relationship records.
