@@ -531,3 +531,18 @@ The following datasets are stored per-relationship:
 * '''ImageNumber_Second''' - the image number of the image set containing the second object
 * '''ObjectNumber_Second''' - the object number of the second object
 The datasets are one-dimensional arrays of integer values. There is no guaranteed ordering of the relationship records.
+=====FileList=====
+The '''FileList''' is the list of active image files that are the input to the Images module. Both the file list and the collected OME-XML metadata area stored in the HDF5 file. The file list's group structure mirrors the directory structure of the collected files - in the HDF5 file, the default file list's root is in the group, "/FileList/Default" (other file lists can be accessed using option arguments to HDF5FileList).
+
+Groups and datasets in the FileList are tagged with metadata attributes that provide a context for their interpretation. Each group and dataset has a '''Class''' attribute which is one of:
+* '''FileListGroup''' - indicates that the group represents a folder in a file list hierarchy
+* '''VStringArrayIndex''' - indicates that a dataset contains indexes into a VStringArrayData dataset. The dataset is typically named, "index".
+* '''VStringArrayData''' - indicates that a dataset is a vector of string data. The dataset is typically named, "data".
+
+Each path to an image is URL-encoded. This produces an ASCII 8-bit character string that is capable of encoding unicode file names. HDF5 group names are restricted to a subset of ASCII, so each of the directory parts undergoes a secondary encoding where characters other than "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-+.%=" are encoded as a two-digit hexadecimal number, preceded by backslash. For instance, the DOS path, "c:\Users\developer", is URL-encoded as "file:///C:/Users/developer". By convention, the URL schema is encoded as the first group in the path and the slashes that follow the schema are included in the second group of the path. Subsequent slashes are used as splitpoints for the grouping. The above DOS path is broken into the groups, "file", "///C:", "Users", "developer". "///C:" must be escape-encoded to "\2f\2f\2fC\3a", so the path to the file list in the HDF5 file is "/FileList/Default/file/\2f\2f\2fC\3a/Users/developer".
+
+======VStringArrays======
+A '''VStringArray''' is an encoding of an array of variable-length strings. Two datasets define a VStringArray - the '''index''' dataset and the '''data''' dataset. The '''index''' dataset is an Nx2 integer array that gives the begin and end indices into the '''data''' dataset of the nth string in the array. Strings are encoded using utf-8. The null string is represented as an index row whose end is zero and whose beginning is after the end (e.g. 2147483647, 0)
+
+======Directories======
+If a '''FileListGroup''' contains an '''VStringArrayIndex''' and '''VStringArrayData''', then the corresponding '''VStringArray''' is interpreted as an alphabetically-ordered listing of the corresponding directory. Each directory also includes a '''metadata''' group. This group holds a second VStringArray that holds the OME-XML metadata for the correspondingly indexed file.
