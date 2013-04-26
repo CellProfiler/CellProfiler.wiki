@@ -3,7 +3,7 @@ This page contains instructions on how to interface other software with CellProf
 
 =Knime=
 
-[http://www.knime.org/ Knime] (from University of Konstanz) is a modular data exploration platform that enables the user to visually create data flows, selectively execute some or all analysis steps, and later investigate the results through interactive views on data and models.  More information can be found at our [http://www.cellprofiler.org/interfaces.shtml CellProfiler Software Interfaces page].
+[http://www.knime.org/ Knime] (from University of Konstanz) is a modular data exploration platform that enables the user to visually create data flows, selectively execute some or all analysis steps, and later investigate the results through interactive views on data and models.].
 
 ==To use CellProfiler output in Knime (MySQL database)==
 ''Note: This has only been tested with Mac OS X''
