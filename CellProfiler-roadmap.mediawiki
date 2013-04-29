@@ -350,14 +350,7 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 ==== '''Problem:''' Make UI navigation easier/clearer for first-time users ====
 '''Plan:''' We will switch to a tabbed format similar to that shown below:
 [[CP_tabbed_view.png|500px]]
-* Tabs
-** '''Recent:''' Shows selectable list of recently opened pipelines
-** '''Load existing:''' Browse to pipeline located on hard drive or via http.
-** '''Create:''' Create new pipeline from scratch; "sticky" modules above are pre-loaded/visible.
-** '''Example:''' Similar to Recent, but contains selectable list of example pipelines from [http://www.cellprofiler.org/examples.shtml webpage].
-** '''Welcome:''' Intro screen similar to what is used currently.
-* Upon 1st-time use of CP, the Welcome tab will be active, with the option of dismissing it.
-* Upon successive uses, the Recent tab will be active.
+* This was a cool design, but we evolved towards a nice welcome window with the option to load an example pipeline. "Recent", "Load existing", and "Create" are all readily accessed by File > Open recent, File > Open, and a fresh workspace is present upon startup so Create is unnecessary.
 
 ==== '''Problem:'''  Regular expressions for metadata extraction/file matching are hard to understand for novice users ====
 Ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5325 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here] and [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here].<br>
