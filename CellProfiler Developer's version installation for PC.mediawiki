@@ -1,3 +1,5 @@
+==Note about Windows 64 Installation==
+We've developed an unconventional method for installing the dependencies needed for the Windows 64 version that seems to be reliable and that has far fewer steps than the traditional method. You're welcome to try it: [https://github.com/CellProfiler/CellProfiler/wiki/Experimental-64-bit-developer-install Experimental-64-bit-Windows-developer-install]
 ==Accessing CellProfiler 2.0 Source Code==
 *To obtain the source code from our GitHub repository, we recommend using [http://windows.github.com/ GitHub for Windows] (GFW)
 ** After installing GFW, go to the CellProfiler GitHub [https://github.com/CellProfiler/CellProfiler page] and press the "Clone in Windows" button near the top. You may be prompted about launching the proper application (which you should allow), and it will launch GFW and clone the repository.
