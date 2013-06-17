@@ -23,11 +23,8 @@ We've developed an unconventional method for installing the dependencies needed 
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#matplotlib Matplotlib]: A plotting library similar to Matlab's
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#h5py H5py]: for reading and writing HDF5 files
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#setuptools Setuptools] for downloading Python packages
-</br>
-* Install optional packages if you want to use CellProfiler in distributed computing mode 
-*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#zope.interface Zope.interface]: Object interfaces for Python
-*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#Twisted Twisted]: An event-driven networking engine
-*# Nuageux: Cloud computing package. Use easy_install to install it from the command-line, like this:</br><blockquote>python -m easy_install nuageux</blockquote>
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyzmq ZMQ] Inter-process communication for multiprocessing mode.
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyreadline pyreadline] required by the PDB module - tools for unix-style single-line editing
 </br>
 * Install optional packages if you want to run [http://www.ilastik.org Ilastik] 
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#boost.python Boost.Python]: C++ access from Python
