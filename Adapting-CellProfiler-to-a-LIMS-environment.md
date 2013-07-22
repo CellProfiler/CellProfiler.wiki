@@ -30,10 +30,18 @@ _ExportToDatabase_ can produce a MySQL script to populate a database schema and 
 
 _ExportToDatabase_ can connect directly to a MySQL database and store image and object measurements from multiple analysis jobs. Measurements are written to the database once per image set. _ExportToDatabase_ in online mode requires the least amount of coordination between database maintainers and researchers because it populates the database schema and tables directly. It does require that the database connection parameters, including password, be stored in the pipeline in cleartext - this may be a security concern in some situations.
 
+#### HDF5 measurements file
+
+CellProfiler writes its measurements to an HDF5 file during the course of operation to offload measurement data from memory. When run on the command-line, CellProfiler interprets the first non-switch command-line argument as the name of the HDF5 file to use for measurement output; it uses a temporary file for output if no name is supplied. The HDF5 file format is documented [here](Module-Structure-and-Data-Storage-Retrieval#wiki-HDF5_Measurement_and_Workspace_Format). There may be advantages to harvesting the measurements from the HDF5 file such as smaller file size and faster access, but it's likely that a future version of CellProfiler will replace the current format with one that conforms to a community standard ([Dougherty, Unifying Biological Image Formats with HDF5](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3016045/), [Sommer, CellH5: a format for data exchange in high-content screening] (http://bioinformatics.oxfordjournals.org/content/early/2013/05/08/bioinformatics.btt175.full)).
+
 #### Handling output from multiple analyses using the same pipeline
 
 As stated above, users can specify the LoadData .csv file on CellProfiler's command-line to run different image set lists on the same pipeline. Each analysis will produce the same output files and will reuse image indexes starting at 1. If the pipeline uses _ExportToSpreadsheet_ or _ExportToDatabase_ in offline mode, the resulting files will have overlapping image indexes and, if stored to an absolute disk location, will overwrite each other. If _ExportToDatabase_ is run in online mode, subsequent analyses will delete the schema produced by previous analyses (breaking a single analysis into separate jobs works).
 There are a couple of strategies that can alleviate these problems. Perhaps the easiest is to use _ExportToSpreadsheet_ or _ExportToDatabase_ in offline mode and to specify file locations relative to CellProfiler's default output directory. Each job can use a different default output directory and this directory can be set on the command-line using the "-o" switch. A second strategy is to use a piece of metadata such as a plate name as part of the output file name or directory in _ExportToSpreadsheet_. CellProfiler will write the data from different plates into different files.
+
+## Future directions
+
+One of our primary focuses for CellProfiler is interoperability with other software packages developed by our community. We have strong working relationships with OMERO, the ImageJ 2.0 effort and BISQUE and we will include a tight integration with OMERO in an upcoming release. We will be contributing to and probably will adopt file format standards for image analysis as they become mature. We would encourage LIMS developers to consider using these community tools and to use CellProfiler's interoperability with them as part of your CellProfiler integration.
 
 ## CellProfiler command-line switches
 The following is a list of command-line switches that may be useful in a cluster-computing or LIMS environment:
