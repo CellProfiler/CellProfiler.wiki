@@ -50,6 +50,7 @@ The following is a list of command-line switches that may be useful in a cluster
 * **-r** Run in batch mode. This directs CellProfiler to run an analysis using the supplied pipeline
 * **-i** Set the default input directory. This is a file path to the root directory for image files and other configuration files needed by the pipeline. The default input directory is being deprecated and we anticipate that pipelines created by future versions of CellProfiler will generally not use it.
 * **-o** Set the default output directory. This is the file path to the directory used to store images and measurement data.
+* **--data-file** Provide an alternate .csv file to LoadData. If this switch is present, this file is used instead of the one specified in the LoadData module.
 * **-f** Set the first image set for the job (starting at 1 for the first).
 * **-l** Set the last (inclusive) image set for the job.
 * **-g** If using the grouping feature, -g specifies the metadata keys and values of one group of image sets to be processed by the job. As an example, a pipeline might operate on a time series where each well was imaged multiple times. If the pipeline is grouped by metadata named "Plate" and "Well", a possible -g switch might be "-g Plate=A945G6,Well=A01". See CellProfiler's documentation on grouping for more details.
