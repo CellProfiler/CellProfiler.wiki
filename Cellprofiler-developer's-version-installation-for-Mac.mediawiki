@@ -43,7 +43,7 @@ Download the virtualenv source code from [http://pypi.python.org/pypi/virtualenv
 Download [http://downloads.sourceforge.net/wxpython/wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg] from [http://www.wxpython.org/download.php wxpython.org] and install.
 
 ==Installing the rest of CP's dependencies using Homebrew==
-# git clone git://github.com/thouis/homebrew.git CPhomebrew
+# git clone git://github.com/CellProfiler/homebrew.git CPhomebrew
 # CPhomebrew/bin/brew install -v cellprofiler-dev
 
 Vebjorn got the following error:
