@@ -14,7 +14,9 @@ to install the plugin. There are two ways to enable the plugin. You can define a
 There are some tests that use images stored in the old SVN respository (https://svn.broadinstitute.org/CellProfiler/trunk/TestImages and ExampleImages). You can either checkout each of these directories to the parent directory of your CellProfiler source or you can define the environment variables, CP_EXAMPLEIMAGES and CP_TESTIMAGES to point to their location elsewhere. Also, for testing the new FileUI branch, you need not install killjavabridge and you should not specify the --with-kill-vm switch to nose.
 
 ===Integrated development environment===
-We use [http://www.wingware.com Wing] as our Python IDE for developing CellProfiler. You can set Wing up to test CellProfiler as follows:
+We use [http://www.wingware.com Wing] as our Python IDE for developing CellProfiler (others have had success with [http://www.aptana.com/ Aptana Studio]). If using a Mac, Wing runs as an X11 application; you should use [http://xquartz.macosforge.org/landing/ XQuartz] vs. other X-windows applications.
+
+You can set Wing up to test CellProfiler as follows:
 
 * Make trunk/CellProfiler your project's directory (Project/Add Directory from the menu).
 * Open your project's properties (Project/Properties from the menu)
