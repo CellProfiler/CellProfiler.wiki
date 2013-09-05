@@ -35,7 +35,9 @@ Release note [[CellProfiler release notes|summaries]] and [[fixes by version|det
 
 === Bugs and Feature Requests ===
 
-Bug reports and feature requests can be submitted via [https://github.com/CellProfiler/CellProfiler/issues Github] (see the "New issue" button at the top right of that page).  If you want to include an attachment with the issue, you will need to use our home-grown [http://cellprofiler.org/issues form].  For those not familiar with Github, suggestions can be submitted by posting on the CellProfiler [http://cellprofiler.org/forum forum].
+Most users should use the [http://cellprofiler.org/forum/ CellProfiler forum] to ask for help and report issues. We monitor the forum and may be able to help you find a workaround for the problem. If you have discovered a new bug, we will take care of filing a bug report on your behalf and include all necessary technical information.
+
+The [https://github.com/CellProfiler/CellProfiler/issues issue tracker] on Github is primarily for developer of CellProfiler and related software. There is a [http://cellprofiler.org/issues/ special form] for submitting new issues with attachments. If you use this form for reporting bugs, please attach sufficient information to reproduce the bug. For many bugs, it is appropriate to attach a CellProfiler pipeline and an image.
 
 === Roadmap===
 The developer community contributes to a [[CellProfiler Roadmap|Roadmap]] for future development of CellProfiler.
