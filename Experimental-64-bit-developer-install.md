@@ -1,6 +1,6 @@
 We have zipped the Python directory of our 64-bit Windows build machine. You could install the CellProfiler dependencies piece-by-piece into your Python development environment and that's probably the right way to do things, but alternatively, you can take our development environment as a whole and unzip it on your machine and, voila, ours is yours and you have what we build on.
 
-The following instructions have worked three times out of three so far:
+The following instructions have worked four times out of four so far:
 
 * Install Microsoft.net framework v4 if not already present (http://www.microsoft.com/en-us/download/details.aspx?id=22833)
 * Install Microsoft SDK v7 (http://www.microsoft.com/en-us/download/details.aspx?id=8279)
