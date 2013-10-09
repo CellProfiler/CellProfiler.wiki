@@ -44,6 +44,7 @@ Download [http://downloads.sourceforge.net/wxpython/wxPython2.8-osx-unicode-2.8.
 
 ==Installing the rest of CP's dependencies using Homebrew==
 # git clone git://github.com/CellProfiler/homebrew.git CPhomebrew
+#* Note: If you are running Mountain Lion (OS 10.8), there is a CPhomebrew branch for this version: https://github.com/CellProfiler/homebrew/tree/mountain-lion 
 # CPhomebrew/bin/brew install -v cellprofiler-dev
 
 Vebjorn got the following error:
@@ -114,6 +115,7 @@ You should now be able to navigate to CellProfiler source code directory and sta
 # Install appropriate version of Xcode (see above)
 
 # Install Homebrew
+#* Note: If you are running Mountain Lion (OS 10.8), there is a CPhomebrew branch for this version: https://github.com/CellProfiler/homebrew/tree/mountain-lion
 
 # Install some software via homebrew
 
