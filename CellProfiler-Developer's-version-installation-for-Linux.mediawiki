@@ -55,12 +55,12 @@ CellProfiler 2.0 requires that you install the following:
 # [http://matplotlib.sourceforge.net/ MatplotLib]: A Python plotting library for Numpy.
 # [http://www.wxpython.org/ WxPython]: A wrapper for the cross-platform GUI API wxWidgets (which is written in C++) for Python 
 # [http://www.oracle.com/technetwork/java/javase/downloads/index.html Java Development Kit]
-# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#cython Cython]: Generates C extensions to Python. 
-# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#mysql-python MySQLdb]: A Python interface to MySQL
-# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy NumPy]: A Python extension which provides convenient and fast N-dimensional array manipulation. '''Important note:''' You will need to download the NumPy MKL version of the package for compatibility with Scipy.
-# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy SciPy]:  A library of algorithms and mathematical tools for Python; depends on Numpy.
-# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#wxPython wx]:provides bindings to the wxWidgets cross-platform toolkit. '''Install wxPython-common first, then wxPython'''
-
+# [http://cython.org/ Cython]: Generates C extensions to Python. 
+# [http://sourceforge.net/projects/mysql-python/ MySQLdb]: A Python interface to MySQL
+# [http://www.numpy.org/ NumPy]: A Python extension which provides convenient and fast N-dimensional array manipulation. '''Important note:''' You will need to download the NumPy MKL version of the package for compatibility with Scipy.
+# [http://www.scipy.org/ SciPy]:  A library of algorithms and mathematical tools for Python; depends on Numpy.
+# [http://zeromq.github.io/pyzmq/ ZMQ] Inter-process communication for multiprocessing mode.
+# [http://www.h5py.org/ H5py]: For reading and writing HDF5 files
 
 This is one user's log of getting CP running on Ubuntu 9.10 (note that much of step 9 could be handed via pip/virtualenv, instead):<br> 
 1 - Install Ubuntu 9.10 Karmic amd64
@@ -92,9 +92,9 @@ This is one user's log of getting CP running on Ubuntu 9.10 (note that much of s
        $ sudo echo "LD_LIBRARY_PATH=/usr/lib/jvm/java-6-sun/jre/lib/amd64/server" >> /etc/bash.bashrc<br>
        $ sudo echo "export LD_LIBRARY_PATH" >> /etc/bash.bashrc<br></tt>
 
-<br> 9 - Install Cython, numpy, scipy, setuptools, numeric, matplotlib, wxgtk, decorator, mysql, nose and development librarys for Python 
+<br> 9 - Install Cython, numpy, scipy, setuptools, numeric, matplotlib, wxgtk, decorator, mysql, nose, zmq, h5py and development libraries for Python 
 
-<tt>$ sudo aptitude install cython python-numpy python-scipy python-setuptools python-numeric python-matplotlib python-wxgtk2.8 python-decorator python-mysqldb python-nose python-dev</tt>
+<tt>$ sudo aptitude install cython python-numpy python-scipy python-setuptools python-numeric python-matplotlib python-wxgtk2.8 python-decorator python-mysqldb python-nose python-dev python-h5py hdf5-helpers libhdf5-dev libjpeg8-dev libpgm-5.1-0 libzmq1 python-zmq</tt>
 
 <br> 10 - Restart system
 <br> 11 - Running CellProfiler:
