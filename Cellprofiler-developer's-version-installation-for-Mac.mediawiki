@@ -112,42 +112,29 @@ You should now be able to navigate to CellProfiler source code directory and sta
 
 == All-homebrew method ==
 
-# Install appropriate version of Xcode (see above)
-
-# Install Homebrew
-#* Note: If you are running Mountain Lion (OS 10.8), there is a CPhomebrew branch for this version: https://github.com/CellProfiler/homebrew/tree/mountain-lion
-
-# Install some software via homebrew
-
- brew install git gfortran mysql hdf5 jpeg libtiff
-
-# Install 32-bit and 64-bit version of python
-
+* Install appropriate version of Xcode (see above)
+* Install Homebrew
+** Note: If you are running Mountain Lion (OS 10.8), there is a CPhomebrew branch for this version: https://github.com/CellProfiler/homebrew/tree/mountain-lion
+* Install some software via homebrew
+ brew install git gfortran mysql homebrew/science/hdf5 jpeg libtiff
+* Install 32-bit and 64-bit version of python
  brew install python --universal --framework
  export PATH=/usr/local/share/python:$PATH
  easy_install pip
  pip install virtualenv
-
-# Make a virtualenv
-
+* Make a virtualenv
  virtualenv -p /usr/local/bin/python ~/local
  git clone https://github.com/ljosa/virtualenv-pythonw-osx
  python virtualenv-pythonw-osx/install_pythonw.py ~/local
  . ~/local/bin/activate
-
-# Install wxPython via homebrew
-
+* Install wxPython via homebrew
  brew edit wxmac # set INSTALL_MULTIVERSION = 1 instead of 0
  brew install wxmac --python
-
-# Install other python libraries
-
+* Install other python libraries
  pip install numpy
  pip install PIL
  pip install scipy
  pip install git+https://github.com/matplotlib/matplotlib.git
-
-# Install CellProfiler Analyst and start it
-
+* Install CellProfiler Analyst and start it
  git clone git@github.com:CellProfiler/CellProfiler-Analyst.git
  arch -i386 pythonw CellProfiler-Analyst/cpa/cpa.py
