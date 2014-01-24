@@ -5,21 +5,21 @@
 
 = Version 2.1.0 (rev 0c7fb94) released on 2014-01-24 =
 The CellProfiler 2.1.0 release enhances CellProfiler in eight general areas:
-* New input modules and project storage files. CellProfiler has four new modules—Images, Metadata, NamesAndTypes and Groups—that are designed to assemble CellProfiler’s image sets in a more flexible and intuitive form. These four modules operate on a list of paths to image files, extracting metadata, filtering and grouping them into channels. The file list and pipeline are now stored in a project file. CellProfiler 2.1.0 assembles large image sets much more quickly than its predecessor and caches image sets in many circumstances to allow quick start-up times for pipelines. The legacy input modules, LoadImages and LoadSingleImages can still be used as before and the LoadData module can both be used as before and can be used with an image set list exported from a project.
+* '''New input modules and project storage files.''' CellProfiler has four new modules—Images, Metadata, NamesAndTypes and Groups—that are designed to assemble CellProfiler’s image sets in a more flexible and intuitive form. These four modules operate on a list of paths to image files, extracting metadata, filtering and grouping them into channels. The file list and pipeline are now stored in a project file. CellProfiler 2.1.0 assembles large image sets much more quickly than its predecessor and caches image sets in many circumstances to allow quick start-up times for pipelines. The legacy input modules, LoadImages and LoadSingleImages can still be used as before and the LoadData module can both be used as before and can be used with an image set list exported from a project.
 
-* Multi-core processing. CellProfiler now utilizes multiple cores in analysis mode, which allows for faster processing without any user intervention necessary. It starts a number of worker processes and partitions its work among them. In addition to the increased utilization of CPU resources, this multiprocessing mode allows the workers to run in a 64-bit address space on OS/X even though the UI process is constrained to a 32-bit address space. CellProfiler is still optimized to run on a single core when headless.
+* '''Multi-core processing.''' CellProfiler now utilizes multiple cores in analysis mode, which allows for faster processing without any user intervention necessary. It starts a number of worker processes and partitions its work among them. In addition to the increased utilization of CPU resources, this multiprocessing mode allows the workers to run in a 64-bit address space on OS/X even though the UI process is constrained to a 32-bit address space. CellProfiler is still optimized to run on a single core when headless.
 
-* Measurements saved to disk as HDF5 files during processing. Measurements are now preferentially stored as HDF5 files which are written to disk during the course of the analysis. Previously, measurements were stored in memory and written to a Matlab format file at the end of the run. The change lowers CellProfiler’s memory footprint, especially for long runs, provides incremental measurement output and has paved the way for alternative uses of the HDF5 file.
+* '''Measurements saved to disk as HDF5 files during processing.''' Measurements are now preferentially stored as HDF5 files which are written to disk during the course of the analysis. Previously, measurements were stored in memory and written to a Matlab format file at the end of the run. The change lowers CellProfiler’s memory footprint, especially for long runs, provides incremental measurement output and has paved the way for alternative uses of the HDF5 file.
 
-* Improved support for Linux. We provide Linux release and trunk builds for CentOS and Ubuntu.
+* '''Improved support for Linux.''' We provide Linux release and trunk builds for CentOS and Ubuntu.
 
-* Improved help. The help and welcome screen have been extensively revised to make them easier to use and more complete. The help is now searchable.
+* '''Improved help.''' The help and welcome screen have been extensively revised to make them easier to use and more complete. The help is now searchable.
 
-* GIT and Github. In the interim between the CellProfiler 2.0 (11710) and the 2.1.0 release, we’ve moved our version control from SVN to GIT (https://github.com/CellProfiler/CellProfiler) and we now use the Github repository issue tracking system to file and resolve issues.  We welcome Github pull requests.
+* '''GIT and Github.''' In the interim between the CellProfiler 2.0 (11710) and the 2.1.0 release, we’ve moved our version control from SVN to GIT (https://github.com/CellProfiler/CellProfiler) and we now use the Github repository issue tracking system to file and resolve issues.  We welcome Github pull requests.
 
-* Other added functionality. We have added new image operations, thresholding methods, and measurements. CellProfiler can load images from OMERO. Users can take advantage of the extended functionality of ImageJ 2.0 in addition to ImageJ 1.0 support.
+* '''Other added functionality.''' We have added new image operations, thresholding methods, and measurements. CellProfiler can load images from OMERO. Users can take advantage of the extended functionality of ImageJ 2.0 in addition to ImageJ 1.0 support.
 
-*Bug fixes. Many outstanding issues have been addressed, described in the [[fixes-by-version | complete list of fixes]].
+* '''Bug fixes.''' Many outstanding issues have been addressed, described in the [[fixes-by-version | complete list of fixes]].
 
 '''Measurements that have changed substantially'''
 
