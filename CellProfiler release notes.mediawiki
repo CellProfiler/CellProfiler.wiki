@@ -20,7 +20,7 @@ Improved help. The help and welcome screen have been extensively revised to make
 
 *Bug fixes. Many outstanding issues have been addressed, described in the [[fixes-by-version | complete list of fixes]].
 
-'''Measurements that have have changed substantially'''
+'''Measurements that have changed substantially'''
 
 The calculations for the following measurements have changed since CellProfiler 2.0 (11710) and yield substantially different results:
 
