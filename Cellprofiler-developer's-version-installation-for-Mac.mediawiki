@@ -94,6 +94,7 @@ You should now be able to navigate to CellProfiler source code directory and sta
 # [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pil Python Imaging Library (PIL)]: Adds support for opening, manipulating, and saving many different image file formats in Python.
 # [http://www.lfd.uci.edu/~gohlke/pythonlibs/#Matplotlib Matplotlib]: A plotting library similar to Matlab's
 # [http://www.lfd.uci.edu/~gohlke/pythonlibs/#h5py H5py]: for reading and writing HDF5 files.  See the [[HDF5_install_script]].
+#* Please see this user's experience if you have trouble with h5py installation here: [http://www.cellprofiler.org/forum/viewtopic.php?f=14&t=3689#p10513] 
 # [http://www.lfd.uci.edu/~gohlke/pythonlibs/#Setuptools Setuptools] for downloading Python packages
 # Install optional packages if you want to run [http://www.ilastik.org Ilastik] or use CellProfiler in distributed computing mode
 #* Distributed-mode dependencies:
