@@ -26,3 +26,5 @@ The **LoadData** module reads image sets from a .CSV file. The CSV file has a on
     omero:iid=58135,omero:iid=58039
     omero:iid=58136,omero:iid=58040
 
+# OMERO server revisions
+CellProfiler uses Java .jar files built by the OME to connect with the OMERO server. These have to match the server version and that may mean that you have to replace the files distributed with CellProfiler (OMERO 4.4.6) with JARs that work with your server. The files are in the subdirectory, "imagej/jars" (typically C:/Program Files/CellProfiler/imagej/jars for PC). You need to replace blitz.jar, common.jar, model-psql.jar, ice.jar with the versions distributed with the client that works with your server - these are located in the "lib" directory of the client distribution. You also need to replace omero-client-4.4.6.jar with an omero-client JAR that matches your distribution. You may be able to find these at http://maven.imagej.net/content/repositories/public/ome/omero-client/ If you have difficulty finding these files, feel free to contact the OMERO or CellProfiler team for assistance.
