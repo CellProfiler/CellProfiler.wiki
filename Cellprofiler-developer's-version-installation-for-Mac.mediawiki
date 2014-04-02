@@ -41,7 +41,7 @@ Download the virtualenv source code from [http://pypi.python.org/pypi/virtualenv
 ==Install wxPython==
 
 Download [http://downloads.sourceforge.net/wxpython/wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg] from [http://www.wxpython.org/download.php wxpython.org] and install.
-* On 10.9 (Mavericks), I kept getting a message like "The disk image is damaged".  The fix was to disable Gatekeeper in System Preferences->Security and Privacy->General (tab)->"Allow apps downloaded from:"=Anywhere
+* On 10.9 (Mavericks), I kept getting a message like "The disk image is damaged".  The [http://www.toolfarm.com/blog/entry/installing_osx_10.8_mountain_lion_please_read fix was to disable Gatekeeper] in System Preferences->Security and Privacy->General (tab)->"Allow apps downloaded from:"=Anywhere
 
 ==Installing the rest of CP's dependencies using Homebrew==
 # git clone git://github.com/CellProfiler/homebrew.git CPhomebrew
