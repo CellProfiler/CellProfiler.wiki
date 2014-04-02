@@ -23,6 +23,9 @@ If you need to uninstall Xcode at any point, the procedure is:
 <tt>sudo /Developer/Library/uninstall-devtools --mode=all</tt>
 
 After installing XCode 4, you need to install the command-line tools by starting Xcode, going to Preferences, click on "Downloads" in the toolbar, and click the "Install" button on the line "Command Line Tools."
+* In 10.9, Xcode 5.1 seems to work ok, but you need to install the command-line tools this way:
+ xcode-select --install 
+and follow the prompts
 
 ==Install an appropriate version of Python==
 
@@ -114,7 +117,7 @@ You should now be able to navigate to CellProfiler source code directory and sta
 
 == All-homebrew method ==
 
-* Install appropriate version of Xcode (see above)
+* Install appropriate version of Xcode (see above), as well as its command-line tools
 * Install Homebrew
 ** Note: If you are running Mountain Lion (OS 10.8), there is a CPhomebrew branch for this version: https://github.com/CellProfiler/homebrew/tree/mountain-lion
 * Install some software via homebrew
