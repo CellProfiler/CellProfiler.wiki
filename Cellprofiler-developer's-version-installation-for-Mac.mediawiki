@@ -12,6 +12,7 @@ Gfortran only works with particular versions of Xcode. At the moment, the suppor
 * XCode 3.1.4 on OS X 10.5.x
 * XCode 3.2.2/3.2.3 -- 4.0 on OS X 10.6.x
 * XCode 4.1 or newer on OS X 10.7.x
+* XCode 5.1 on OS X 10.9
 Note that it is possible to have multiple versions of Xcode installed. Use <tt>xcode-select</tt> to switch between the installed versions.
 
 How to get Xcode:
@@ -22,10 +23,10 @@ How to get Xcode:
 If you need to uninstall Xcode at any point, the procedure is:
 <tt>sudo /Developer/Library/uninstall-devtools --mode=all</tt>
 
-After installing XCode 4, you need to install the command-line tools by starting Xcode, going to Preferences, click on "Downloads" in the toolbar, and click the "Install" button on the line "Command Line Tools."
+After installing XCode 4, <b>you need to install the command-line tools</b> by starting Xcode, going to Preferences, click on "Downloads" in the toolbar, and click the "Install" button on the line "Command Line Tools."
 * In 10.9, Xcode 5.1 seems to work ok, but you need to install the command-line tools this way:
  xcode-select --install 
-and follow the prompts
+and follow the prompts.
 
 ==Install an appropriate version of Python==
 
