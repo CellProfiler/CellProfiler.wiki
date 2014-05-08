@@ -9,7 +9,7 @@ This page contains instructions on how to interface other software with CellProf
 ''Note: This has only been tested with Mac OS X''
 
 #Download and install [http://knime.org/download-desktop Knime Desktop]
-#Download the [http://www.mysql.com/downloads/connector/j/ MySQL driver] and unzip it somewhere on your local machine 
+#Download the [http://www.mysql.com/downloads/connector/j/ MySQL driver] and unzip it somewhere on your local machine. Note: it's easiest if you choose the 'Platform-independent zip file download, even if on Windows
 #Launch Knime
 ##In Knime -> Preferences, open the settings for Knime->Database Driver
 ###Add a new driver file and point it to the MySQL driver .jar file you just unzipped.  Click OK and exit Preferences 
