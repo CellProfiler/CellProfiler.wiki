@@ -13,7 +13,7 @@ This page contains instructions on how to interface other software with CellProf
 #Launch Knime
 ##In Knime -> Preferences, open the settings for Knime->Database Driver
 ###Add a new driver file and point it to the MySQL driver .jar file you just unzipped.  Click OK and exit Preferences 
-##Add the Database Reader Node
+##Add the Database Reader Node to your Project workspace
 ###Right-click and Configure Database Reader Node  
 ###Choose Database Driver from dropdown as "com.mysql.jdbc.Driver" (others not tested)
 ###EnterDatabase URL, e.g.,  "jdbc:mysql://''YourHost'':''YourPort''/''YourDatabase''"
