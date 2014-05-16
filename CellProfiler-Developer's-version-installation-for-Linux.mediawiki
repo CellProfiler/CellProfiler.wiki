@@ -1,3 +1,6 @@
+== Install Compiled Linux CP for CentOS, using yum==
+Note: Unless you really need the Developer's Version of CellProfiler, the easiest way to get Linux CP running (on CentOS at least) is the compiled version. Instructions are here: http://cellprofiler.org/linux.shtml
+
 == CellProfiler 2.0 for Batch processing ==
 There is a discussion in the forum about [http://cellprofiler.org/forum/viewtopic.php?f=18&t=951 using CP2.0 for batch processing], from where much of the following section originates.
 A similar approach using pip/virtualenv is probably the easiest way to get many of the required python libraries.
