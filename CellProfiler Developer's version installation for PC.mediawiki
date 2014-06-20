@@ -10,7 +10,7 @@ We've developed an unconventional method for installing the dependencies needed 
 * You need a Microsoft Compiler installed. It is recommended to obtain and install the free-of-charge [http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11310 Microsoft Windows SDK] for Windows Server 2008 and .NET Framework 3.5. Note that the newer Windows SDK for Windows 7 is not yet supported. Using Visual Studio 2008 Professional might work as well.
 ** When selecting options to install, make sure that "Windows Headers and Libraries" and "Visual C++ Compilers" under "Developer Tools" are checked.
 *: Once installed, set the system environment variables DISTUTILS_USE_SDK and MSSdk to 1 (see [http://docs.python.org/distutils/apiref.html#module-distutils.msvccompiler here] for details). If they are not present, create them.
-
+* Install Microsoft Visual Studio. You can get the free Express version from [http://www.visualstudio.com/en-us/products/visual-studio-express-vs.aspx here]
 * Install [http://www.java.com/en/download/index.jsp Java] and the [http://www.oracle.com/technetwork/java/javase/downloads/index.html Java Development Kit]
 
 * Obtain the following packages from this [http://www.lfd.uci.edu/~gohlke/pythonlibs/ site]
