@@ -51,6 +51,12 @@ Download [http://downloads.sourceforge.net/wxpython/wxPython2.8-osx-unicode-2.8.
 If you get the message "The disk image is damaged," it's because the dmg or the installer is not properly signed.  The solution is to make MacOS X forget that it was downloaded from the internet: `xattr -xc wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg`
 
 ==Installing the rest of CP's dependencies using Homebrew==
+You can optionally choose a minimum target OS by defining the MACOSX_DEPLOYMENT_TARGET environment variable, e.g.:
+
+    export MACOSX_DEPLOYMENT_TARGET=10.7
+
+This should only be done if you plan to redistribute CellProfiler.
+
 # git clone git://github.com/CellProfiler/homebrew.git CPhomebrew
 #* Note: If you are running Mountain Lion (OS 10.8), there is a CPhomebrew branch for this version: https://github.com/CellProfiler/homebrew/tree/mountain-lion 
 # CPhomebrew/bin/brew install -v cellprofiler-dev
