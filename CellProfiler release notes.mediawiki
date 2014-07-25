@@ -1,7 +1,17 @@
 = Overview =
-* Current release: [http://cellprofiler.org/download.shtml  CellProfiler 2.1.0]
+* Current release: [http://cellprofiler.org/download.shtml  CellProfiler 2.1.1]
 * This page contains brief release notes; detailed descriptions of improvements and bug fixes are on our [[Fixes by version]] page.
 * We keep a listing of [http://cellprofiler.org/forum/viewtopic.php?f=14&t=806&p=3221 unimplemented modules/data tools vs. CellProfiler 1.0]
+
+= Version 2.1.1 (rev 6c2d896) released on 2014-07-25 =
+CellProfiler 2.1.1 is a scheduled patch release whose primary purpose is to address any issues in 2.1.0. 
+Significant improvements:
+* Many bug fixes (detailed [https://github.com/CellProfiler/CellProfiler/wiki/Fixes-by-version#Changes_in_version_211_rev_6c2d896 here] ).
+* Improvements to the code behind the input modules to address issues with color image stacks.
+* Adding a caching layer to image file handling which should improve performance for image stacks.
+* Improving the compositing of overlays on images.
+
+We have fixed a bug in the “fill holes” algorithm which will likely result in slightly different (and we feel, better) segmentations for IdentifyPrimaryObjects and IdentifySecondaryObjects modules with the “fill holes” option enabled. This will not affect most assays, but you may want to confirm this and continue to use 2.1.0 if reproducibility is a concern.
 
 = Version 2.1.0 (rev 0c7fb94) released on 2014-01-24 =
 The CellProfiler 2.1.0 release enhances CellProfiler in eight general areas:
