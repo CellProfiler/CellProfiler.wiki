@@ -153,6 +153,10 @@ You should now be able to navigate to CellProfiler source code directory and sta
 ** Note: If you are running Mountain Lion (OS 10.8), there is a CPhomebrew branch for this version: https://github.com/CellProfiler/homebrew/tree/mountain-lion
 * Install some software via homebrew
  brew install git gfortran mysql homebrew/science/hdf5 jpeg libtiff
+** Note: Because of issues with hdf5, I had to break the above command up into 
+ brew install git gfortran mysql jpeg libtiff
+ brew tap homebrew/science
+ brew install hdf5 
 * Install 32-bit and 64-bit version of python
  brew install python --universal --framework
  export PATH=/usr/local/share/python:$PATH
