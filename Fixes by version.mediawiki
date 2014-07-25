@@ -1,6 +1,148 @@
 == Overview==
 This page contains a very detailed list of bugs fixed in each version.  For brief overviews of each release, see the [[CellProfiler release notes]].
 
+== Changes in version 2.1.1 (rev 6c2d896) ==
+Issue numbers cited below correspond to those on Github (https://github.com/CellProfiler/CellProfiler).
+
+'''Features added'''
+* Improved display of notifications when user tries to analyze images, but the project configuration does not produce any image sets (Issue #1055)
+* Better error messages if File -> Open Recent and other try to open a non-existent file (Issue #668)
+* Added a preference that controls the default maximum Java heap size (Issue #787)
+* Added ctrl-p shortcut to save the current pipeline to a file.
+* Added an “—omero-credentials” command-line switch to let CellProfiler authenticate with Omero in headless mode (issue #1052)
+* Omero URLs can contain credentials
+* Use the color-picker setting to pick colors in OverlayOutlines, DisplayDataOnImage and ExportToDatabase.
+* If a module is marked as “paused” for test mode and the project or pipeline is saved and reloaded, the module remains marked as “paused” on loading. (Issue #960)
+* The “-o” command-line switch will create the indicated output folder if it doesn’t exist (Issue 1025)
+* Show the group number and index of the image set within the group in the title of module display windows for pipelines that use grouping. (issue #1101)
+* Added a preference to optionally save the pipeline and / or file list when saving a project (Issue #1160)
+
+''DisplayDataOnImage''
+
+* Added setting that allows user to create an output image of just the numeric data on a black background (issue #978)
+
+''EditObjectsManually''
+
+* Issue #1054 – added a button that toggles outlines off and on.
+* Issue #1105 – added a keyboard shortcut to toggle between showing objects as outlines or using an alpha-blend of the image and colored object
+
+''ExportToDatabase''
+
+* Issue #1003 – warn user if SQLite is used with the CreateBatchFiles module (you can’t update a SQLite database that’s open in another process)
+* Issue #1004 – added a setting that asks you if you want to use an HTTP prepend (previously, you’d leave the text blank to indicate that)
+
+''ExportToSpreadsheet''
+
+* Added a warning dialog that is displayed if your pipeline tries to overwrite a .csv file along with a setting that lets you disable the warning and silently overwrite the .csv file (Issue #965)
+Load Data, Metadata
+* If a row in a .csv file has more fields than there are headers, ignore the extra fields instead of preventing the user from using the file (issue #853)
+
+''NamesAndTypes''
+
+*Better error messages if matching by order and NamesAndTypes finds more images in one channel than another (Issue #714)
+
+'''Behavior changed'''
+
+* The default choice for file output location for ExportToSpreadsheet and UntangleWorms has been changed to the default output folder to match the behavior of ExportToDatabase, SaveImages, CreateBatchFiles and MeasureNeurons (issue #1070)
+* Removed the “-w” switch. Use “-p” for both pipelines and projects – CellProfiler will figure out what to do based on file type. (Issue #1072)
+* On OS/X, “.cpproj” is appended to the file name entered in File / Save Project As unless the filename already ends in “.cpproj”. Similarly File / Export / Pipeline appends “.cppipe” (issue #918)
+* The ClassifyPixels module is loaded on platforms that do not support it, but it displays an error status. (Issue #1073)
+* ImageMath: The log-transform option now performs log2(x+1) which transforms the range, 0-1, to the range 0-1. The former calculation is preserved as “Log Transform (legacy)” and all old pipelines use that instead of the new log-transform calculation.
+* IdentifyPrimaryObjects / IdentifySecondaryObjects – Do not smooth the image when thresholding by a measurement or using manual-mode.
+* IdentifyPrimaryObjects – (Issue # 1133) IdentifyPrimaryObjects fills holes twice – once after thresholding and once after separating touching objects. FillHoles now fills holes that would have not otherwise been filled, for instance if you have a confluent field of cells, all holes in the thresholded image would be filled by the corrected version. We addressed this in two ways:
+** The FillHoles option will not fill holes larger than the maximum cell diameter, squared. FillHoles is designed to fill holes within objects so it’s inappropriate to fill a hole that is larger than any potential object that could contain that hole.
+** The user can choose to never fill holes, to fill holes only in the final segmentation or fill holes both after thresholding and segmentation. Old pipelines will fill holes both after thresholding and segmentation.
+Features removed
+* Semi-pointless tooltip removed from module settings panel (issue #1065)
+* The option to join small objects has been removed from IdentifyPrimaryObjects. The option is present in 2.1.0, but IdentifyPrimaryObjects had no code to join small objects and behavior was the same whether or not the option was selected.
+* Removed non-functional option in SaveImages to save image displays.
+
+''Bugs fixed''
+
+* Issue #1166 – upgraded CellProfiler’s support for Paramorama to conform to the 2.1.x API.
+* Issue #1157 – Use path rather than directory + file name when loading project files. In some instances, for Linux, directory + file != path.
+* Issue #1152 – added work-around for illegal Unicode characters in OME metadata affecting some .LSM files.
+* Issue #1120 – always capture FileLocation, Series and Frame metadata.
+* Issue #1050, 1046 – Users can extract color images from image stacks with both C and either Z or T data.
+* Issue #1014, 1044 – Outlines are now composited with the images they overlay just before being drawn. This fixes a bug that did not correctly normalize images with outlines drawn over them (for instance, changing to log-intensity in IdentifyPrimaryObjects now works, when it did not previously).
+* Issue #1048 – Reimplement caching of Bio-Formats image readers. Image reader caching was inadvertently removed in 2.1.0, resulting in poor performance when opening stacks and movies. 2.1.1 has an improved and efficient caching scheme.
+* Issue #1018 – added missing display windows for the CreateWebPage, SendEmail, ExportToDatabase and ConserveMemory modules
+* Issue #1059 – prevent user from moving test-mode slider beyond the module after the last one executed and add a visual indicator of where that point is.
+* Issue #859 – During post-run processing, change the status bar to inform the user that CP is  performing post-run processing (and indicate that this will take an indeterminate amount of time)
+* Issue #860 – Fixed a bug in the plate viewer that would cause CP to segfault on the Mac if the plate viewer was reopened after it was closed.
+* Issue #989 – prevent verbose display of log messages in analysis mode
+* Issue #1005 – prevent segfault if plate viewer tries to display a .mat file
+* Issue #1008, 1121 – fixed memory leak that eats up Java heap space each time you reload a project.
+* Issue #1010 – Fixed bug that prevented pipelines from being loaded if some modules couldn’t be loaded and the pipeline was saved with image set information.
+* Issue #1019 – Fix bug in module setting display code that prevented update of a setting’s error status.
+* Issue #1021 – Exit test mode if user adds files to or removes files from the file list.
+* Issue #1049 – Eliminate the “Continue processing” button from the error dialog if CellProfiler encounters an unrecoverable error during analysis.
+* Issue #1112 – use the OME Tiff reader instead of the baseline Tiff reader to read .tif files with OME XML metadata annotations.
+
+''Crop''
+
+* Mask areas in the output image that were masked in the input image (issue #1092)
+
+''DisplayDataOnImage''
+
+* Fix exception thrown when displaying measurements containing NaN values (issue #1084)
+
+''EditObjectsManually''
+
+* Issue #1047 – Fixed a bug that resulted in a blank outlines image produced by EditObjectsManually
+
+* Issue #917 – more graceful exit from analysis mode if user cancels during EditObjectsManually.
+
+* Issue #1098 – fixed bug that caused objects to be offset by one pixel from their expected location.
+
+* Issue #1099 – fixed bug that would create overlapping objects when user had requested that objects should not overlap.
+
+''ExportToDatabase''
+
+* Issue #966 – if user switches from per-object tables to one object table, use “DROP VIEW” to drop the single object view of the per-object tables.
+* Issue #1022 – for MySQL InnoDB, take a lock on the experiment table before doing per-imageset updates in order to lock out other CP instances until the transaction is complete.
+
+''ExportToSpreadsheet''
+
+* Issue #1139 – ensure that the ImageNumber field is always saved in the image .csv
+
+''IdentifyPrimaryObjects, IdentifySecondaryObjects''
+
+* Use a threshold correction factor of 1 (instead of the value recorded in the undisplayed threshold correction factor setting) when using the automatic thresholding method (issue #1071).
+* Turning on the “FillHoles” option can cause IdentifyPrimaryObjects / IdentifySecondaryObjects to merge two adjacent objects (for no good reason) in rare cases (issue #1086, #1116)
+
+''IdentifySecondaryObjects''
+
+* Fixed a situation that sometimes generated an exception if an object that was present in IdentifyPrimaryObjects was filtered out because it was touching the edge (issue #1097)
+
+''Images''
+
+* Issue #1016 – clear the file filter cache when a pipeline is reloaded. Files were being incorrectly marked as filtered or unfiltered after a pipeline load.
+
+''LoadImages / LoadData''
+
+* Issue #1057 – compute MD5 hash on the file, not on the image data.
+
+''MeasureObjectIntensity''
+
+* Issue #1115 – fix bug that caused an exception to be thrown when all edge pixels are masked
+
+''NamesAndTypes''
+
+* Issue #867 – always make the Series and Frame metadata items available to the user
+
+''RunImageJ''
+
+* Fixed the way the macro text box setting is displayed so that it correctly sizes and resizes as you type in more macro text (issue #987)
+* RunImageJ can cause the OS/X version of CellProfiler to hang if a command is run and the current image is retrieved (issue #1127)
+* Better handling of command parameters (issue #1145 and others)
+* Use of batch mode for ImageJ 1.x macros to improve handoff of and retrieval of the current image within ImageJ (issue #1172)
+
+''TrackObjects''
+
+*Issue #639, 1104 – reversed order of primary/secondary objects when writing relationships during phase 2 of LAP.
+*Issue #1109 – save the Kalman feature measurements as floating point values instead of truncating them to integers.
+
 == Changes in version 2.1.0 (rev 0c7fb94) released on 2014-01-24 ==
 Issue numbers cited below correspond to those on Github (https://github.com/CellProfiler/CellProfiler).
 
