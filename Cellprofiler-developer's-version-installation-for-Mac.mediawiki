@@ -161,6 +161,7 @@ You should now be able to navigate to CellProfiler source code directory and sta
  brew install python --universal --framework
  export PATH=/usr/local/share/python:$PATH
  easy_install pip
+(Note: I had to use 'sudo easy_install pip')
  pip install virtualenv
 * Make a virtualenv
  virtualenv -p /usr/local/bin/python ~/local
