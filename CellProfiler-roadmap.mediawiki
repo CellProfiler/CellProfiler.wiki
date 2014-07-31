@@ -7,6 +7,20 @@ For Imaging Platform members, see also the [http://dev.broadinstitute.org/imagin
 
 Roadmap progress can be followed at [[Roadmap-progress]]
 
+== CellProfiler 2.1.2 Roadmap ==
+
+We're in the early stages of 2.1.2 development and the goals are still somewhat fluid. As of now, the following are planned:
+
+* Integration of Javabridge and Bioformats packages
+** We've broken out Javabridge and Bioformats as their own packages, hosted on pypi (https://pypi.python.org/pypi/javabridge and https://pypi.python.org/pypi/python-bioformats)
+** CellProfiler will migrate to use these instead of its own internal Javabridge and we'll develop and support the packages with an eye toward enhancing CellProfiler's use of them
+* Large-format images
+** We will start making changes to store images and objects in CP's HDF5 file instead of retaining them in memory. In general, storage and retrieval time for these is minimal compared with the time consumed when running a module.
+** Looking toward the future, images can be processed in tiles that are loaded from HDF5 or from image formats such as TIFF. This makes it possible to process images of arbitrary size.
+** We should mimic the image storage format in Ilastik (a 5-d HDF5 array), both for compatibility and because it will enable uniform treatment of z-stacks, time series and color images.
+* Package and library upgrades
+** ImageJ / Bio-Formats - upgrade to later versions of ImageJ and Bio-Formats to track their development
+** Ilastik - upgrade to Ilastik 1.0 / assess impact of incompatibility with 0.5
 
 ==Project improvements==
 ==== '''Problem:''' CellProfiler's developer community lacks good mechanisms for input and contributions ====
