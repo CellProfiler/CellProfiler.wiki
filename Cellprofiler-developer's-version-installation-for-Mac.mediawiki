@@ -53,6 +53,9 @@ Download [http://downloads.sourceforge.net/wxpython/wxPython2.8-osx-unicode-2.8.
 
 If you get the message "The disk image is damaged," it's because the dmg or the installer is not properly signed.  The solution is to make MacOS X forget that it was downloaded from the internet: `xattr -xc wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7.dmg`
 
+NOTE: xattr didn't work for me, but this command below worked, from here [http://stackoverflow.com/questions/16638977/trying-to-install-wxpython-on-mac-osx]:
+    sudo installer -pkg /Volumes/wxPython2.8-osx-unicode-2.8.12.1-universal-py2.7/wxPython2.8-osx-unicode-universal-py2.7.pkg/ -target /
+
 ==Installing the rest of CP's dependencies using Homebrew==
 You can optionally choose a minimum target OS by defining the MACOSX_DEPLOYMENT_TARGET environment variable, e.g.:
 
