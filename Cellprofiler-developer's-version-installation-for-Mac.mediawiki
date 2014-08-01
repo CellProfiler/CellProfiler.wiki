@@ -23,11 +23,14 @@ How to get Xcode:
 If you need to uninstall Xcode at any point, the procedure is:
 <tt>sudo /Developer/Library/uninstall-devtools --mode=all</tt>
 
+===Install XCode command-line tools===
+
 After installing XCode, <b>you need to install the command-line tools</b> by starting Xcode, going to Preferences, click on "Downloads" in the toolbar, and click the "Install" button on the line "Command Line Tools."
 * In 10.9, Xcode 5.1 seems to work ok, but you need to install the command-line tools this way:
  xcode-select --install 
-and follow the prompts
-or this seems more official
+and follow the prompts.
+
+Or this seems more official and worked for me (dlogan 2014-08-01)
  https://developer.apple.com/downloads/index.action
 and filter with "command line"
 
