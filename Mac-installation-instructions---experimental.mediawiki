@@ -1,3 +1,5 @@
+<b>NOTE</b> Please try the [[Cellprofiler-developer's-version-installation-for-Mac|standard Mac install instructions]] first!
+
 = Experimental or cumbersome stuff =
 
 == Installing dependencies one at a time ==
@@ -32,7 +34,7 @@
 
 
 == All-homebrew method ==
-
+NOTE: This All-homebrew method didn't work for me on my 10.9 MBP on 2014_08_01, though the [https://github.com/CellProfiler/CellProfiler/wiki/Cellprofiler-developer's-version-installation-for-Mac standard instructions] did work.
 * Install appropriate version of Xcode (see above), as well as its command-line tools
 * Install Homebrew
 ** Note: If you are running Mountain Lion (OS 10.8), there is a CPhomebrew branch for this version: https://github.com/CellProfiler/homebrew/tree/mountain-lion
