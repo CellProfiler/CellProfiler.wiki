@@ -1,5 +1,6 @@
 = The methods that work =
 
+(and some that may or may not https://github.com/CellProfiler/CellProfiler/wiki/Mac-installation-instructions---experimental)
 ==Accessing CellProfiler 2.0 source code==
 
 If you need to install Git, you can download it from [http://git-scm.com/ git-scm.com].
