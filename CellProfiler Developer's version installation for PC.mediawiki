@@ -1,5 +1,10 @@
 ==Note about Windows 64 Installation==
 We've developed an unconventional method for installing the dependencies needed for the Windows 64 version that seems to be reliable and that has far fewer steps than the traditional method. You're welcome to try it: [https://github.com/CellProfiler/CellProfiler/wiki/Experimental-64-bit-developer-install Experimental-64-bit-Windows-developer-install]
+Afterwards, you will need to install the javabridge and python-bioformats packages:
+
+    python -m easy_install javabridge
+    python -m easy_install python-bioformats
+
 ==Accessing CellProfiler 2.0 Source Code==
 *To obtain the source code from our GitHub repository, we recommend using [http://windows.github.com/ GitHub for Windows] (GFW)
 ** After installing GFW, go to the CellProfiler GitHub [https://github.com/CellProfiler/CellProfiler page] and press the "Clone in Windows" button near the top. You may be prompted about launching the proper application (which you should allow), and it will launch GFW and clone the repository.
@@ -26,6 +31,8 @@ We've developed an unconventional method for installing the dependencies needed 
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#setuptools Setuptools] for downloading Python packages
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyzmq ZMQ] Inter-process communication for multiprocessing mode.
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyreadline pyreadline] required by the PDB module - tools for unix-style single-line editing
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#javabridge javabridge] Our Python / Java bridge via the JVM
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#bioformats python-bioformats] Our connector to the OME Bio-Formats Java library
 </br>
 * Install optional packages if you want to run [http://www.ilastik.org Ilastik] 
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#boost.python Boost.Python]: C++ access from Python
