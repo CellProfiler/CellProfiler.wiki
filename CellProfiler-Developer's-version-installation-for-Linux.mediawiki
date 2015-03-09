@@ -1,6 +1,17 @@
 == Install Compiled Linux CP for CentOS, using yum==
 Note: Unless you really need the Developer's Version of CellProfiler, the easiest way to get Linux CP running (on CentOS at least) is the compiled version. Instructions are here: http://cellprofiler.org/linux.shtml
 
+== Ubuntu 14 ==
+As detailed here (http://cellprofiler.org/forum/viewtopic.php?f=14&t=3797#p12106), this has worked for Ubuntu 14:
+```
+  apt-get install -y git python-h5py python-zmq python-matplotlib cython openjdk-7-jdk python-wxgtk2.8 python-scipy python-mysqldb python-vigra<br>
+  export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64<br>
+  export LD_LIBRARY_PATH=/usr/lib/jvm/java-7-openjdk-amd64/jre/lib/amd64/server:/usr/lib/jvm/java-7-openjdk-amd64:/usr/lib/jvm/java-7-openjdk-amd64/include<br>
+  git clone https://github.com/CellProfiler/CellProfiler.git<br>
+  cd CellProfiler/<br>
+  git checkout 2.1.1<br>
+  python CellProfiler.py<br>
+```
 == CellProfiler 2.0 for Batch processing ==
 There is a discussion in the forum about [http://cellprofiler.org/forum/viewtopic.php?f=18&t=951 using CP2.0 for batch processing], from where much of the following section originates.
 A similar approach using pip/virtualenv is probably the easiest way to get many of the required python libraries.
@@ -32,7 +43,7 @@ So a rather complete example that requires about 2GB of temporary storage in "/t
 
 After installation, you will want to export the paths to CellProfiler, its library dependencies, and to Java in your environment. For an installation PREFIX="${HOME}/usr/cp2", the following should be entered into your shells startup scripts (i.e. into $HOME/.bashrc):
 
-<tt>
+```
   # python-2.5 and other CP2 prerequisites<br>
   export  PATH="$HOME/usr/cp2/bin:${PATH}"<br>
   export  LD_LIBRARY_PATH="$HOME/usr/cp2/lib:$HOME/usr/cp2/lib/mysql:$HOME/usr/cp2/lib64:${LD_LIBRARY_PATH}"<br>
@@ -41,7 +52,7 @@ After installation, you will want to export the paths to CellProfiler, its libra
   export  JAVA_HOME="/usr/lib/jvm/java-6-openjdk"<br>
   export  PATH="$JAVA_HOME/bin:${PATH}"<br>
   export  LD_LIBRARY_PATH="${JAVA_HOME}/jre/lib/amd64:${JAVA_HOME}/jre/lib/amd64/server:${LD_LIBRARY_PATH}"<br>
-</tt>
+```
 
 You can then start CellProfiler by invoking python in the PREFIX directory:
 
