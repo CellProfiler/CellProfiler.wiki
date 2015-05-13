@@ -26,13 +26,14 @@ To fully automatically download, compile and install all prerequisites from scra
 
 In the most simple case, the following invocation will download all required packages to this directory, and compile and install CellProfiler 2 trunk version into the directory specified with PREFIX:
 
-<tt>
+```
 export PREFIX="${HOME}/usr/cp2"
 export GITHOME=$PREFIX/src/CellProfiler
 mkdir -p $PREFIX/src
 git clone https://github.com/CellProfiler/CellProfiler $GITHOME
 cd $GITHOME
-make -f Makefile.CP2 PREFIX="${PREFIX}"</tt>
+make -f Makefile.CP2 PREFIX="${PREFIX}"
+```
 
 More options are available and are documented within the header of the makefile itself.
 
