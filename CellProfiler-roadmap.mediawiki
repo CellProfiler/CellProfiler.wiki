@@ -3,41 +3,23 @@ The CellProfiler developer community plots out its ideas and plans for future de
 
 The roadmap is not intended to replace our detailed bug-tracking/feature request system, which is available via Github "Issues".  Instead, our goal for the roadmap is to stay big-picture and prioritize plans.
 
-For Imaging Platform members, see also the [http://dev.broadinstitute.org/imaging/privatewiki/index.php/2008_09_01_CellProfiler_Software_grant_%28Imaging_Platform%29#Workplan workplan] specific to aims of the CellProfiler software grant.
+== CellProfiler 2.2 Roadmap ==
 
-Roadmap progress can be followed at [[Roadmap-progress]]
+We're in the early stages of 2.2 development and the goals are still somewhat fluid. As of now, the following are planned:
 
-== CellProfiler 2.1.2 Roadmap ==
-
-We're in the early stages of 2.1.2 development and the goals are still somewhat fluid. As of now, the following are planned:
-
-* Integration of Javabridge and Bioformats packages
-** We've broken out Javabridge and Bioformats as their own packages, hosted on pypi (https://pypi.python.org/pypi/javabridge and https://pypi.python.org/pypi/python-bioformats)
-** CellProfiler will migrate to use these instead of its own internal Javabridge and we'll develop and support the packages with an eye toward enhancing CellProfiler's use of them
 * Large-format images
-** We will start making changes to store images and objects in CP's HDF5 file instead of retaining them in memory. In general, storage and retrieval time for these is minimal compared with the time consumed when running a module.
 ** Looking toward the future, images can be processed in tiles that are loaded from HDF5 or from image formats such as TIFF. This makes it possible to process images of arbitrary size.
-** We should mimic the image storage format in Ilastik (a 5-d HDF5 array), both for compatibility and because it will enable uniform treatment of z-stacks, time series and color images.
 * Package and library upgrades
-** ImageJ / Bio-Formats - upgrade to later versions of ImageJ and Bio-Formats to track their development
 ** Ilastik - upgrade to Ilastik 1.0 / assess impact of incompatibility with 0.5
 
 ==Project improvements==
 ==== '''Problem:''' CellProfiler's developer community lacks good mechanisms for input and contributions ====
 
 * '''Plans (mostly settled):'''
-** Encourage people to write and distribute modules, by hosting a public repository for contributed modules and pipelines (TODO: Administrator)
-*** We will use Drupal, linked from cp.org
-*** As modules become popular, vet them, and include them in the main distribution of CellProfiler
-*** As pipelines become popular, include them as example pipelines on cellprofiler.org
 ** Host in-person developer's conferences periodically to help guide outside developers and incorporate their feedback into the local team's plans.
-*** First session (for planning): A CellProfiler planning session was held Monday, November 21, 2011 at the Broad Institute in Cambridge, MA, USA (the cellprofiler-dev email list was invited)
 *** Future session (hackathon): Invite cp-dev and cpa-dev mailing lists, hopefully bring in Ray, and people from ETH, EMBL, UToronto, etc
 *** Locations: often at the Broad Institute (Cambridge, MA, USA), but definitely hold some in Europe
 *** Frequency: perhaps every 6 months
-** Update content of Developer's wiki '''(DONE)'''
-** Move Developer's wiki to github's wiki.  This makes it possible to unify contributor management and wiki access, vs. managing two separate logins.  It would also give us the ability to edit wiki pages offline and resolve conflicts, via a git repository. '''(DONE)'''
-** Open bug-tracking to outsiders by importing current Jira system to github's issue tracker for CP and CPA; leave old issues in Jira and write-protected. This solves [https://jira.broadinstitute.org/browse/IMG-9 IMG-9]. '''(DONE)'''.
 * '''Proposed plans for enabling external developers to contribute to the CellProfiler project'''
 ** Underlying philosophy: The CellProfiler project is currently largely developed at the Imaging Platform.  We would like to encourage more contributions from the community while maintaining CellProfiler's high quality, and without creating a maintenance nightmare.
 ** The official version of CellProfiler will be managed by the Imaging Platform team. This ensures that the official version of CellProfiler for release is maintained at very high quality, keeping maintenance to a manageable level, which is an important constraint for the project. Changes to this main version are accepted as follows:
@@ -70,280 +52,23 @@ We're in the early stages of 2.1.2 development and the goals are still somewhat 
 **** People who write plugin modules deserve attention and encouragement. They should get commit privileges and write access to the Wiki to document their work.
 
 ==Infrastructure improvements==
-===='''Problem:''' CellProfiler cannot handle very large analysis runs, except for on a cluster.  The memory usage for the measurements structure is too high  ====
-(Secondarily, MAT-format is a poor choice, because there is poor support outside of Matlab.)
-* '''Plan (DONE):'''
-** Change the data output format to an on-disk store
-*** We decided to continue to support output files (both HDF5 and MAT) since the overhead is low.
-**** Stay with current HDF5 based format, with index+data arrays.
-**** Consider investigating performance of sparsely allocated (chunked) HDF5 object measurements indexed by imagenumber and objectnumber
-**** We will leave in .MAT as an output format.
-*** This Problem/Plan is intricately linked to the UI improvements under consideration, so they have to be considered together.
-*** This is a high priority for Lee.
-
-==== '''Problem:''' CellProfiler is slower in non-cluster mode than it should be.====
-Multicore machines support much greater computational throughput than we take advantage of with the current single-computational-thread CP.
-Many of our users have access to powerful desktop machines, but not to a cluster.
-In addition, these users probably have access to a number of powerful desktop computers, within their lab.
-Note that this is not a high priority for the Broad environment.
-Note also that separating the GUI from the processing would more readily enable power users to use CP modules as a library (see cellprofiler-dev email from Roy Wollman 10-27)
-* '''Options:'''
-** Speed improvements - multiple approaches: <del>multithreaded,</del> multiprocessing, cluster, distributed processing
-*** Costs/benefits of:
-**** <del>Multithreading (see below, the section on responsiveness)
-***** Multithreading is logically breaking and executing a single job on the same processor simultaneously with the results being combined at the end of processing; the processor multitasks by switching between threads.
-***** Cost: complexity
-***** Benefit: easier to debug than multiprocessing
-***** Cost: GIL makes it difficult to get full benefit of multiple cores.</del>
-**** Multiprocessing '''(DONE)'''
-***** Multiprocessing is running several jobs at the same time, one per processor
-***** Benefit: close to N times faster on N cores (assuming fast reading of images)
-***** Cost: complexity
-****** Need to have a mechanism to manage failure in managed processes.
-***** Cost: use 0MQ for communication, so we have a new dependency.
-***** Cost: difficult to debug subprocesses, unless we do some special hacking to manage stdin/stdout/stderr. Lee: If we structure this right, all code could be executed in-proc with a switch. Alternatively, you could start the debugger on the server process and debug there. There are some benefits here - imagine being able to package a "bad" example and consistently replay it into the server. As it stands, it is possible, but difficult to debug running workers, but module code can be debugged in test mode under most circumstances.
-***** Benefit: easy to separate Bioformats and ImageJ into their own process.
-***** Benefit: 64-bit processing on Mac, while still using 32-bit wxpython for GUI.
-**** Cluster processing '''(DONE)'''
-***** Cluster processing is (generally) carefully managed and scheduled jobs running on a large, homogenous set of computers. (contrast Distributed processing)
-***** The multiprocessing CellProfiler will run batch jobs in a single thread when run from the command line. Subimager (BioFormats + ImageJ) will run in its own process.
-**** Distributed processing '''(TABLED AS "NEXT", REQUIRES ADD'L INFRASTRUCTURE)'''
-***** Distributed processing is taking advantage of a heterogenous set of computers as they become available, often via using idle desktop machines. (contrast Cluster processing)
-***** Unify website's distributed computing model with desktop model
-***** Address issues of fault-tolerance
-***** Address security and permissions issues
-***** The multiprocessing communications core can take advantages of distributed workers
-****** The host needs to communicate with a central broadcaster and the workers need to discover hosts via that broadcaster.
-*****: Ray's thought: circular job queue, jobs removed when results are returned.  Requires careful error catching and reporting to make sure failing jobs don't circulate indefinitely.
-* 'Proposed solution' The following is the solution proposed at the 2001_11_20 meeting.
-
-[[Multiprocessing_board.JPG]]
-
-** Use cases
-*** '''(DONE)''' 32-bit Mac GUI, 64-bit executable, can't run Java AWT in same process as WX
-*** '''(DONE)''' Interactive pipeline execution
-**** Modules can have an interactive user-interface component
-*** '''(TABLED AS "NEXT")''' Pipeline with grouping and aggregation
-**** Modules need the input of all images in a group to produce a single aggregate output
-**** Modules need all measurements in a group before performing a final analysis
-**** We have a dependency graph for this but we don't use yet
-*** 8-core desktop machine processing a pipeline at microscope acquisition speed
-*** '''(TABLED AS "NEXT")''' Distributed processing specific 
-****Informal distributed processing using spare cycles of desktop computers
-**** Cluster image processing
-**** Worker machines do not use the same file namespace as the UI process for multiprocessing
-**** ImageJ plugin execution
-** Requirements inferred from use cases
-*** '''(DONE)''' UI must be in a separate process from pipeline execution
-**** 32-bit Mac GUI, 64-bit executable
-**** Multiprocessing
-*** '''(TABLED AS "NEXT", AFTER DISTRIBUTED PROCESSING)''' Images must be servable from the UI machine
-**** UI machine is in different file namespace / filesystem is inaccessible
-*** '''(DONE)''' ImageJ in separate process
-**** can't run Java AWT in same process as WX
-** Plan
-*** UI process '''(DONE)'''
-**** in charge of displaying and editing pipeline
-**** in charge of dispatching  image sets for execution
-*** Worker process '''(DONE)'''
-**** responsible for executing pipeline
-*** Pipeline execution wire protocol '''(CHANGED STRATEGY: TO BE DETAILED BY LEE)'''
-**** UI packages pipeline + URL measurements in an HDF5-encoded binary,
-**** UI send the binary to the worker process with instructions:
-***** Am I in test mode? (if so, UI communicates with a single worker which holds onto pipeline state)
-***** What modules to execute if I am in test mode.
-***** What modules will have display windows.
-**** Worker runs the pipeline, possibly holding onto its state if in test mode
-***** For modules with display windows, pickle the contents of display_data
-****** Only things allowed are numpy arrays and simple objects like primitive types, dictionaries, lists and tuples
-****** Pickled contents get sent to UI with some message identifier that tells the UI which module displays the data
-****** the module "display" method is run using the pickled data
-****** requires rewriting many modules' display() methods
-***** Interactive modules can pickle some data into a blob from within the worker process. The worker process sends the blob to the UI which runs the module's "run_interactive" method which returns data that can be used by the worker process (which continues when it gets the message back)
-
-==== '''Problem:'''  UI unresponsive during processing====
-* '''Plan (DONE):'''  Improve CellProfiler pipeline threading model
-** GUI thread / pipeline thread / message passing using GUI events
 
 ==== '''Problem:''' The build process for CellProfiler is problematic in some ways and for some platforms. ====
 This issue is quite separable from the rest of the items on our list, so easy to divide up the work.
 * '''Plan (TO BE SOLVED BY BUILD ENGINEER):'''
 ** Mac 64-bit build
-** Linux build (Student at WNEU is working on this)
-** Run Cruise Control as a service in the Mac and PC platforms so that it starts if computers are rebooted
 ** Detect regressions in execution times for pipelines
-*** RPM
-*** Cruise control on Linux
-** '''Decided 2011_11_22''':
-*** <del>Investigate  Hudson/Jenkins for testing, which might have better git integration.</del> CruiseControl has adequate GIT support.
 *** Investigate making CellProfiler more of a python+prereqs shell (infrequently updated) with an updatable set of python scripts (easily updatable).
 
-
-==== '''Problem:''' Ilastik is difficult to integrate into CellProfiler. ====
-* '''Plan:'''
-** Work with Ilastik developers to come up with a way to automate CP's interaction with Ilastik via command line or some sort of client/server protocol.
-
-==== '''Problem:''' Pipelines don't support aggregation====
-Some modules aggregate the results from several image sets, producing results that are used by each image set downstream. For instance, a user might want to train a worm model and apply it in the same pipeline or might want to create an illumination correction function and then apply it later in the pipeline. Users may want to aggregate over different metadata axes - for instance, illumination correction to time-lapse data where illumination correction might be done on an entire plate at a single time point (to account for that day's lamp intensity) and aggregation on all time points for a single site for tracking (e.g., user request [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5413 here]).  Note that there are workarounds (running a few pipelines sequentially) that have been working fairly well, making this less urgent.
-* '''Plan:'''
-** Handling aggregation (e.g. CorrectIllumination_calculate / apply, TrackObjects) by running the part of the pipeline to the point of aggregation on all image sets being aggregated, then running the remainder using the aggregate result.
-*** This sort of pipeline will need to either store or recreate partial results that are computed prior to aggregation and used afterwards - for instance, if an image is filtered prior to aggregation and used afterwards, either all filtered images in the aggregate will have to be saved or the filtering step will have to be performed before and after aggregation.
-** '''(TABLED AS "NEXT")''' (after UI and multiprocessing)
-*** Note that we aren't convinced it's a great idea to enable this.  It gets tricky when analyses take a ton of time and you don't want to repeat steps later when you tweak something. Example: Yes, it's annoying to have to do an illumination correction pipeline first, then run a separate pipeline for analysis of cells. But it's even more annoying to have them built together in a single pipeline, when you usually need to tweak the analysis pipeline after seeing how the illumination correction pipeline turns out.
-
 ==== '''Problem:''' Bioformats (and Java) do not play well with WX on Mac ====
-* '''Possible Plan (DONE):'''
-** Move bioformats to its own process, serving metadata and images to requests, similar to the ImageJ-on-Mac implementation
-**: Note - if implemented correctly, could make this switchable from command line.
-*** Possible Problem: Bioformats too slow in single-thread mode
-**** <del>If bioformats is thread safe, make calls to it nogil and use multiple threads in server.</del>
-** Solved by multiprocessing / bioformats server changes above.
+* Implement the ui as something besides WX (Java / Swing or web interface)
 
 ==User interface improvements==
 
-=== '''Problem:''' LoadImages/LoadData/Metadata functionalities are difficult to understand and use ===
-It's not clear that LoadImages should (almost always) be the first module, metadata definition/extraction is confusing, the existence of two modules (LoadImages, LoadData) is perplexing.
-*'''Plan: (DONE)''' Split/merge the functionality of LoadImages, LoadData, GroupMovieFrames, etc. 
-* Final decision about names of the new modules (with headings in bold): 
-**'''Input:''' Images, Metadata, NamesAndTypes, Groups
-** '''Analysis''' &lt;insert analysis modules here.
-** '''Output:''' Images, Data
-* We are assuming a conventional module approach (but see 'To decide' below), with the following modules:
-==== "Module" #1: Images ====
-* '''Function:''' The location of all files to be used in the pipeline is specified based on rules or based on manual selection of folders/subfolders or based on a user-provided text/csv file of image locations or by dragging and dropping. 
-*: [[Images_module_mockup.png|1000px|thumb|center|Images mockup]]
-** Visual feedback is provided to the user so they can see which files will be processed.
-*** Re: movies, stacks - Just the files will be shown, rather than component slices.
-*** Hover over filename: Shows tooltip/thumbnail
-*** Double-clicking an image will open it for viewing.
-** Rules can be used to narrow down the list of files (a la iTunes smart playlist UI)
-** The file list is normally refreshed in a separate thread on every run of the pipeline or if files change, unless the user clicks "Pause refresh" (useful for cases of large directories that have not changed). 
-*** A warning may also be given allowing the user to abort refreshing if it's taking a long time (with the refreshing continuing in the background until the user responds).
-** Loading other input file types: Illumination correction, ilastik classifier, FilterObjects rules.
-*** All files found will be shown, not just BioFormats-compatible, because user can filter out unwanted ones
-*** Choose these files here, and have Metadata/NamesAndTypes sort them out/link to images, e.g., associate 1 rules file per plate.
-* '''(DONE)''' We can now get rid of the file list panel (lower left window in GUI for default input folder)
-** Use ''File > Open Image'' and ''File > Load Pipeline''
-** Or use Images to get visual feedback of what's in a folder
-** Two types of files can be imported via this module:
-**# A linear list of files (e.g., output of Images)
-**# An image set list of files (e.g., output of NamesAndTypes and/or Grouping; see below).
-*** (Lee) Should there be a File / Import menu command or should there be something on the Images page that lets you load a file that has the image paths in it? Note that the user may have one of a number of intentions: totally bypass the purposes of these modules with a .CSV that gives the files and metadata for an image set / specify files and their metadata as a replacement or augmentation of data in Images / specify metadata for files.
-**** 2013_03_26: DONE - EITHER USE LOADDATA OR TEXT DRAG/DROP
-*** Both of these file types can be decorated with columns so that Images can distinguish between them.
-** Someday, we may let it connect straight to an instruments's DB and grab all files and metadata.
-* We are all agreed that we want to get rid of the default input/output folder boxes in the main GUI. However, we would like to keep the default folder concept, e.g., the same pipeline can be applied to different sets of images by just changing the input folders in the Image module without fear of accidentally forgetting to change the pathnames in several different modules
-** There seems to be no need for a default input folder, since it will be replaced by the Image module functionality. '''(DONE)'''
-** The default output folder is asked for only by the Export modules, which will have their own separate section. Therefore, the output location should be obtained at that point, and referred to by a appropriate placeholder (name TBD) if needed by the upstream analysis modules (input folder caching and rebasing will need to be dealt with)
-* '''(DONE)''' The output of the expensive file-system searching and file-based metadata extraction is the only output of these initial modules that should be cached.
-** For speed's sake, the first time the director(ies) are searched, we cache every file found (we have to list all of them, anyway) regardless of any filters, along with the rules in Images used to filter those files for display, and any in-file metadata extracted by bioformats. 
-** The user only sees the filtered files, but debugging Images from the cached result is still possible.
-
-==== "Module" #2: Metadata====
-* '''Function:''' Handles metadata that is externally stored. Enables either metadata extraction from image filenames/paths or loading a text/csv file of information that the user can match to the images from Images
-*: [[Metadata_module_mockup.png|1000px|thumb|center|AssociateMetadata mockup]]
-* This module can use add regexps or an automatic extraction method TBA to pull more data out of paths/filenames
-* Visual feedback is provided to the user: Image file list from Images and extracted/collected metadata per image
-** Re: movies/stacks - Individual slices from each files will be shown.
-* User can either load a csv of metadata (e.g., plate layout + treatments) in which case they typically need to connect it to the original images. Or they can include the metadata in the loaded filelist used by Images, in which case, Metadata needs to recognize this information automatically.
-* The output of this module should not need to be cached, but all of its rules should be. It should be fast enough that there's no need to store its output.  Its input is whatever was extracted by Images, which is cached.
-
-==== "Module" #3: NamesAndTypes ====
-* '''Function:''' The identity of different frames within and between files is associated (e.g., channels of the same field of view are defined)
-*: [[NamesAndTypes_module_mockup.png|1000px|thumb|center|NamesAndTypes mockup]]
-** Visual feedback is provided to the user of the final image set list, plus any image groupings that are defined.
-** Metadata from the image header may be extracted and used to help with image set creation or prompt for user confirmation (a la Bio-Formats) 
-** For handling the more complex cases (stacks, movies, etc): Define groups in next module
-<del>* Color handling: Include the same functionality of the ColorToGray module
-** By this point, RGB images have been identified as such. These images are automatically split apart, with the appropriate number of channel naming UIs (e.g., "[Metadata_Red] is named [OrigRed] and loaded as an [Image - grayscale])
-** Modules which require handle color (e.g., UnmixColors) are prompted for the identity of the individual channels.
-*** (Lee) I'm wondering if we can use the "load image as grayscale" / "load image as color" to take care of this. I think a naive user with a color image (for instance, a picture of a petri dish taken with a digital camera) will want color images in black and white and will want to force them to be black and white. I can look at all of the images in question and if any are color, and the user chooses "load image as grayscale", I can offer a second choice: "Average of red, green and blue", "Red", "Green", "Blue". This would give users the ultimate flexibility and hopefully it's clear that if you want the red and green and blue channels, you create three separate channels. I don't like scanning all of the images in order to figure out whether or not to put up the choice box - it's expensive and, when the user hits the add button, it will scan all images and show something confusing and inappropriate.</del>
-* Color handling: The user chooses how to interpret image files.
-** Color: All image files have red, green and blue channels (for monochrome images, each channel has identical data). Use ColorToGray to split the channels.
-** Monochrome: All image files have a single monochrome channel. For color images, take the average of the red, green and blue channels.
-** Mask: All image files are interpreted as binary masks. Zero values are background and non-zero are foreground. Color images are converted to monochrome, then to mask.
-** Objects: Pixels that are zero are background. Pixels with identical values (for color images, pixels with identical colors) are grouped within the same object. Multi-plane images can be used to save and load overlapping objects.
-* <del>This module should be able to recompute its output quickly enough that it's not an issue to recompute each time.  (If not, we can cache it, but not give the user control of regeneration.  It regenerates whenever it's necessary, i.e., its input changes). </del> An experiment's image sets are cached in the workspace file after computation. They are computed or retrieved from cache when a run is started (or when entering test mode) or when the user explicitly asks for a refreshed view.
-** <strike>This means we have to limit the ability of the user to modify the imagesets at this point, but having a "skip" (alternatively, an opt-in "include") checkbox for each imageset (possibly in tree form, to allow subdirectories to be toggled as desired?) is sufficient.  These choices should be stored as well.</strike>
-** Not feasible to be keep track of all modifications to the imageset. User has only one path: Remove individual files/folders from image list.
-* The final image set list output will be stored in the .cpi file (see below).
-
-==== "Module" #4: Groups ====
-* '''Function:''' Groups/batches of images are defined (e.g., such as plates) as well as time or 3D relationships are defined.
-*: [[Groups_module_mockup.png|1000px|thumb|center|Groups mockup]]
-* Image groups: Subsets of images which are processed independently; used for batches, movies and aggregation operations such as illumination correction and projections
-** We decided to create groups at the outset rather than in the module which requests them?
-** Should multiple (possibly overlapping) groupings be allowed? 
-*** Not yet. We will allow only 1 group for now, but we foresee use cases, e.g., grouping per-plate for illumination correction and then per-row for normalizatio, grouping per-plate for illumination correction and then per-row for normalization.
-
-==== Example use cases ====
-'''Single folder of single-channel images'''
-* '''Images:''' Select folder selection, check 'yes' to processing all image files in that location 
-* '''Metadata:''' Check 'no' to extract metadata from file/paths, and 'no' to info in csv. 
-* '''NamesAndTypes:''' Check 'no' to defining relationships between channels, and then name the single channel 
-* '''Groups:''' Check 'no' to defining groups
-
-==== Resultant outputs and displays ==== 
-* The settings in these four input modules, plus analysis/export modules with their settings, together constitute a "pipeline". 
-* Pipeline files (.cp extension, plain-text format) contain the pipeline only and will be de-emphasized going forward (they will be saved and loaded using Export/Import functions rather than Save/Load functions; pipeline files will not be automatically generated).
-* Project files (.cpi extension, HDF5 format) contain the pipeline plus the file list (the list of files generated by the four input modules plus the associated metadata and grouping(s) previously loaded and identified by the user). Project files will be emphasized going forward (Save/Load functions will refer to project files; project files are automatically the ones that are saved when creating a pipeline in CP).
-* <s>Image set listing (.cpx): An .h5 file such that a pre-existing image set can be used with a different pipeline</s>: we decided that this file type is not necessary; a user should have the option to load just a workspace from a .cpi file
-* Output file (.cpo extension; HDF5 format): Includes all the information in the above plus measurements (Note: we haven't worked out CP's export functionality yet; it's unclear whether .cpo will be produced at all or whether there is any way to ensure that peoples' output data stays linked to their pipeline settings by living in the same file, now that we have multiple output options.)
-* (OPTIONAL) We can write a file (.html?) for debugging purposes. Lee is concerned about debugging these new modules, particularly with their many complicated interactions.
-** If we provide a verbose but readable and navigable log of what each module is doing, we can allow the user to do more of their own debugging, and make it easier for us when they can't manage to fix problems on their own.
-** Provide a dynamic display of:
-*** Every file we saw while walking the source directories, marking every file removed for not matching filters.
-*** Every image extracted from the remaining files, marking images removed for not matching image/metadata filters.
-*** All the metadata extracted from filenames for every image.
-*** All the channel assignments
-*** Every imageset created.
-*** All the rules that resulted in this process, at appropriate points.
-** The user can see what was found, what was extracted, why each file was grouped as it was, etc.  
-*** If we cache the workspaces in a separate file, rather than the .HDF5, it should be in a format like this (HTML, not XML, and not .CSV).  
-*** If we store them in the .HDF5, we should add to each of Images, Metadata, NamesAndTypes, Groups an HTML panel (as a new Settings object type: cps.Feedback, perhaps?) with the relevant information, so the user can see it easily, along with a right-click menu to allow the user to save the html in a file.
-
-* In the process of deciding to make project files primary, we initially proposed the following changes to the File menu and a new load/save dialog, which Lee kindly implemented which helped us to see it was a bad idea. It confronts new users with too many decisions to make before they even know what they're doing.
-*: [[Loading_Saving_options.png|1000px|thumb|center|Load/Save mockup]]
-* Additional notes/clarifications:
-*Load/save dialog:
-** Include warning upon loading if existing project is not saved. Dialog box will include "Don't show warning again" checkbox, with option to disable/re-enable in preferences.
-
-=== Take similar approach for Export modules ===
+=== Take similar approach for Export modules as for Input modules ===
 * '''Plan:''' In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process.  SaveImages probably needs similar attention.
 
-=== Legacy pipeline handling  ===
-* '''Plan (DONE):'''
-**We have considered the following options:
-**# Attempt to convert settings in LoadImages/LoadData modules to fit those of the workspace modules, remove LoadImages/LoadData, and display the rest
-**#: This approach can get messy since LoadImages covers a lot of functionality (single images, movies, etc)
-**#: We don't want to do this silently since the user probably wouldn't know what to do next afterwards, i.e., LoadImages would be missing and they'd have to figure out that the default image folder has been deprecated
-**#: An alternative is to only attempt conversion for the simplest LoadImages cases
-**#: Might still be doable with judicious messages and prompts to walk the user through the process. 
-**#* ''Don't '' attempt to convert LoadImages/LoadData settings but instead just load the pipeline in its entirety
-**#*: Either the workspace modules remain unpopulated/disabled or don't appear at all.
-**#*: Would need links/text in place to assist users with later conversion if they wish.
-**#*: Reassure the user that their pipeline will still work if they choose not to convert at the present time. 
-** We opted for loading the pipeline in entirety, and disabling workspace modules
-
-===Other notes===
-* Whatever UI is decided upon, it needs to be capable of multiple instances running simultaneously.
-
 === Other UI improvements/wish list ===
-==== '''Problem:''' Choosing settings for modules in CellProfiler can be overwhelming for new users ====
-* Ref. user requests [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here] and [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here]
-* '''Plan:''' Add module test modes and simplified views
-** Allow modules to have certain settings marked as advanced, so that users can toggle between a simple and advanced view of the settings within a module. Settings will be marked as advanced (or not) by default for a particular module but a user can also change the 'advanced' status of a setting within a module in a pipeline and that status will be saved with the pipeline.  
-** This enables creating simple pipelines with only a few visible settings (with the remaining advanced settings still readily available).This is useful for giving pipelines to users in which only a few module settings need to be changed for a new assay, so we can hide the settings that are not relevant.
-*** We agreed to a format in which successive module settings can be collapsed into one line by pressing either a "-" or open eyeball to the right, or a down-facing triangle on the left ; pressing this button would change the icon to a "+", a closed eyeball, or a right-facing triangle respectively. We were undecided as to whether short-text indicating what the collapsed settings were should be provided as well (probably located on the same line).
-** Create interactive test modes specific to particular modules
-** Rely on [http://www.comp.leeds.ac.uk/scsajp/applications/paramorama/index.html Paramorama] for an intense test mode that works for all modules. 
-** Perhaps adapt Paramorama to accept ground truth and tell user which settings most closely match the ground truth.
-
-==== '''Problem:''' Current pipeline view renders module inputs and outputs somewhat obscure for new users ====
-* '''Plan: '''Create a visual programming view. Biologists love visual programming software like Pipeline Pilot and KNIME; this format eases understanding of what inputs and outputs are required.<br>
-*:'''We have decided NOT to solve this problem. Dependency graphs show that this approach becomes hairy even for simple pipelines.'''
-** Create a new visual programming view, where modules are nodes that can be connected based on inputs and outputs. 
-** Allow toggling between traditional pipeline view and new visual programming view.
 
 ==== '''Problem:''' Need a more sensible visual model for module output display ====
 * Don't use matplotlib to display images, it's too slow and eats too much memory
@@ -365,60 +90,6 @@ It's not clear that LoadImages should (almost always) be the first module, metad
 '''Plan:''' We will switch to a tabbed format similar to that shown below:
 [[CP_tabbed_view.png|500px]]
 * This was a cool design, but we evolved towards a nice welcome window with the option to load an example pipeline. "Recent", "Load existing", and "Create" are all readily accessed by File > Open recent, File > Open, and a fresh workspace is present upon startup so Create is unnecessary.
-
-==== '''Problem:'''  Regular expressions for metadata extraction/file matching are hard to understand for novice users ====
-Ref. forum posts [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5288 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5325 here], [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p5377 here] and [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here].<br>
-'''Plan:''' Provide user with regexp builder for pattern matching of filenames/paths
-* Vebjorn: Use a builder: http://txt2re.com/
-* Lee: Line up a bunch of example files and try to find the smallest edit distance between each. Use that information to discern a pattern of variability between the files to find the fields that need to be extracted.
-* Ray: Keep a list of perviously used regexps (in the user preferences), and present them to the user ordered by some heuristic like # of of metadata fields extracted * fraction of images matched.
-* Lean on BioFormats to knows the naming conventions/channel IDs for some microscopes and will extract metadata using those convention
-* Implemented solution - added a "Guess" button to the regular expression editor. When pressed, the editor scans through a list of regular expressions for typical microscope output filename formats and selects the first that can successfully parse the example file name.
-'''When to implement:''' Consider this issue later, after Image module is built.
-
-==== '''Problem:'''  Users are sometimes disoriented when skimming through their list of modules in a pipeline ====
-'''Plan:''' Allow for addition of visual headers/dividers + notes between modules in pipeline window, like this (ref. user suggestion [http://cellprofiler.org/forum/viewtopic.php?f=16&t=1329#p5940 here]):
- -- Setup
- LoadImages
- IllumCorrectApply 
- -- Find & measure Nuclei
- IdentifyPrimary 
- MeasureObjectAreaShape
-* Add a "Add separator" to the right-click context menu in pipeline panel. Doing so will insert a left-justfied dark line with an edit box initialized with "Type here." 
-**This can be implemented as a "fake" module so as not to break the current moduleview model. The settings view will be a single setting allowing the user to edit the separator text.
-'''When to implement:''' Nicety, not a high priority.
-
-===='''Problem:''' Skip selected modules temporarily (e.g., saving images, object tracking)   ====
-Ref. user request [http://cellprofiler.org/forum/viewtopic.php?f=14&t=1328#p6130 here]
-'''Plan (DONE):''' Allow user to disable/enable module from right-click context module on module name. Gray out a disabled module, and treat it as if it were absent; let the user handle things if down-stream modules complain/warn if dependencies lost.
-'''When to implement:''' Not a high priority, but should be easy.
-
-==== '''Problem:''' Users have trouble finding which module generated a particular output image or object  ====
-'''Plan (DONE):''' Create more informative image/object display
-* Discreetly highlight the module when the user mouses over the image/object subscriber
-** Ray says: This is going to be difficult or impossible on the Mac, at least via WX, and not that nice on Windows, even (it will have to be via the idle event, I think).
-* Display the originating module as a display next to the drop-down menu.
-* Decided not to display the module number to the left of the module in the pipeline view.
-'''When to implement:''' Implemented by Ray in ''more-navigable-subscribers'' branch
-
-==== '''Problem:''' Re-use of image names  ====
-User ostensibly do this to save memory. This is not a big deal, except in test mode, when things break down.
-'''Plan (WON'T FIX):'''  Better handling of re-use of image names in pipeline. Do one of the following
-# (a) Warning to reuse names, (b) deprecate reusing names (possibly indefinitely), (c) fix the test mode bug above
-# (a) Error to reuse names (b) make pipeline.load() fix up old pipelines that reuse names
-* Decided to NOT error/warn and assume the user knows what they are doing.
-* However, the root cause of memory issues should be dealt with. Images should be cleared when their last subscriber is done (except in test mode), allowing us to dispense with ConserveMemory
-* If test mode causes weirdness, that's OK.
-* Note that objects currently throw an error if the name is re-used, so it's probably best to make image/object behavior consistent. 
-
-==== '''Problem:''' Automatically generate a document that can be used to produce publication-ready figures or hand to a collaborator as a ready-made pipeline tutorial====
-* '''Plan:''' Generate a nicely typeset document that describes the pipeline (one section per module), including the images from one cycle as examples.
-** Table containing all the settings in small text.
-**Exclude modules where the eye is turned off.
-** Ideally an editable document. Maybe even a Word document, if we can't think of a better format.
-** Suitable for including in the supplement of a publication, or for showing to collaborators in order to explain what is going on.
-** Also save all the images from one cycle as individual files.
-'''When to implement''': Not a high demand, so indefinite future. Up for grabs by a motivated programmer.
 
 ==== '''Problem:''' Image previewer to assess images before starting image assay development ====
 * It's possible to do this in CPA but that's an extra step we'd rather not do.
