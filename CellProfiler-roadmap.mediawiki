@@ -3,10 +3,48 @@ The CellProfiler developer community plots out its ideas and plans for future de
 
 The roadmap is not intended to replace our detailed bug-tracking/feature request system, which is available via Github "Issues".  Instead, our goal for the roadmap is to stay big-picture and prioritize plans.
 
-== CellProfiler 2.2 Roadmap ==
+== CellProfiler 2.1.2 Roadmap(~Sept 2015) ==
+- Workspace viewer: clean up current functionality, get add’l feedback at July coding day 
+- auto-save pipelines 
+- BatchProfiler on imagewebrhel6 new features: tell it where plugins/ImageJ folder is; Broad-specific automatically extract the batch data file location straight from CP window (already a Github issue)
+- QC: run HT project on it, ensure results match old version (Shantanu)
 
-We're in the early stages of 2.2 development and the goals are still somewhat fluid. As of now, the following are planned:
+Lee’s issues to fix for 2.1.2:
+https://github.com/CellProfiler/CellProfiler/issues/1388
+https://github.com/CellProfiler/CellProfiler/issues/1381
+https://github.com/CellProfiler/CellProfiler/issues/1365
+https://github.com/CellProfiler/CellProfiler/issues/1364
+https://github.com/CellProfiler/CellProfiler/issues/1317
+https://github.com/CellProfiler/CellProfiler/issues/1302
+https://github.com/CellProfiler/CellProfiler/issues/1162 (test on ours)
 
+Lee’s issues to consider for 2.1.2:
+https://github.com/CellProfiler/CellProfiler/issues/1283
+https://github.com/CellProfiler/CellProfiler/issues/1276
+https://github.com/CellProfiler/CellProfiler/issues/1182
+https://github.com/CellProfiler/CellProfiler/issues/1169
+https://github.com/CellProfiler/CellProfiler/issues/1158 which solves 1156
+https://github.com/CellProfiler/CellProfiler/issues/1131
+
+== CellProfiler 2.2 Roadmap(~Spring 2016) ==
+- Incorporate yeast toolbox (2wk-1mo)
+- SaveImages / ExportTo* to URL (3 wk): needs by September, for Tom Green
+- Tiling/large format tissue images (2-3 mo, for the subset of work we want to prioritize)
+
+== Awaiting new software engineer == 
+(some items might be done for 2.2, but it won’t be Lee):
+- ilastik upgrade to recent version (and fix for Mac) (~6wk)
+	- Past idea: Work with Ilastik developers to come up with a way to automate CP's interaction with Ilastik via command line or some sort of client/server protocol. But Lee is pretty sure we don’t want to do it.
+- Build stuff (3 mo)
+Build of CP dependencies for Mac on Jenkins
+Build of CP dependencies for PC on Jenkins
+Docker or other VM-like methods for deployment
+	Alternatives: https://coreos.com/blog/rocket/
+- UI (3 mo)
+- Decide on a plan for making the UI decisions needed to avoid the impending death of CP on the Mac, taking into account the opportunities for redesign (i.e. don’t decide what to do today, but figure out a timeline for the decision and a working group for it). Potential rewrite to a web-based interface.
+- Integration of workspace viewer into UI/complete UI overhaul (how do figure windows update? Should workspace viewer be a “custom” figure window?)
+
+== Other stuff ==
 * Large-format images
 ** Looking toward the future, images can be processed in tiles that are loaded from HDF5 or from image formats such as TIFF. This makes it possible to process images of arbitrary size.
 * Package and library upgrades
