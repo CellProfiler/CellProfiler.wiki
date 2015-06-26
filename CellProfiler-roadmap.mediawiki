@@ -101,30 +101,6 @@ This issue is quite separable from the rest of the items on our list, so easy to
 
 == New features ==
 
-* Improve TrackObjects
-** 3-d segmentation within the scope of TrackObjects
-** Amber Jolly's code for TrackObjects
-*** IAD checkin (Oct): Doesn't seem too different from LAP ([http://dev.broadinstitute.org/imaging/privatewiki/index.php/David/Anne_update#2011.10.27_(Th) wiki]); not much enthusiasm for incorporating 
-** Representation/visualization of results of TrackObjects (Rupinder Singh's work)
-** Mechanism for manually editing results of TrackObjects 
-
-* Support ijv labeling in all modules (overlapping worms)
-
-* Improve machine-learning segmentation algorithms and interfaces
-** Lee's eigentexture improvements.  Also look into NNMF, dictionary learning.
-** example from scikit [http://venefrombucharest.wordpress.com/2011/09/19/dictionary-learning-in-scikit-learn-0-9/]
-
-* Create new algorithms for worms (especially on agar)
-
-* If we switch to git, we need to figure out how to use git-hash based version checking.  Or just start hardcoding in versions. (largely done)
-** For batch profiler, read the GIT hash or SVN:ID from the pipeline and either find or build the appropriate CellProfiler from github:CellProfiler.
-*** Also store 12-digit timestamp.
-** For compiled versions, display a "nice" version number, starting at "2.0.0"
-** Compare pipelines and CP versions with 12-digit timestamp, but try to display more friendly information.
-
-* out-of-order and on-demand-processing - modules should be explicit about order of processing (e.g., TrackObjects needs image N to finish before N+1). 
-** This is necessary for multiprocessing and distributed processing to function correctly.
-
 * Various issues in this [https://docs.google.com/document/d/1ed7kdI8L1RWWp8yrYSD0lOmK-NBiVUOB_9AUQT3SWI0/edit?hl=en_US# document] might be considered.  The bottom became something of a dumping ground for future changes.
 
 == Ongoing work ==
