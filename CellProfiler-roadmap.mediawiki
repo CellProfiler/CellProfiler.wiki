@@ -44,7 +44,42 @@ Docker or other VM-like methods for deployment
 - Decide on a plan for making the UI decisions needed to avoid the impending death of CP on the Mac, taking into account the opportunities for redesign (i.e. don’t decide what to do today, but figure out a timeline for the decision and a working group for it). Potential rewrite to a web-based interface.
 - Integration of workspace viewer into UI/complete UI overhaul (how do figure windows update? Should workspace viewer be a “custom” figure window?)
 
-== Other stuff ==
+== Future, unscheduled ==
+ 
+Additional cell tracking algorithms (e.g., from ISBI Grand Challenge)
+Novel microscopy types: algorithms and workflow support (Super-resolution and single-molecule imaging)
+BISQUE interface
+OMERO (enhance existing interface)
+KNIME (enhance existing interface)
+Segmentation additions/improvements: template matching (in which a particular shape of interest is specified) as well as active contours, level sets, and graph cuts 
+Tracer: make it work on a Mac, add a bunch of features
+Full support for overlapping objects
+MATLAB integration
+Support for using a non-MySQL database - inspired by the Janssen project: Writing large numeric matrices to MySQL is not great for profiling. We create a local cache of the data on the filesystem and work out of that.
+- Cell H5
+- HDF5 
+	- SciDB - http://www.paradigm4.com/technology/multidimensional-array-clustering/
+Check CP crash reports for patterns
+Create a bioimaging community site describing interfaces
+MicroManager interface
+Metadata from images (via Bio-Formats), might help for profiling
+RDF
+Profiling Toolbox?  i.e. make it easy for users to set up a profiling workflow 
+Neurons analysis additions/toolbox
+	- interface with Vaa3d (to use their measurement code, for example), etc?
+	- There is a hackathon here at Broad in November
+external contributions (Threshold Adjacency Statistics)
+Edit objects manually connect to ilastik: create w new, intuitive interface for pixel-based machine learning: threshold the foreground, ask the user to correct errors, and iteratively train an ilastik classifier. This will reduce the time required to develop an analysis pipeline and improve the final result vs. the current ilastik–CellProfiler interface.
+possibly input ilastik’s objects/prob maps rather than classifiers
+Consider http://caffe.berkeleyvision.org/ as one option for doing learning-based segmentation
+UI: 
+- Simple/advanced modes
+- Interactive thresholding settings, like real-time sliders
+- File output (needs cleaning up because the interface is a bit weird now)
+- Better (ok, any) viewing of multi-plane images
+3D (2 mo)
+Cloud CP (1 wk - just make Amazon instance available to others - Vebjorn ran jobs there already so it works; make it available for tutorials, for ppl who need Windows-based functions vs Mac)
+
 * Large-format images
 ** Looking toward the future, images can be processed in tiles that are loaded from HDF5 or from image formats such as TIFF. This makes it possible to process images of arbitrary size.
 * Package and library upgrades
