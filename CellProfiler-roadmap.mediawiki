@@ -84,6 +84,7 @@ Cloud CP (1 wk - just make Amazon instance available to others - Vebjorn ran job
 ** Looking toward the future, images can be processed in tiles that are loaded from HDF5 or from image formats such as TIFF. This makes it possible to process images of arbitrary size.
 * Package and library upgrades
 ** Ilastik - upgrade to Ilastik 1.0 / assess impact of incompatibility with 0.5
+* Various issues in this [https://docs.google.com/document/d/1ed7kdI8L1RWWp8yrYSD0lOmK-NBiVUOB_9AUQT3SWI0/edit?hl=en_US# document] might be considered.  The bottom became something of a dumping ground for future changes.
 
 ==Project improvements==
 ==== '''Problem:''' CellProfiler's developer community lacks good mechanisms for input and contributions ====
@@ -124,7 +125,7 @@ Cloud CP (1 wk - just make Amazon instance available to others - Vebjorn ran job
 **** Write unit tests, make high quality build scripts, or contribute thoughtful, high-quality changes.  They should get commit privileges quickly.
 **** People who write plugin modules deserve attention and encouragement. They should get commit privileges and write access to the Wiki to document their work.
 
-==Infrastructure improvements==
+==More future, unscheduled==
 
 ==== '''Problem:''' The build process for CellProfiler is problematic in some ways and for some platforms. ====
 This issue is quite separable from the rest of the items on our list, so easy to divide up the work.
@@ -136,14 +137,10 @@ This issue is quite separable from the rest of the items on our list, so easy to
 ==== '''Problem:''' Bioformats (and Java) do not play well with WX on Mac ====
 * Implement the ui as something besides WX (Java / Swing or web interface)
 
-==User interface improvements==
-
 === Take similar approach for Export modules as for Input modules ===
 * '''Plan:''' In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process.  SaveImages probably needs similar attention.
 
-=== Other UI improvements/wish list ===
-
-==== '''Problem:''' Need a more sensible visual model for module output display ====
+=== '''Problem:''' Need a more sensible visual model for module output display ===
 * Don't use matplotlib to display images, it's too slow and eats too much memory
 * Two use cases:
 *# User wants to see 2 windows side-by-side for comparison
@@ -159,24 +156,3 @@ This issue is quite separable from the rest of the items on our list, so easy to
 ** Users can switch between the two tabs or can pop one out (most likely, the results tab), which would give the functionality described in Option 1 above.
 ** Individual modules' results windows should be undockable as well, so users can view the results of two different modules side by side.
 
-==== '''Problem:''' Make UI navigation easier/clearer for first-time users ====
-'''Plan:''' We will switch to a tabbed format similar to that shown below:
-[[CP_tabbed_view.png|500px]]
-* This was a cool design, but we evolved towards a nice welcome window with the option to load an example pipeline. "Recent", "Load existing", and "Create" are all readily accessed by File > Open recent, File > Open, and a fresh workspace is present upon startup so Create is unnecessary.
-
-==== '''Problem:''' Image previewer to assess images before starting image assay development ====
-* It's possible to do this in CPA but that's an extra step we'd rather not do.
-* '''Plan:''' 
-** Make use of thumbnails (if they exist) and show them in Images and/or NamesAndTypes
-** Double-clicking on image in Images opens the image, along with back/forward arrow buttons to browse images, show index into file list (see [http://www.irfanview.com/ IrfanView] in Windows for an example). 
-* Also see [http://dev.broadinstitute.org/imaging/privatewiki/index.php/2008_05_16_Image_Viewing_Tools%2C_Nieland-RNAi_platform-Thomas_Nieland_%28Broad_Platform%29 here] for an example project (private wiki)
-*'''When to implement:''' Should be implemented as part of Images module.
-
-== New features ==
-
-* Various issues in this [https://docs.google.com/document/d/1ed7kdI8L1RWWp8yrYSD0lOmK-NBiVUOB_9AUQT3SWI0/edit?hl=en_US# document] might be considered.  The bottom became something of a dumping ground for future changes.
-
-== Ongoing work ==
-* Fix bugs and implement feature requests that are interesting, broadly useful, or at least not time-consuming (Lee)
-* Release versions of CellProfiler as needed'' (next release to include worm toolbox improvements)'' (Lee)
-* Track ImageJ 2.0 development so CP does not get out of synch (Lee)
