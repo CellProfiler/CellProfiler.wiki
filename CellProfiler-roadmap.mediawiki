@@ -86,45 +86,6 @@ Cloud CP (1 wk - just make Amazon instance available to others - Vebjorn ran job
 ** Ilastik - upgrade to Ilastik 1.0 / assess impact of incompatibility with 0.5
 * Various issues in this [https://docs.google.com/document/d/1ed7kdI8L1RWWp8yrYSD0lOmK-NBiVUOB_9AUQT3SWI0/edit?hl=en_US# document] might be considered.  The bottom became something of a dumping ground for future changes.
 
-==Project improvements==
-==== '''Problem:''' CellProfiler's developer community lacks good mechanisms for input and contributions ====
-
-* '''Plans (mostly settled):'''
-** Host in-person developer's conferences periodically to help guide outside developers and incorporate their feedback into the local team's plans.
-*** Future session (hackathon): Invite cp-dev and cpa-dev mailing lists, hopefully bring in Ray, and people from ETH, EMBL, UToronto, etc
-*** Locations: often at the Broad Institute (Cambridge, MA, USA), but definitely hold some in Europe
-*** Frequency: perhaps every 6 months
-* '''Proposed plans for enabling external developers to contribute to the CellProfiler project'''
-** Underlying philosophy: The CellProfiler project is currently largely developed at the Imaging Platform.  We would like to encourage more contributions from the community while maintaining CellProfiler's high quality, and without creating a maintenance nightmare.
-** The official version of CellProfiler will be managed by the Imaging Platform team. This ensures that the official version of CellProfiler for release is maintained at very high quality, keeping maintenance to a manageable level, which is an important constraint for the project. Changes to this main version are accepted as follows:
-** Relatively small changes (bug fixes, patches, changes to a particular module, etc):
-*** Lee, other Imaging Platform members and a few other people in the outside CP community have direct access to commit changes. All are required to submit unit tests for their code.
-*** Those without permissions to commit directly, or wanting to submit code without unit tests can open a Pull Request on github or submit patches by email to cp-dev, for us to assess, create unit tests, and commit.
-*** Pull requests should be accepted rapidly for obvious bugs and less rapidly when it's not clear that there actually is a bug. Any bug fix for something that's definitely a bug and accompanied by a regression test should be accepted almost instantaneously.
-
-** Relatively extensive changes (e.g., that require changes in multiple places in the code)
-*** Developers can create a branch to implement and test their changes. When stable, the developer can request that we assess it prior to merging back into the main version.  
-*** To prevent branches from becoming unmerge-able:
-**** The developer should keep their branch current by pulling changes from the main project.
-**** Prior to embarking on a branch, the developer should coordinate in advance the direction they are planning as well as technical details of their plan, to ensure that the plans are not inherently incompatible with the planned directions for CellProfiler.
-**** Each branch should have as small, constrained a goal as possible (as opposed to a branch that contains multiple massive changes).  This will ease the ability and likelihood that the branches will eventually be successfully merged back into the project.
-*** New modules added to the main release of CellProfiler (by placement in cellprofiler/modules) may be accepted after review and should be accompanied by unit tests, but acceptance of new modules is exceedingly rare since more often new functionality is added as options to existing modules.
-*** New features:
-**** Hannes Pretorius' sampling code is an example of a new feature which was quickly integrated. He was careful to make a minimum of assumptions about the code base and made sure his code touched the code base at very few points.  
-**** Any feature that changes analysis results for existing pipelines has to be compelling to be considered for inclusion.
-**** Changes to existing modules:
-***** Changes that make outstanding improvements, but don't have documentation, don't provide for backwards compatibility for pipeline files, or don't have unit tests will need the CellProfiler development team to do some work before being merged.
-***** Changes that make outstanding improvements and do have tests and backwards compatibility would be accepted after minimal review
-***** Changes that add new functionality of questionable value need to be reviewed by the group - developers should consider whether a plugin module could be submitted instead
-**** Changes to CellProfiler internals
-***** The architecture should be discussed on cellprofiler-dev.
-***** The developer should consider alternative ways to solve the problem. For instance, if someone wants to integrate a connection to a LIMS, s/he should consider ways to run CellProfiler as a process instead.
-***** Changes should not cause new failures or regressions in CellProfiler operation.
-***** We should let people add a new morphology function, filter, or imaging technique to the cellprofiler.cpmath module with a quick review or almost no review if test code is included. We should encourage people to add new functions to modules like "Morph" or "Smooth".
-*** Nice people:
-**** Write unit tests, make high quality build scripts, or contribute thoughtful, high-quality changes.  They should get commit privileges quickly.
-**** People who write plugin modules deserve attention and encouragement. They should get commit privileges and write access to the Wiki to document their work.
-
 ==More future, unscheduled==
 
 ==== '''Problem:''' The build process for CellProfiler is problematic in some ways and for some platforms. ====
@@ -156,3 +117,35 @@ This issue is quite separable from the rest of the items on our list, so easy to
 ** Users can switch between the two tabs or can pop one out (most likely, the results tab), which would give the functionality described in Option 1 above.
 ** Individual modules' results windows should be undockable as well, so users can view the results of two different modules side by side.
 
+==Strategy for including external developers==
+* Host in-person developer's conferences/hackathons periodically to help guide outside developers and incorporate their feedback into the local team's plans. Invite cp-dev and cpa-dev mailing lists and people from key sites like ETH, EMBL, UToronto, etc. Locations: often at the Broad Institute (Cambridge, MA, USA), but definitely hold some in Europe. Frequency: perhaps every 6 months
+* '''Proposed plans for enabling external developers to contribute to the CellProfiler project'''
+** Underlying philosophy: The CellProfiler project is currently largely developed at the Imaging Platform.  We would like to encourage more contributions from the community while maintaining CellProfiler's high quality, and without creating a maintenance nightmare.
+** The official version of CellProfiler will be managed by the Imaging Platform team. This ensures that the official version of CellProfiler for release is maintained at very high quality, keeping maintenance to a manageable level, which is an important constraint for the project. Changes to this main version are accepted as follows:
+** Relatively small changes (bug fixes, patches, changes to a particular module, etc):
+*** Lee, other Imaging Platform members and a few other people in the outside CP community have direct access to commit changes. All are required to submit unit tests for their code.
+*** Those without permissions to commit directly, or wanting to submit code without unit tests can open a Pull Request on github or submit patches by email to cp-dev, for us to assess, create unit tests, and commit.
+*** Pull requests should be accepted rapidly for obvious bugs and less rapidly when it's not clear that there actually is a bug. Any bug fix for something that's definitely a bug and accompanied by a regression test should be accepted almost instantaneously.
+
+** Relatively extensive changes (e.g., that require changes in multiple places in the code)
+*** Developers can create a branch to implement and test their changes. When stable, the developer can request that we assess it prior to merging back into the main version.  
+*** To prevent branches from becoming unmerge-able:
+**** The developer should keep their branch current by pulling changes from the main project.
+**** Prior to embarking on a branch, the developer should coordinate in advance the direction they are planning as well as technical details of their plan, to ensure that the plans are not inherently incompatible with the planned directions for CellProfiler.
+**** Each branch should have as small, constrained a goal as possible (as opposed to a branch that contains multiple massive changes).  This will ease the ability and likelihood that the branches will eventually be successfully merged back into the project.
+*** New modules added to the main release of CellProfiler (by placement in cellprofiler/modules) may be accepted after review and should be accompanied by unit tests, but acceptance of new modules is exceedingly rare since more often new functionality is added as options to existing modules.
+*** New features:
+**** Hannes Pretorius' sampling code is an example of a new feature which was quickly integrated. He was careful to make a minimum of assumptions about the code base and made sure his code touched the code base at very few points.  
+**** Any feature that changes analysis results for existing pipelines has to be compelling to be considered for inclusion.
+**** Changes to existing modules:
+***** Changes that make outstanding improvements, but don't have documentation, don't provide for backwards compatibility for pipeline files, or don't have unit tests will need the CellProfiler development team to do some work before being merged.
+***** Changes that make outstanding improvements and do have tests and backwards compatibility would be accepted after minimal review
+***** Changes that add new functionality of questionable value need to be reviewed by the group - developers should consider whether a plugin module could be submitted instead
+**** Changes to CellProfiler internals
+***** The architecture should be discussed on cellprofiler-dev.
+***** The developer should consider alternative ways to solve the problem. For instance, if someone wants to integrate a connection to a LIMS, s/he should consider ways to run CellProfiler as a process instead.
+***** Changes should not cause new failures or regressions in CellProfiler operation.
+***** We should let people add a new morphology function, filter, or imaging technique to the cellprofiler.cpmath module with a quick review or almost no review if test code is included. We should encourage people to add new functions to modules like "Morph" or "Smooth".
+*** Nice people:
+**** Write unit tests, make high quality build scripts, or contribute thoughtful, high-quality changes.  They should get commit privileges quickly.
+**** People who write plugin modules deserve attention and encouragement. They should get commit privileges and write access to the Wiki to document their work.
