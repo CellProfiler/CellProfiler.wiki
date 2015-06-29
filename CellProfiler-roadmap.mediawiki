@@ -27,22 +27,22 @@ https://github.com/CellProfiler/CellProfiler/issues/1158 which solves 1156
 https://github.com/CellProfiler/CellProfiler/issues/1131
 
 == CellProfiler 2.2 Roadmap(~Spring 2016) ==
-- Incorporate yeast toolbox (2wk-1mo)
-- SaveImages / ExportTo* to URL (3 wk): needs by September, for Tom Green
-- Tiling/large format tissue images (2-3 mo, for the subset of work we want to prioritize)
+* Incorporate yeast toolbox (2wk-1mo)
+* SaveImages / ExportTo* to URL (3 wk): needs by September, for Tom Green
+* Tiling/large format tissue images (2-3 mo, for the subset of work we want to prioritize)
 
 == Awaiting new software engineer == 
 (some items might be done for 2.2, but it won’t be Lee):
-- ilastik upgrade to recent version (and fix for Mac) (~6wk)
-	- Past idea: Work with Ilastik developers to come up with a way to automate CP's interaction with Ilastik via command line or some sort of client/server protocol. But Lee is pretty sure we don’t want to do it.
-- Build stuff (3 mo)
+* ilastik upgrade to recent version (and fix for Mac) (~6wk)
+	* Past idea: Work with Ilastik developers to come up with a way to automate CP's interaction with Ilastik via command line or some sort of client/server protocol. But Lee is pretty sure we don’t want to do it.
+* Build stuff (3 mo)
 Build of CP dependencies for Mac on Jenkins
 Build of CP dependencies for PC on Jenkins
 Docker or other VM-like methods for deployment
 	Alternatives: https://coreos.com/blog/rocket/
-- UI (3 mo)
-- Decide on a plan for making the UI decisions needed to avoid the impending death of CP on the Mac, taking into account the opportunities for redesign (i.e. don’t decide what to do today, but figure out a timeline for the decision and a working group for it). Potential rewrite to a web-based interface.
-- Integration of workspace viewer into UI/complete UI overhaul (how do figure windows update? Should workspace viewer be a “custom” figure window?)
+* UI (3 mo)
+* Decide on a plan for making the UI decisions needed to avoid the impending death of CP on the Mac, taking into account the opportunities for redesign (i.e. don’t decide what to do today, but figure out a timeline for the decision and a working group for it). Potential rewrite to a web-based interface.
+* Integration of workspace viewer into UI/complete UI overhaul (how do figure windows update? Should workspace viewer be a “custom” figure window?)
 
 == Future, unscheduled ==
  
@@ -56,9 +56,9 @@ Tracer: make it work on a Mac, add a bunch of features
 Full support for overlapping objects
 MATLAB integration
 Support for using a non-MySQL database - inspired by the Janssen project: Writing large numeric matrices to MySQL is not great for profiling. We create a local cache of the data on the filesystem and work out of that.
-- Cell H5
-- HDF5 
-	- SciDB - http://www.paradigm4.com/technology/multidimensional-array-clustering/
+* Cell H5
+* HDF5 
+	* SciDB - http://www.paradigm4.com/technology/multidimensional-array-clustering/
 Check CP crash reports for patterns
 Create a bioimaging community site describing interfaces
 MicroManager interface
