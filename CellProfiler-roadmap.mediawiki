@@ -66,19 +66,19 @@ Metadata from images (via Bio-Formats), might help for profiling
 RDF
 Profiling Toolbox?  i.e. make it easy for users to set up a profiling workflow 
 Neurons analysis additions/toolbox
-	- interface with Vaa3d (to use their measurement code, for example), etc?
-	- There is a hackathon here at Broad in November
+	* interface with Vaa3d (to use their measurement code, for example), etc?
+	* There is a hackathon here at Broad in November
 external contributions (Threshold Adjacency Statistics)
 Edit objects manually connect to ilastik: create w new, intuitive interface for pixel-based machine learning: threshold the foreground, ask the user to correct errors, and iteratively train an ilastik classifier. This will reduce the time required to develop an analysis pipeline and improve the final result vs. the current ilastik–CellProfiler interface.
 possibly input ilastik’s objects/prob maps rather than classifiers
 Consider http://caffe.berkeleyvision.org/ as one option for doing learning-based segmentation
 UI: 
-- Simple/advanced modes
-- Interactive thresholding settings, like real-time sliders
-- File output (needs cleaning up because the interface is a bit weird now)
-- Better (ok, any) viewing of multi-plane images
+* Simple/advanced modes
+* Interactive thresholding settings, like real-time sliders
+* File output (needs cleaning up because the interface is a bit weird now)
+* Better (ok, any) viewing of multi-plane images
 3D (2 mo)
-Cloud CP (1 wk - just make Amazon instance available to others - Vebjorn ran jobs there already so it works; make it available for tutorials, for ppl who need Windows-based functions vs Mac)
+Cloud CP (1 wk * just make Amazon instance available to others * Vebjorn ran jobs there already so it works; make it available for tutorials, for ppl who need Windows-based functions vs Mac)
 
 * Large-format images
 ** Looking toward the future, images can be processed in tiles that are loaded from HDF5 or from image formats such as TIFF. This makes it possible to process images of arbitrary size.
