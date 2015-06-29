@@ -4,10 +4,10 @@ The CellProfiler developer community plots out its ideas and plans for future de
 The roadmap is not intended to replace our detailed bug-tracking/feature request system, which is available via Github "Issues".  Instead, our goal for the roadmap is to stay big-picture and prioritize plans.
 
 == CellProfiler 2.1.2 Roadmap(~Sept 2015) ==
-- Workspace viewer: clean up current functionality, get add’l feedback at July coding day 
-- auto-save pipelines 
-- BatchProfiler on imagewebrhel6 new features: tell it where plugins/ImageJ folder is; Broad-specific automatically extract the batch data file location straight from CP window (already a Github issue)
-- QC: run HT project on it, ensure results match old version (Shantanu)
+* Workspace viewer: clean up current functionality, get add’l feedback at July coding day 
+* auto-save pipelines 
+* BatchProfiler on imagewebrhel6 new features: tell it where plugins/ImageJ folder is; Broad-specific automatically extract the batch data file location straight from CP window (already a Github issue)
+* QC: run HT project on it, ensure results match old version (Shantanu)
 
 Lee’s issues to fix for 2.1.2:
 https://github.com/CellProfiler/CellProfiler/issues/1388
