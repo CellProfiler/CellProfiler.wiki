@@ -44,16 +44,16 @@ https://github.com/CellProfiler/CellProfiler/issues/1131
 
 == Future, unscheduled ==
 
-Additional cell tracking algorithms (e.g., from ISBI Grand Challenge)
-Novel microscopy types: algorithms and workflow support (Super-resolution and single-molecule imaging)
-BISQUE interface
-OMERO (enhance existing interface)
-KNIME (enhance existing interface)
-Segmentation additions/improvements: template matching (in which a particular shape of interest is specified) as well as active contours, level sets, and graph cuts 
-Tracer: make it work on a Mac, add a bunch of features
-Full support for overlapping objects
-MATLAB integration
-Support for using a non-MySQL database - inspired by the Janssen project: Writing large numeric matrices to MySQL is not great for profiling. We create a local cache of the data on the filesystem and work out of that.
+* Additional cell tracking algorithms (e.g., from ISBI Grand Challenge)
+* Novel microscopy types: algorithms and workflow support (Super-resolution and single-molecule imaging)
+* BISQUE interface
+* OMERO (enhance existing interface)
+* KNIME (enhance existing interface)
+* Segmentation additions/improvements: template matching (in which a particular shape of interest is specified) as well as active contours, level sets, and graph cuts 
+* Tracer: make it work on a Mac, add a bunch of features
+* Full support for overlapping objects
+* MATLAB integration
+* Support for using a non-MySQL database - inspired by the Janssen project: Writing large numeric matrices to MySQL is not great for profiling. We create a local cache of the data on the filesystem and work out of that.
 * Cell H5
 * HDF5 
 	* SciDB - http://www.paradigm4.com/technology/multidimensional-array-clustering/
