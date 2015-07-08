@@ -46,7 +46,7 @@ https://github.com/CellProfiler/CellProfiler/issues/1131
 * Detect regressions in execution times for pipelines
 * Investigate making CellProfiler more of a python+prereqs shell (infrequently updated) with an updatable set of python scripts (easily updatable).
 
-== Future, unscheduled ==
+== Future, unscheduled (random order)==
 
 * Additional cell tracking algorithms (e.g., from ISBI Grand Challenge)
 * Novel microscopy types: algorithms and workflow support (Super-resolution and single-molecule imaging)
