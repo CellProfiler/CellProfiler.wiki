@@ -80,7 +80,7 @@ UI:
 * Interactive thresholding settings, like real-time sliders
 * File output (needs cleaning up because the interface is a bit weird now)
 * Better (ok, any) viewing of multi-plane images
-* 3D (2 mo)
+* 3D (Marc Bickle requests it) (2 mo)
 * Cloud CP (1 wk * just make Amazon instance available to others: Vebjorn ran jobs there already so it works; make it available for tutorials, for ppl who need Windows-based functions vs Mac)
 
 * Large-format images
