@@ -53,6 +53,7 @@ https://github.com/CellProfiler/CellProfiler/issues/1131
 * BISQUE interface
 * OMERO (enhance existing interface)
 * KNIME (enhance existing interface)
+* A module allowing the user to plug in his own code. This would add tremendous flexibility, it is a feature in KNIME we love. Whenever the software does not have the functionality we want, we plonk in a R/Python node and write the code in there. You just have to handle how the data is passed and how it has to be passed back. (via Marc Bickle)
 * Segmentation additions/improvements: template matching (in which a particular shape of interest is specified) as well as active contours, level sets, and graph cuts 
 * Tracer: make it work on a Mac, add a bunch of features
 * Full support for overlapping objects
