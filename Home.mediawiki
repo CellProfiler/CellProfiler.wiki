@@ -94,6 +94,8 @@ We also recommend the following:
 * If possible, test the code on more than one platform. It is good to combine testing on Windows with testing on Linux, Mac OS X or another Unix platform.
 * Please refer to the [[Writing a CellProfiler module |Writing a CellProfiler module]] section of the developer wiki for more details on how to write compatible code for the CellProfiler project.
 
+If we receive a pull request of code meeting the above criteria, a pipeline using the method and some representative images (a hypothetical, not asking you to put this together right now), it would make it easy for us to accept and we'd welcome it. Many such efforts stall out because they omitted these considerations.
+
 == Writing a CellProfiler module ==
 *[[Writing a CellProfiler module]]<br>
 *[[Converting a CellProfiler module from MATLAB (1.0) to python (2.0)]]
