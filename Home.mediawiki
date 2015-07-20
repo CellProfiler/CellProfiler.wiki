@@ -66,12 +66,26 @@ On Mac OS X, to run a compiled install of CellProfiler 2.X without the graphical
 
 == What if I want to contribute to CellProfiler? ==
 
-We will be glad to take a look at any code you wish to contribute to the CellProfiler Python project, though we cannot guarantee that the code will be included. New modules can be easily run in CellProfiler as a plugin; see [[Writing-a-CellProfiler-module#wiki-Distributing_your_module|Distributing your Module]] for more details.
+We will be glad to take a look at any code you wish to contribute to the CellProfiler Python project, though we cannot guarantee that the code will be included. New modules can be easily run in CellProfiler as a plugin; see [[Writing-a-CellProfiler-module#wiki-Distributing_your_module|Distributing your Module]] for more details. A plugin would make sense for feature that are decoupled from all the others, e.g, MeasureTexture has code that operates entirely separately from MeasureObjectSizeShape and if someone were to add another measurement module, it might as well be a plugin. 
 
-If you are contributing code, keep these considerations in mind:
+For more sophisticated features, the situation is more complicated. For example, if someone wrote an improvement to our watershed algorithm, it would fit better as an option to IdentifyPrimaryObjects which would allow them to avoid having to copy the code to do the thresholding and initial segmentation. 
 
+In short, the decision as to where code best fits is often pragmatic:
 * If possible, include your code as an extension to a current module, such as by adding a new setting.
 * If your code is not suited for any of the current modules, create a new module with the new functionality.
+
+Also, keep these considerations in mind:
+* Does the method work for many conditions?
+* Is it robust?
+* Are the parameters, if any, difficult to tune?
+* Does it fit the typical CellProfiler time budget (~ 1 minute / megapixel / core)?
+* Does the code scale to large numbers of objects (i.e. no looping over pixels, looping over objects discouraged)?
+* Is the code localized to a single file or a handful of new files (it's harder to take a change that requires a large number of new files or a lot of touches to many existing files)?
+* Does the code come with unit tests?
+* Does it require adding any dependencies to CellProfiler?
+* Does it require compilation?
+* Is it single-threaded? (yes is the correct answer)
+* Does it add complexity that might be confusing for new users?
 
 We also recommend the following:
 
