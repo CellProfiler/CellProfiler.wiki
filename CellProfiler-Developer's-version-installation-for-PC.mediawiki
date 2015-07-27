@@ -27,7 +27,7 @@ Afterwards, you will need to install the javabridge and python-bioformats packag
 *#: Dependencies '''Install wxPython-common first, then wxPython'''<br>After installing wx, create the text file wx.pth in ''[python_folder]\Lib\site-packages\''. Edit the file so that it has the single line:<br><blockquote>wx-2.8-msw-unicode</blockquote>
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pillow Python Imaging Library (Pillow, not PIL)]: Adds support for opening, manipulating, and saving many different image file formats in Python.
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#matplotlib Matplotlib]: A plotting library similar to Matlab's
-*#* Dependencies: [http://www.lfd.uci.edu/~gohlke/pythonlibs/#six six], [http://www.lfd.uci.edu/~gohlke/pythonlibs/#python-dateutil dateutil], [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyparsing pyparsing], [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pytz pytz]
+*#* Also download the dependencies: [http://www.lfd.uci.edu/~gohlke/pythonlibs/#six six], [http://www.lfd.uci.edu/~gohlke/pythonlibs/#python-dateutil dateutil], [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyparsing pyparsing], [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pytz pytz]
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#h5py H5py]: for reading and writing HDF5 files
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#setuptools Setuptools] for downloading Python packages
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyzmq ZMQ] Inter-process communication for multiprocessing mode.
