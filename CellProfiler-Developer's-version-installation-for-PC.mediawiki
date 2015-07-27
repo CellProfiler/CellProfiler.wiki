@@ -40,7 +40,7 @@ Afterwards, you will need to install the javabridge and python-bioformats packag
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#javabridge javabridge] Our Python / Java bridge via the JVM
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#bioformats python-bioformats] Our connector to the OME Bio-Formats Java library
 </br>
-* Install optional packages if you want to run [http://www.ilastik.org Ilastik] 
+* (OPTONAL) Install these packages if you want to run [http://www.ilastik.org Ilastik] 
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#boost.python Boost.Python]: C++ access from Python
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyq PyQt]: UI framework used by Ilastik
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#vigra Vigra]: Imaging library used by Ilastik
