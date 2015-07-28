@@ -7,7 +7,7 @@ Afterwards, you will need to install the javabridge and python-bioformats packag
 
 ==Accessing CellProfiler 2.0 Source Code==
 *To obtain the source code from our GitHub repository, we recommend using [http://windows.github.com/ GitHub for Windows] (GFW)
-** After installing GFW, go to the CellProfiler GitHub [https://github.com/CellProfiler/CellProfiler page] and press the "Clone in Windows" button near the top. You may be prompted about launching the proper application (which you should allow), and it will launch GFW and clone the repository.
+* After installing GFW, go to the CellProfiler GitHub [https://github.com/CellProfiler/CellProfiler page] and press the "Clone in Desktop" button on the right. You may be prompted about launching the proper application (which you should allow), and it will launch GFW and clone the repository (i.e, download the source code).
 ** By default, it will place the repository under <nowiki>C:\Users\<username>\Documents\GitHub</nowiki> (in Windows 7/Vista). If you want to place it elsewhere, you can move the cloned folder to a location of your choosing. If you select "Open this repo" in GFW (click on the small right arrow), it will ask for the new location which you can specify with "Find It".
 
 ==Downloading CellProfiler's libraries and dependencies==
