@@ -41,7 +41,7 @@ Afterwards, you will need to install the javabridge and python-bioformats packag
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#setuptools Setuptools] for downloading Python packages
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyzmq ZMQ] Inter-process communication for multiprocessing mode.
 * The following packages should be pip installed from their online source, rather than offline
-*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyreadline pyreadline] required by the PDB module - tools for unix-style single-line editing (deprcated)
+*# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyreadline pyreadline] required by the PDB module - tools for unix-style single-line editing (deprecated)
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#javabridge javabridge] Our Python / Java bridge via the JVM
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#bioformats python-bioformats] Our connector to the OME Bio-Formats Java library
 </br>
