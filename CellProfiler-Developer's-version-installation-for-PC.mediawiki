@@ -7,11 +7,13 @@ Afterwards, you will need to install the javabridge and python-bioformats packag
 
 ==Accessing CellProfiler 2.0 Source Code==
 *To obtain the source code from our GitHub repository, we recommend using [http://windows.github.com/ GitHub for Windows] (GFW)
+* ADD: http://joe.blog.freemansoft.com/2014/04/github-clone-to-desktop-with-windows.html
 * After installing GFW, go to the CellProfiler GitHub [https://github.com/CellProfiler/CellProfiler page] and press the "Clone in Desktop" button on the right. You may be prompted about launching the proper application (which you should allow), and it will launch GFW and clone the repository (i.e, download the source code).
 ** By default, it will place the repository under <nowiki>C:\Users\<username>\Documents\GitHub</nowiki> (in Windows 7/Vista). If you want to place it elsewhere, you can move the cloned folder to a location of your choosing. If you select "Open this repo" in GFW (click on the small right arrow), it will ask for the new location which you can specify with "Find It".
 
 ==Downloading CellProfiler's libraries and dependencies==
 * Download and install packages for '''[http://www.python.org/download/ Python 2.7]''' on your machine (find the latest version less than 3.0, as 3.0+ is not yet supported).
+** ADD: Enable "Add python to path option"
 * You need a Microsoft Compiler installed. It is recommended to obtain and install the free-of-charge [http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11310 Microsoft Windows SDK] for Windows Server 2008 and .NET Framework 3.5. Note that the newer Windows SDK for Windows 7 is not yet supported. Using Visual Studio 2008 Professional might work as well.
 ** When selecting options to install, make sure that "Windows Headers and Libraries" and "Visual C++ Compilers" under "Developer Tools" are checked.
 *: Once installed, set the system environment variables DISTUTILS_USE_SDK and MSSdk to 1 (see [http://docs.python.org/distutils/apiref.html#module-distutils.msvccompiler here] for details). If they are not present, create them.
@@ -21,6 +23,7 @@ Afterwards, you will need to install the javabridge and python-bioformats packag
 * Install pip. Note that if you installed Python version 2.7.9 and up, pip is already installed with Python.
 * For each of the packages listed below, install them by:
 ** Open a [http://www.7tutorials.com/7-ways-launch-command-prompt-windows-7-windows-8 command prompt]
+** ADD: Actually, open the SDK CMD shell
 ** cd to where you've downloaded the .whl package
 ** Type <code>pip install <package-name>.whl</code>
 * Obtain the following packages from this [http://www.lfd.uci.edu/~gohlke/pythonlibs/ site]
@@ -37,8 +40,11 @@ Afterwards, you will need to install the javabridge and python-bioformats packag
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#setuptools Setuptools] for downloading Python packages
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyzmq ZMQ] Inter-process communication for multiprocessing mode.
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyreadline pyreadline] required by the PDB module - tools for unix-style single-line editing
+*#* ADD: Deprecated, so pip install instead
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#javabridge javabridge] Our Python / Java bridge via the JVM
+*#* ADD: pip install this package
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#bioformats python-bioformats] Our connector to the OME Bio-Formats Java library
+*#* ADD: pip install this package
 </br>
 * (OPTONAL) Install these packages if you want to run [http://www.ilastik.org Ilastik] 
 *# [http://www.lfd.uci.edu/~gohlke/pythonlibs/#boost.python Boost.Python]: C++ access from Python
