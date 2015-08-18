@@ -9,7 +9,7 @@ $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/maste
 ## Install Prerequisite Packages
 
 ```sh
-$ brew install pyenv pyenv-virtualenv
+$ brew install pyenv pyenv-virtualenv wxpython
 ```
 
 ## Install Python
@@ -38,31 +38,17 @@ $ pyenv virtualenv 2.7.10 CellProfiler-2.7.10
 $ pyenv activate CellProfiler-2.7.10
 ```
 
-```sh
-$ pip install bioformats h5py libtiff javabridge matplotlib python-bioformats zmq
-```
+### Install Python Packages
 
 ```sh
-$ pip install zmq
-```
-
-```sh
-$ pip install matplotlib
+$ pip install bioformats h5py libtiff matplotlib python-bioformats zmq
 ```
 
 ```sh
 $ pip install javabridge
 ```
 
-```sh
-$ pip install bioformats
-```
-
-Install wxPython 3.0
-
-```sh
-$ brew install wxpython
-```
+### Install wxPython
 
 ```sh
 $ cd /usr/local/var/pyenv/versions/CellProfiler-2.7.10/lib/python2.7/site-packages/
