@@ -6,7 +6,7 @@ Homebrew is an open source software package manager:
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-## Install Prerequisites
+## Install Prerequisite Packages
 
 ```
 $ brew install pyenv pyenv-virtualenv
