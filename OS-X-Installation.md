@@ -39,7 +39,7 @@ $ pyenv activate CellProfiler-2.7.10
 ```
 
 ```sh
-$ pip install h5py
+$ pip install bioformats h5py libtiff javabridge matplotlib python-bioformats zmq
 ```
 
 ```sh
@@ -88,14 +88,6 @@ $ pyenv rehash
 
 ```sh
 $ fix-osx-virtualenv `which python`/../..
-```
-
-```sh
-$ pip install libtiff
-```
-
-```sh
-$ pip install python-bioformats
 ```
 
 ```sh
