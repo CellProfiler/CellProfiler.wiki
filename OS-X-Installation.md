@@ -12,7 +12,7 @@ $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/maste
 $ brew install pyenv pyenv-virtualenv
 ```
 
-## Install Python 2.7.10
+## Install Python
 
 ```sh
 $ env PYTHON_CONFIGURE_OPTS="--enable-framework" pyenv install 2.7.10 
@@ -22,36 +22,20 @@ $ env PYTHON_CONFIGURE_OPTS="--enable-framework" pyenv install 2.7.10
 $ pyenv global 2.7.10
 ```
 
-## Upgrade pip
+### Upgrade pip
 
 ```sh
 $ pip install --upgrade pip
 ```
 
-```sh
-$ pip --version
-pip 7.1.0 from /usr/local/var/pyenv/versions/2.7.10/Python.framework/Versions/2.7/lib/python2.7/site-packages (python 2.7)
-```
-
-```sh
-$ git pull origin master
-```
+### Create Virtual Environment
 
 ```sh
 $ pyenv virtualenv 2.7.10 CellProfiler-2.7.10
 ```
 
 ```sh
-$ pyenv virtualenvs
-  CellProfiler-2.7.10 (created from /usr/local/var/pyenv/versions/2.7.10/Python.framework/Versions/2.7)
-```
-
-```sh
 $ pyenv activate CellProfiler-2.7.10
-```
-
-```sh
-$ brew install pyenv-which-ext
 ```
 
 ```sh
