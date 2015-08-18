@@ -51,18 +51,14 @@ $ pip install javabridge
 ### Install wxPython
 
 ```sh
-$ cd /usr/local/var/pyenv/versions/CellProfiler-2.7.10/lib/python2.7/site-packages/
+$ ln -s /usr/local/Cellar/wxpython/3.0.2.0/lib/python2.7/site-packages/wx.pth /usr/local/var/pyenv/versions/CellProfiler-2.7.10/lib/python2.7/site-packages/wx.pth
 ```
 
 ```sh
-$ ln -s /usr/local/Cellar/wxpython/3.0.2.0/lib/python2.7/site-packages/wx.pth wx.pth
+$ ln -s /usr/local/Cellar/wxpython/3.0.2.0/lib/python2.7/site-packages/wx-3.0-osx_cocoa /usr/local/var/pyenv/versions/CellProfiler-2.7.10/lib/python2.7/site-packages/wx-3.0-osx_cocoa
 ```
 
-```sh
-$ ln -s /usr/local/Cellar/wxpython/3.0.2.0/lib/python2.7/site-packages/wx-3.0-osx_cocoa wx-3.0-osx_cocoa
-```
-
-Fix wxPython 3.0 Installation
+#### Fix wxPython Installation
 
 ```sh
 $ pip install git+https://github.com/gldnspud/virtualenv-pythonw-osx.git
@@ -76,9 +72,13 @@ $ pyenv rehash
 $ fix-osx-virtualenv `which python`/../..
 ```
 
+## Install CellProfiler
+
 ```sh
 $ python setup.py build install
 ```
+
+## Run CellProfiler
 
 ```sh
 $ python CellProfiler.py
