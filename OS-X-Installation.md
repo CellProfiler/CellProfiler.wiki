@@ -13,16 +13,11 @@ $ env PYTHON_CONFIGURE_OPTS="--enable-framework" pyenv install 2.7.10
 ```
 
 ```
-wm0eb-41b:~ agoodman$ pyenv global 2.7.10
+$ pyenv global 2.7.10
 ```
 
 ```
-wm0eb-41b:~ agoodman$ which python
-/usr/local/var/pyenv/shims/python
-```
-
-```
-wm0eb-41b:~ agoodman$ python --version
+$ python --version
 Python 2.7.10 
 ```
 
@@ -85,7 +80,7 @@ $ brew install wxpython
 ```
 
 ```
-cd /usr/local/var/pyenv/versions/CellProfiler-2.7.10/lib/python2.7/site-packages/
+$ cd /usr/local/var/pyenv/versions/CellProfiler-2.7.10/lib/python2.7/site-packages/
 ```
 
 ```
