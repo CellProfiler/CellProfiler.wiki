@@ -1,6 +1,6 @@
 ## Install Homebrew
 
-Homebrew is an open source software package manager that simplifies the installation of software on OS X:
+Homebrew is an open source software package manager:
 
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
