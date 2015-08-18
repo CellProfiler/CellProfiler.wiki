@@ -18,6 +18,14 @@ $ echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bash_profile
 $ echo 'eval "$(pyenv init -)"' >> ~/.bash_profile
 ```
 
+```sh
+$ echo 'eval "$(pyenv virtualenv-init -)"' >> ~/.bash_profile
+```
+
+```sh
+$ source ~/.bash_profile
+```
+
 ## Install Python
 
 ```sh
