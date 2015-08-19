@@ -86,6 +86,12 @@ $ pyenv rehash
 $ fix-osx-virtualenv `which python`/../..
 ```
 
+## Vigra
+
+```sh
+$ brew install homebrew/science/vigra --with-python
+```
+
 ## Install CellProfiler
 
 ```sh
