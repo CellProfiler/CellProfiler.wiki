@@ -23,7 +23,7 @@ https://github.com/CellProfiler/CellProfiler/issues/1169
 https://github.com/CellProfiler/CellProfiler/issues/1158 which solves 1156
 https://github.com/CellProfiler/CellProfiler/issues/1131
 
-== Lee's issues already fixed for 2.1.2 ==
+Lee's issues already fixed for 2.1.2 
 https://github.com/CellProfiler/CellProfiler/issues/1388
 https://github.com/CellProfiler/CellProfiler/issues/1365
 https://github.com/CellProfiler/CellProfiler/issues/1364
