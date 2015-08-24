@@ -10,12 +10,8 @@ The roadmap is not intended to replace our detailed bug-tracking/feature request
 * QC: run HT project on it, ensure results match old version (Shantanu)
 
 Lee’s issues to fix for 2.1.2:
-https://github.com/CellProfiler/CellProfiler/issues/1388
+
 https://github.com/CellProfiler/CellProfiler/issues/1381
-https://github.com/CellProfiler/CellProfiler/issues/1365
-https://github.com/CellProfiler/CellProfiler/issues/1364
-https://github.com/CellProfiler/CellProfiler/issues/1317
-https://github.com/CellProfiler/CellProfiler/issues/1302
 https://github.com/CellProfiler/CellProfiler/issues/1162 (test on ours)
 
 Lee’s issues to consider for 2.1.2:
@@ -25,6 +21,13 @@ https://github.com/CellProfiler/CellProfiler/issues/1182
 https://github.com/CellProfiler/CellProfiler/issues/1169
 https://github.com/CellProfiler/CellProfiler/issues/1158 which solves 1156
 https://github.com/CellProfiler/CellProfiler/issues/1131
+
+== Lee's issues already fixed for 2.1.2 ==
+https://github.com/CellProfiler/CellProfiler/issues/1388
+https://github.com/CellProfiler/CellProfiler/issues/1365
+https://github.com/CellProfiler/CellProfiler/issues/1364
+https://github.com/CellProfiler/CellProfiler/issues/1317
+https://github.com/CellProfiler/CellProfiler/issues/1302
 
 == CellProfiler 2.2 Roadmap (~Spring 2016) ==
 * Incorporate yeast toolbox (2wk-1mo)
