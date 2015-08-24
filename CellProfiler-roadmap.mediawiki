@@ -23,13 +23,6 @@ https://github.com/CellProfiler/CellProfiler/issues/1169
 https://github.com/CellProfiler/CellProfiler/issues/1158 which solves 1156
 https://github.com/CellProfiler/CellProfiler/issues/1131
 
-Lee's issues already fixed for 2.1.2 
-https://github.com/CellProfiler/CellProfiler/issues/1388
-https://github.com/CellProfiler/CellProfiler/issues/1365
-https://github.com/CellProfiler/CellProfiler/issues/1364
-https://github.com/CellProfiler/CellProfiler/issues/1317
-https://github.com/CellProfiler/CellProfiler/issues/1302
-
 == CellProfiler 2.2 Roadmap (~Spring 2016) ==
 * Incorporate yeast toolbox (2wk-1mo)
 * SaveImages / ExportTo* to URL (3 wk): needs by September, for Tom Green
