@@ -1,4 +1,6 @@
-<img src="/CellProfiler/CellProfiler/wiki/images/leek-with-pony-300px.jpg" class="right"> This wiki orients developers to CellProfiler-related resources, the structure of CellProfiler’s code, the details of how modules function, the proper use of settings and their display in the user interface, and how image and object measurements are processed and stored.
+![](/CellProfiler/CellProfiler/wiki/images/leek-with-pony-300px.jpg)
+
+This wiki orients developers to CellProfiler-related resources, the structure of CellProfiler’s code, the details of how modules function, the proper use of settings and their display in the user interface, and how image and object measurements are processed and stored.
 
 News
 ----
