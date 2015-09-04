@@ -110,7 +110,7 @@ Also, keep these considerations in mind:
 
 We also recommend the following:
 
--   During implementation, try to mimic the style already present in the CellProfiler project source code. See our [style guide](Writing_a_CellProfiler_module#Style_Guide "wikilink") for more details.
+-   During implementation, try to mimic the style already present in the CellProfiler project source code. See our [style guide](https://github.com/CellProfiler/CellProfiler/wiki/Writing-a-CellProfiler-module#cellprofiler-style-guide) for more details.
 -   Provide test code and test cases. The new functionality should pass current and new tests or give expected results. See the section on [tests](Writing_a_CellProfiler_module#Debugging#Tests "wikilink") for more details.
 -   If possible, test the code on more than one platform. It is good to combine testing on Windows with testing on Linux, Mac OS X or another Unix platform.
 -   Please refer to the [Writing a CellProfiler module](Writing_a_CellProfiler_module "wikilink") section of the developer wiki for more details on how to write compatible code for the CellProfiler project.
