@@ -50,9 +50,9 @@ The developer community contributes to a [Roadmap](CellProfiler_Roadmap "wikilin
 Installation
 ------------
 
--   [CellProfiler Developer's version installation for Linux](CellProfiler_Developer's_version_installation_for_Linux "wikilink")
--   [CellProfiler Developer's version installation for Mac](CellProfiler_Developer's_version_installation_for_Mac "wikilink")
--   [CellProfiler Developer's version installation for PC](CellProfiler_Developer's_version_installation_for_PC "wikilink")
+-   [CellProfiler Developer's version installation for Linux](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-Developer's-version-installation-for-Linux)
+-   [CellProfiler Developer's version installation for Mac](https://github.com/CellProfiler/CellProfiler/wiki/Cellprofiler-developer's-version-installation-for-Mac)
+-   [CellProfiler Developer's version installation for PC](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-Developer's-version-installation-for-PC)
 -   Installation instructions for compiled versions of CellProfiler are available at [www.cellprofiler.org](http://www.cellprofiler.org).
 
 Creating/retrieving executables
@@ -156,4 +156,3 @@ In 2009, software engineers at the Imaging Platform at the Broad Institute began
 -   **Improved reliability:** Give CellProfiler a richer and more flexible internal structure and develop a test suite to continuously validate CellProfiler's functionality.
 -   **Public development:** Open our SVN repository and accept contributed code from the community.
 -   Further summary of the features of CP 2.0 upon release were listed [here](Original_features_in_CP_2.0 "wikilink").
-
