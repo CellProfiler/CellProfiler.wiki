@@ -5,7 +5,7 @@ This wiki orients developers to CellProfiler-related resources, the structure of
 News
 ----
 
--   2011-10-20: A [Roadmap](CellProfiler_Roadmap "wikilink") was launched to plot future development of CellProfiler as a community.
+-   2011-10-20: A [Roadmap](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-roadmap) was launched to plot future development of CellProfiler as a community.
 
 Developer resources
 -------------------
