@@ -45,7 +45,7 @@ The [issue tracker](https://github.com/CellProfiler/CellProfiler/issues) on Gith
 
 ### Roadmap
 
-The developer community contributes to a [Roadmap](CellProfiler_Roadmap "wikilink") for future development of CellProfiler.
+The developer community contributes to a [Roadmap](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-roadmap) for future development of CellProfiler.
 
 Installation
 ------------
