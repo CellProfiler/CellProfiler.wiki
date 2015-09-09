@@ -103,7 +103,7 @@ $ brew install homebrew/science/vigra --with-python
 ## Install CellProfiler
 
 ```sh
-$ python setup.py build install
+$ python CellProfiler.py --build-and-exit
 ```
 
 ## Run CellProfiler
