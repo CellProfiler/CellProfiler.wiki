@@ -70,6 +70,10 @@ $ pip install h5py libtiff matplotlib python-bioformats zmq
 $ pip install javabridge
 ```
 
+```sh
+$ pip install scipy
+```
+
 ### Install wxPython
 
 ```sh
