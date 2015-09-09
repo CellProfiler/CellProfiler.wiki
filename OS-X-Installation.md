@@ -77,7 +77,7 @@ $ pip install scipy
 ### Install wxPython
 
 ```sh
-$ ln -s /usr/local/Cellar/wxpython/*/lib/python2.7/site-packages/wx.pth /usr/local/var/pyenv/versions/CellProfiler-2.7.*/lib/python2.7/site-packages/wx.pth
+$ ln -s /usr/local/Cellar/wxpython/3.0.2.0/lib/python2.7/site-packages/wx.pth /usr/local/var/pyenv/versions/CellProfiler-2.7.10/lib/python2.7/site-packages/wx.pth 
 ```
 
 ```sh
@@ -85,7 +85,7 @@ $ ln -s /usr/local/Cellar/wxpython/3.0.2.0/lib/python2.7/site-packages/wxversion
 ```
 
 ```sh
-$ ln -s /usr/local/Cellar/wxpython/*/lib/python2.7/site-packages/wx-3.0-osx_cocoa /usr/local/var/pyenv/versions/CellProfiler-2.7.*/lib/python2.7/site-packages/wx-3.0-osx_cocoa
+$ ln -s /usr/local/Cellar/wxpython/3.0.2.0/lib/python2.7/site-packages/wx-3.0-osx_cocoa/ /usr/local/var/pyenv/versions/CellProfiler-2.7.10/lib/python2.7/site-packages/wx-3.0-osx_cocoa
 ```
 
 #### Fix wxPython Installation
