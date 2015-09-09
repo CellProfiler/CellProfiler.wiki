@@ -42,15 +42,7 @@ $ env PYTHON_CONFIGURE_OPTS="--enable-framework" pyenv install 2.7.10
 $ pyenv global 2.7.10
 ```
 
-### Upgrade pip
-
-[pip](https://pip.pypa.io/en/stable/) is an open source package manager for software written in Python.
-
-```sh
-$ pip install --upgrade pip
-```
-
-### Create Virtual Environment
+### Create a Virtual Environment
 
 ```sh
 $ pyenv virtualenv 2.7.10 CellProfiler-2.7.10
@@ -58,6 +50,14 @@ $ pyenv virtualenv 2.7.10 CellProfiler-2.7.10
 
 ```sh
 $ pyenv activate CellProfiler-2.7.10
+```
+
+### Upgrade pip
+
+[pip](https://pip.pypa.io/en/stable/) is an open source package manager for software written in Python.
+
+```sh
+$ pip install --upgrade pip
 ```
 
 ### Install Python Packages
