@@ -86,7 +86,7 @@ $ pyenv rehash
 $ fix-osx-virtualenv `which python`/../..
 ```
 
-## Vigra
+## Install Vigra
 
 ```sh
 $ brew install homebrew/science/vigra --with-python
