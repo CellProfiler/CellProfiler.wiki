@@ -44,6 +44,8 @@ $ pyenv global 2.7.10
 
 ### Upgrade pip
 
+[pip](https://pip.pypa.io/en/stable/) is an open source package manager for software written in Python.
+
 ```sh
 $ pip install --upgrade pip
 ```
