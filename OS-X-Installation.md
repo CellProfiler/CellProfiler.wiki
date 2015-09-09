@@ -12,7 +12,7 @@ $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/maste
 
 [wxpython](http://wxpython.org/) is a Python wrapper for the [wxWidgets](http://wxwidgets.org/) toolkit.
 
-```sh
+```ShellSession
 $ brew install pyenv pyenv-virtualenv wxpython
 ```
 
