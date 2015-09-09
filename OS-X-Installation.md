@@ -10,6 +10,8 @@ $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/maste
 
 [pyenv](https://github.com/yyuu/pyenv) manages Python versions. [pyenv-virtualenv](https://github.com/yyuu/pyenv-virtualenv) adds [virtualenv](https://virtualenv.pypa.io/en/latest/) compatibility to pyenv.
 
+[wxpython](http://wxpython.org/) is a Python wrapper for the [wxWidgets](http://wxwidgets.org/) toolkit.
+
 ```sh
 $ brew install pyenv pyenv-virtualenv wxpython
 ```
