@@ -1,6 +1,6 @@
 ## Install Homebrew
 
-Homebrew is an open source software package manager:
+[Homebrew](http://brew.sh/) is an open source software package manager:
 
 ```sh
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
