@@ -55,7 +55,7 @@ $ pyenv activate CellProfiler-2.7.10
 ### Install Python Packages
 
 ```sh
-$ pip install bioformats h5py libtiff matplotlib python-bioformats zmq
+$ pip install h5py libtiff matplotlib python-bioformats zmq
 ```
 
 ```sh
