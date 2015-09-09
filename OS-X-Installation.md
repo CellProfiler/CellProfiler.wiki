@@ -109,5 +109,5 @@ $ python CellProfiler.py --build-and-exit
 ## Run CellProfiler
 
 ```sh
-$ pythonw CellProfiler.py
+$ pythonw CellProfiler.py --do-not-build --do-not-fetch
 ```
