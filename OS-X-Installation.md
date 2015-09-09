@@ -8,6 +8,8 @@ $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/maste
 
 ## Install Prerequisite Packages
 
+[pyenv](https://github.com/yyuu/pyenv) manages Python versions. [pyenv-virtualenv](https://github.com/yyuu/pyenv-virtualenv) adds [virtualenv](https://virtualenv.pypa.io/en/latest/) compatibility to pyenv.
+
 ```sh
 $ brew install pyenv pyenv-virtualenv wxpython
 ```
