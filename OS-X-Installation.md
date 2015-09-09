@@ -2,7 +2,7 @@
 
 [Homebrew](http://brew.sh/) is an open source software package manager.
 
-```ShellSession
+```sh
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
@@ -12,7 +12,7 @@ $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/maste
 
 [wxpython](http://wxpython.org/) is a Python wrapper for the [wxWidgets](http://wxwidgets.org/) toolkit.
 
-```ShellSession
+```sh
 $ brew install pyenv pyenv-virtualenv wxpython
 ```
 
