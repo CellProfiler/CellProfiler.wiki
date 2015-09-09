@@ -2,7 +2,7 @@
 
 [Homebrew](http://brew.sh/) is an open source software package manager.
 
-```sh
+```ShellSession
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
