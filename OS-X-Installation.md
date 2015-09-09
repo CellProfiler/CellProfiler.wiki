@@ -16,6 +16,8 @@ $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/maste
 $ brew install pyenv pyenv-virtualenv wxpython
 ```
 
+### Configure pyenv and pyenv-virtualenv
+
 ```sh
 $ echo 'export PYENV_ROOT=/usr/local/var/pyenv' >> ~/.bash_profile
 $ echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bash_profile
