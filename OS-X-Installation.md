@@ -81,6 +81,10 @@ $ ln -s /usr/local/Cellar/wxpython/*/lib/python2.7/site-packages/wx.pth /usr/loc
 ```
 
 ```sh
+$ ln -s /usr/local/Cellar/wxpython/*/lib/python2.7/site-packages/wxversion.py /usr/local/var/pyenv/versions/CellProfiler-2.7.*/lib/python2.7/site-packages/wxversion.py
+```
+
+```sh
 $ ln -s /usr/local/Cellar/wxpython/*/lib/python2.7/site-packages/wx-3.0-osx_cocoa /usr/local/var/pyenv/versions/CellProfiler-2.7.*/lib/python2.7/site-packages/wx-3.0-osx_cocoa
 ```
 
