@@ -73,7 +73,7 @@ $ pip install javabridge
 ### Install wxPython
 
 ```sh
-$ ln -s /usr/local/Cellar/wxpython/*/lib/python2.7/site-packages/wx.pth /usr/local/var/pyenv/versions/CellProfiler-2.7.10/lib/python2.7/site-packages/wx.pth
+$ ln -s /usr/local/Cellar/wxpython/*/lib/python2.7/site-packages/wx.pth /usr/local/var/pyenv/versions/CellProfiler-2.7.*/lib/python2.7/site-packages/wx.pth
 ```
 
 ```sh
