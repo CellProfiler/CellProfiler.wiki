@@ -109,5 +109,5 @@ $ python setup.py build install
 ## Run CellProfiler
 
 ```sh
-$ python CellProfiler.py
+$ pythonw CellProfiler.py
 ```
