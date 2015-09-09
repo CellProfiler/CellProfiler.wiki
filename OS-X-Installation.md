@@ -63,15 +63,11 @@ $ pip install --upgrade pip
 ### Install Python Packages
 
 ```sh
-$ pip install h5py libtiff matplotlib python-bioformats zmq
+$ pip install h5py libtiff matplotlib python-bioformats scipy zmq
 ```
 
 ```sh
 $ pip install javabridge
-```
-
-```sh
-$ pip install scipy
 ```
 
 ### Install wxPython
