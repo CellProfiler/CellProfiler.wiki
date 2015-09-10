@@ -103,6 +103,7 @@ Also, keep these considerations in mind:
 -   Does the code scale to large numbers of objects (i.e. no looping over pixels, looping over objects discouraged)?
 -   Is the code localized to a single file or a handful of new files (it's harder to take a change that requires a large number of new files or a lot of touches to many existing files)?
 -   Does the code come with unit tests?
+-   Does the code maintain backwards compatibility for CellProfiler pipelines? See [example1f_upgradesettings.py](https://github.com/CellProfiler/CellProfiler/blob/5cf50a7bba919853c58da94af6b0f862d33a33e1/tutorial/example1f_upgradesettings.py) for hints on how to do this.
 -   Does it require adding any dependencies to CellProfiler?
 -   Does it require compilation?
 -   Is it single-threaded? (yes is the correct answer)
