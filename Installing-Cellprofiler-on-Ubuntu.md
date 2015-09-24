@@ -64,6 +64,9 @@ Traceback (most recent call last):
     return _core_.Window_Update(*args, **kwargs)
 PyAssertionError: C++ assertion "Assert failure" failed at ../src/gtk/window.cpp(4052) in GTKSendPaintEvents(): unsupported background style
 ```
+You might fix it by installing the 3.0.2 versions:
+http://codelite.org/LiteEditor/WxWidgets30Binaries#toc2
+The way we got the error was when clicking the "View output settings" box and then clicking "Analyze Images." the way to fix it is to click the "Images" box at the top (first one in the pipeline), and THEN click "Analyze Images." Voodoo magic, but it solves the problem. The batch file is then saved successfully.
 
 Note that you will still get some _warning_ messages that don't impede the functionality of CellProfiler, namely: the installation of `cellh5` and `ilastik`, both of which you can install on your own. You can decide if you're okay with the warnings:
 ```
