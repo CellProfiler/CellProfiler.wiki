@@ -55,6 +55,16 @@ I am running it on an Ubuntu server and using X-forwarding, so I need to make su
 Success!
 ```
 
+When creating the batch files running CellProfiler on Linux but controlling it from a Windows through X-tunneling, we got the following error message, which I believe is related to http://trac.wxwidgets.org/ticket/16161:
+```
+Traceback (most recent call last):
+  File "/usr/lib/python2.7/dist-packages/wx-3.0-gtk2/wx/lib/buttons.py", line 369, in OnGainFocus
+    self.Update()
+  File "/usr/lib/python2.7/dist-packages/wx-3.0-gtk2/wx/_core.py", line 10699, in Update
+    return _core_.Window_Update(*args, **kwargs)
+PyAssertionError: C++ assertion "Assert failure" failed at ../src/gtk/window.cpp(4052) in GTKSendPaintEvents(): unsupported background style
+```
+
 Note that you will still get some _warning_ messages that don't impede the functionality of CellProfiler, namely: the installation of `cellh5` and `ilastik`, both of which you can install on your own. You can decide if you're okay with the warnings:
 ```
 ImportError: No module named ilastik.core.dataMgr
