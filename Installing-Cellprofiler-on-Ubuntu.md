@@ -43,7 +43,6 @@ Then manually download the source zip file for `python-bioformats`, and install 
 ```
 wget https://github.com/CellProfiler/python-bioformats/archive/master.zip
 sudo pip install master.zip
-
 ```
 
 I am running it on an Ubuntu server and using X-forwarding, so I need to make sure my `$DISPLAY` variable is set:
