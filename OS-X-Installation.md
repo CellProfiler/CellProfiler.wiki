@@ -65,6 +65,9 @@ $ pip install --upgrade pip
 ```sh
 $ pip install h5py libtiff matplotlib python-bioformats scipy zmq
 ```
+YMMV, but I got [this error](https://gist.github.com/dlogan/8653ac31ec475b2d1cec) when running the above command.
+
+It worked when I pip installed them individually.
 
 ```sh
 $ pip install javabridge
