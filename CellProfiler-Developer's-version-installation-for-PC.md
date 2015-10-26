@@ -23,9 +23,9 @@ Downloading CellProfiler's libraries and dependencies
 -   You need a Microsoft Compiler installed. 
     -   We have successfully used the free-of-charge [Microsoft Windows SDK](http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11310) for Windows Server 2008 and .NET Framework 3.5. Using Visual Studio 2008 Professional might work as well.
     -   When selecting options to install, make sure that "Windows Headers and Libraries" and "Visual C++ Compilers" under "Developer Tools" are checked.
+    -   If the SDK installation fails with an error [5100](https://support.microsoft.com/en-us/kb/2717426), that means your computer has a newer version of the Visual C++ 2010 Redistributable installed. The solution is to uninstall any existing Visual C++ 2010 redistributables (both x86 as well as x64) from “Control Panel” > “Programs and Features”. 
     -   Once installed, set the system environment variables DISTUTILS\_USE\_SDK and MSSdk to 1 (see [here](http://docs.python.org/distutils/apiref.html#module-distutils.msvccompiler) for details). If they are not present, create them.
 -   Install Microsoft Visual Studio. You can get the free Express version from [here](http://www.visualstudio.com/en-us/products/visual-studio-express-vs.aspx)
-    -   If the SDK installation fails with an error 5100, that means your computer has a newer version of the Visual C++ 2010 Redistributable installed. The solution is to uninstall any existing Visual C++ 2010 redistributables (both x86 as well as x64) from “Control Panel” > “Programs and Features”. 
 -   Install [Java](http://www.java.com/en/download/index.jsp) and the [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
 -   Install pip. Note that if you installed Python version 2.7.9 and up, pip is already installed with Python.
