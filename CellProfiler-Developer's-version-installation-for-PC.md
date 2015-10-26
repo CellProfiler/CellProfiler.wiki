@@ -28,8 +28,6 @@ Downloading CellProfiler's libraries and dependencies
     -   If the SDK installation fails with an error 5100, that means your computer has a newer version of the Visual C++ 2010 Redistributable installed. The solution is to uninstall any existing Visual C++ 2010 redistributables (both x86 as well as x64) from “Control Panel” > “Programs and Features”. 
 -   Install [Java](http://www.java.com/en/download/index.jsp) and the [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
-<!-- -->
-
 -   Install pip. Note that if you installed Python version 2.7.9 and up, pip is already installed with Python.
 -   For each of the packages listed below, pip install them offline by:
     -   Open the Windows SDK Command Prompt (under Start Menu &gt; All Programs &gt; Microsoft Windows SDK)
