@@ -29,32 +29,27 @@ Downloading CellProfiler's libraries and dependencies
 -   Install [Java](http://www.java.com/en/download/index.jsp) and the [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
 -   Install pip. Note that if you installed Python version 2.7.9 and up, pip is already installed with Python.
--   For each of the packages listed below, pip install them offline by:
+-   Most packages can be install online via pip. However, some cannot (yet). For each of the packages listed below, pip install them offline by:
+    -   Obtain the packages from this [site](http://www.lfd.uci.edu/~gohlke/pythonlibs/)
     -   Open the Windows SDK Command Prompt (under Start Menu &gt; All Programs &gt; Microsoft Windows SDK)
     -   cd to where you've downloaded the .whl package
     -   Type `pip install <package-name>.whl`
--   Obtain the following packages from this [site](http://www.lfd.uci.edu/~gohlke/pythonlibs/)
+-   The packages that need to be installed **offline** are
+    1.  [NumPy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy): A Python extension which provides convenient and fast N-dimensional array manipulation. **Important note:** You will need to download the NumPy MKL version of the package for compatibility with Scipy.
+    2.  wx: Provides bindings to the wxWidgets cross-platform toolkit. The later versions of 2.8+ and 3.0+ are not yet available on PyPi.
+    3.  wxPython-common: Common files for needed by all wxPython runtimes. The later versions of 2.8+ and 3.0+ are not yet available on PyPi.
+-   After installing the above, you can pip install the remaining packages online:
     1.  [Cython](http://www.lfd.uci.edu/~gohlke/pythonlibs/#cython): Generates C extensions to Python.
     2.  [MySQLdb](http://www.lfd.uci.edu/~gohlke/pythonlibs/#mysql-python): A Python interface to MySQL
-    3.  [NumPy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy): A Python extension which provides convenient and fast N-dimensional array manipulation. **Important note:** You will need to download the NumPy MKL version of the package for compatibility with Scipy.
-    4.  [SciPy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy): A library of algorithms and mathematical tools for Python; depends on Numpy.
-    5.  wx:provides bindings to the wxWidgets cross-platform toolkit.
-          
-        The .whl from the pythonlibs site don't seem to work with CellProfiler, so get wx from [here](http://cellprofiler.org/linked_files/pythonlibs/wxPython-2.8.12.1.win-amd64-py2.7.exe) and wx-common from [here](http://cellprofiler.org/linked_files/pythonlibs/wxPython-common-2.8.12.1.win-amd64-py2.7.exe).
-
-        **Important note:** Install wxPython-common first, then wxPython
-
-    6.  [Python Imaging Library (Pillow, not PIL)](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pillow): Adds support for opening, manipulating, and saving many different image file formats in Python.
-    7.  [Matplotlib](http://www.lfd.uci.edu/~gohlke/pythonlibs/#matplotlib): A plotting library similar to MATLAB
-        -   **Important note:** Make sure to **pip install Numpy before Matplotlib**, as pip installing Matplotlib first will attempt to download and install the wrong version of numpy.
-
-    8.  [H5py](http://www.lfd.uci.edu/~gohlke/pythonlibs/#h5py): for reading and writing HDF5 files
-    9.  [Setuptools](http://www.lfd.uci.edu/~gohlke/pythonlibs/#setuptools) for downloading Python packages
-    10. [ZMQ](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyzmq) Inter-process communication for multiprocessing mode.
--   The following packages should be pip installed from their online source, rather than offline
-    1.  [pyreadline](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyreadline) required by the PDB module - tools for unix-style single-line editing (deprecated)
-    2.  [javabridge](http://www.lfd.uci.edu/~gohlke/pythonlibs/#javabridge) Our Python / Java bridge via the JVM
-    3.  [python-bioformats](http://www.lfd.uci.edu/~gohlke/pythonlibs/#bioformats) Our connector to the OME Bio-Formats Java library
+    3.  [SciPy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy): A library of algorithms and mathematical tools for Python; depends on Numpy.
+    4.  [Python Imaging Library (Pillow, not PIL)](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pillow): Adds support for opening, manipulating, and saving many different image file formats in Python.
+    5.  [Matplotlib](http://www.lfd.uci.edu/~gohlke/pythonlibs/#matplotlib): A plotting library similar to MATLAB
+    6.  [H5py](http://www.lfd.uci.edu/~gohlke/pythonlibs/#h5py): for reading and writing HDF5 files
+    7.  [Setuptools](http://www.lfd.uci.edu/~gohlke/pythonlibs/#setuptools) for downloading Python packages
+    8. [ZMQ](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyzmq) Inter-process communication for multiprocessing mode.
+    9. [pyreadline](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyreadline): Required by the PDB module - tools for unix-style single-line editing.
+    10. [javabridge](http://www.lfd.uci.edu/~gohlke/pythonlibs/#javabridge): Our Python / Java bridge via the JVM.
+    11. [python-bioformats](http://www.lfd.uci.edu/~gohlke/pythonlibs/#bioformats): Our connector to the OME Bio-Formats Java library.
 
 </br>
 
@@ -81,4 +76,3 @@ After installation of the Python and the associated packages, double-clicking *C
 CellProfiler determines the location of the JRE in one of two ways:
 
 -   Environment variable - CellProfiler first looks for the environment variable, JAVA\_HOME (see [How to Manage Environment Variables in Windows SP](http://support.microsoft.com/kb/310519), [Environment Variables in Windows XP](http://vlaurie.com/computers2/Articles/environment.htm) and [Environment Variables in Windows Vista and Windows 7](http://vlaurie.com/computers2/Articles/environment-variables-windows-vista-7.htm) for more information). JAVA\_HOME, if present, should hold the name of the folder containing your Java installation.
-
