@@ -9,7 +9,7 @@ We've developed an unconventional method for installing the dependencies needed 
 Accessing CellProfiler 2.0 Source Code
 --------------------------------------
 
--   To obtain the source code from our GitHub repository, you will need to install Git: (instructions)[https://git-scm.com/book/en/v2/Getting-Started-Installing-Git]
+-   To obtain the source code from our GitHub repository, you will need to install Git: [instructions](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 -   For those adverse to command lines, we recommend using [GitHub for Windows](http://windows.github.com/) (GFW)
 -   After installing GFW, to clone the CellProfiler GitHub repo, do the following:
     -   Browse to the CellProfiler GitHub[page](https://github.com/CellProfiler/CellProfiler)
