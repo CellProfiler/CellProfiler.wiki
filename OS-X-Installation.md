@@ -68,7 +68,7 @@ $ pip install --upgrade pip
 ### Install Python Packages
 
 ```sh
-$ pip install h5py libtiff matplotlib python-bioformats scipy zmq
+$ pip install -r ./requirements.txt
 ```
 _YMMV, but I got [this error](https://gist.github.com/dlogan/8653ac31ec475b2d1cec) when running the above command. It worked when I pip installed them individually._
 
