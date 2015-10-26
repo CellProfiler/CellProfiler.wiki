@@ -36,8 +36,7 @@ Downloading CellProfiler's libraries and dependencies
     -   Type `pip install <package-name>.whl`
 -   The packages that need to be installed **offline** are
     1.  [NumPy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy): A Python extension which provides convenient and fast N-dimensional array manipulation. **Important note:** You will need to download the NumPy MKL version of the package for compatibility with Scipy.
-    2.  wx: Provides bindings to the wxWidgets cross-platform toolkit. The later versions of 2.8+ and 3.0+ are not yet available on PyPi.
-    3.  wxPython-common: Common files for needed by all wxPython runtimes. The later versions of 2.8+ and 3.0+ are not yet available on PyPi.
+    2.  [wxPython](http://www.lfd.uci.edu/~gohlke/pythonlibs/#wxpython): Provides bindings to the wxWidgets cross-platform toolkit. You will need to install both wxPython and wxPython-common (both available from the link). The later versions of 2.8+ and 3.0+ are not yet available on PyPi.
 -   After installing the above, you can pip install the remaining packages online:
     1.  [Cython](http://www.lfd.uci.edu/~gohlke/pythonlibs/#cython): Generates C extensions to Python.
     2.  [MySQLdb](http://www.lfd.uci.edu/~gohlke/pythonlibs/#mysql-python): A Python interface to MySQL
