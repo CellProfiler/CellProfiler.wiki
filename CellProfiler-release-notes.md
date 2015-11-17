@@ -2,7 +2,7 @@ Overview
 ========
 
 -   Current release: [CellProfiler 2.1.1](http://cellprofiler.org/download.shtml)
--   This page contains brief release notes; detailed descriptions of improvements and bug fixes are on our [CellProfiler-release-notes:-detailed](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed) page.
+-   This page contains brief release notes; detailed descriptions of improvements and bug fixes are [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]].
 -   We keep a listing of [unimplemented modules/data tools vs. CellProfiler 1.0](http://cellprofiler.org/forum/viewtopic.php?f=14&t=806&p=3221)
 
 Version 2.1.1 (rev 6c2d896) released on 2014-07-25
@@ -10,7 +10,7 @@ Version 2.1.1 (rev 6c2d896) released on 2014-07-25
 
 CellProfiler 2.1.1 is a scheduled patch release whose primary purpose is to address any issues in 2.1.0. Significant improvements:
 
--   Many bug fixes (detailed [here](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed)).
+-   Many bug fixes (detailed [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]]).
 -   Improvements to the code behind the input modules to address issues with color image stacks.
 -   Adding a caching layer to image file handling which should improve performance for image stacks.
 -   Improving the compositing of overlays on images.
@@ -50,7 +50,7 @@ The CellProfiler 2.1.0 release enhances CellProfiler in eight general areas:
 
 <!-- -->
 
--   **Bug fixes.** Many outstanding issues have been addressed, described in the [complete list of fixes](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed).
+-   **Bug fixes.** Many outstanding issues have been addressed, described [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]].
 
 **Measurements that have changed substantially**
 
@@ -65,7 +65,7 @@ The following feature names have changed:
 Version 11710 released on 2012-02-27
 ====================================
 
-This release updates CellProfiler to include the features and code base as detailed in two upcoming papers. It is a patch release and does not include most of the improvements from the development version. The details are [ here](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed):
+This release updates CellProfiler to include the features and code base as detailed in two upcoming papers. It is a patch release and does not include most of the improvements from the development version. The details are [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]]:
 
 Highlights:
 
@@ -76,7 +76,7 @@ Highlights:
 Version 10977 released on 2011-03-03
 ====================================
 
-We have released a new version of CellProfiler. This release includes numerous small improvements and bug fixes (details [ here](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed)).
+We have released a new version of CellProfiler. This release includes numerous small improvements and bug fixes (details [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]]).
 
 Highlights:
 
@@ -103,13 +103,13 @@ Details:
 -   CellProfiler uses [Bioformats](http://loci.wisc.edu/software/bio-formats) version 4.2 to load and save many file formats; this is a stable, heavily-tested version.
 -   CellProfiler can run ImageJ macros on the Macintosh
 -   Plugins support: Write your own module for CellProfiler
--   Many bug fixes (see [here](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed)).
+-   Many bug fixes (see [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]]).
 
 Version 10211 released on 2010-07-16
 ====================================
 
 -   Memory leaks in UI dialogs fixed (particularly EditObjectsManually).
--   Many bug fixes (see [here](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed)).
+-   Many bug fixes (see [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]]).
 -   Known bug: IMG-543 If Excel has LoadData’s text file open, LoadData’s setting check fails. CellProfiler might not operate correctly if a .csv file used by LoadData is being used by Excel or some other program simultaneously due to file sharing issues.
 
 Thank you to everyone that sent us feedback and bug reports!
@@ -117,7 +117,7 @@ Thank you to everyone that sent us feedback and bug reports!
 Version 9978 (beta) released on 2010-05-20
 ==========================================
 
--   Many bug fixes (see [here](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed)).
+-   Many bug fixes (see [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]]).
 -   Very preliminary support for ImageJ plugins (currently Windows only)
 
 Version 9777 (beta) released on 2010-04-12
@@ -135,7 +135,7 @@ Version 9722 (beta) and 9764 (beta)
 -   Orientation screen on startup
 -   Bug fixes
 -   Complete rewrite in python.
--   Many new features: See [here](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed)
+-   Many new features: See [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]])
 -   Limitations: The 32-bit Windows release may run out of memory when run on large images, pipelines that use many images simultaneously or pipelines that open many module display windows. We've taken steps to plug memory leaks and reduce the amount of memory that module display windows take up. However, if memory issues still occur, Windows users should use the ConserveMemory module to delete intermediate images, should only keep the windows that they need open and should consider resizing very large images before processing with their pipeline. Alternately, users with 64-bit machines may use our new 64-bit beta Windows release (r9777) which will help with some of the memory issues.
 
 Version 9717 released on 2010-04-02
