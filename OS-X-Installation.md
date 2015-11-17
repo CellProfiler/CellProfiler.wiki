@@ -1,3 +1,7 @@
+## Install XCode from the App Store
+
+You may need to register to get an Apple ID for this. It may take a while, without any notifications, to download and install.
+
 ## Install Homebrew
 
 [Homebrew](http://brew.sh/) is an open source software package manager.
@@ -14,11 +18,6 @@ $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/maste
 
 ```sh
 $ brew install pyenv pyenv-virtualenv wxpython
-```
-_NOTE: At this point, David got [this error](https://gist.github.com/dlogan/4a2cc677401e49a75928) and had to agree to the Xcode license by launching Xcode and accepting it. You should NOT need to sudo here. David was then getting [this brew install error](https://gist.github.com/dlogan/af80af1261e3519dcd1e) and had to use [this solution](http://stackoverflow.com/questions/30781214/troubles-when-i-use-homebrew)_
-
-```
-sudo xcode-select --switch /Library/Developer/CommandLineTools
 ```
 
 ### Configure pyenv and pyenv-virtualenv
