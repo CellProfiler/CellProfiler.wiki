@@ -67,6 +67,14 @@ $ pip install --upgrade pip
 ### Install Python Packages
 
 ```sh
+$ git clone https://github.com/CellProfiler/CellProfiler.git ~/Documents/CellProfiler
+```
+
+```sh
+$ cd ~/Documents/CellProfiler
+```
+
+```sh
 $ pip install -r ./requirements.txt
 ```
 
