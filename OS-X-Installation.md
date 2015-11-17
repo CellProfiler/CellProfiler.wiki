@@ -76,8 +76,8 @@ $ cd ~/Documents/CellProfiler
 
 ```sh
 $ pip install --upgrade wheel
-$ pip install --upgrade numpy
-$ pip install --upgrade mysql-python
+$ pip install --upgrade lxml mysql-python numpy pandas
+$ pip install --editable git+https://github.com/CellH5/cellh5#egg=cellh5
 ```
 
 ```sh
