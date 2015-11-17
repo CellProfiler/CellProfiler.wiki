@@ -75,6 +75,11 @@ $ cd ~/Documents/CellProfiler
 ```
 
 ```sh
+$ pip install --upgrade wheel
+$ pip install --upgrade numpy
+```
+
+```sh
 $ pip install -r ./requirements.txt
 ```
 
