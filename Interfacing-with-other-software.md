@@ -1,5 +1,9 @@
 This page contains instructions on how to interface other software with CellProfiler and CellProfiler Analyst. Many other interfaces are described on [CellProfiler's main website](http://cellprofiler.org/interfaces.shtml).
 
+OMERO
+=====
+See our [[OMERO|Accessing images from OMERO in CellProfiler 2.1.0]] page.
+
 Knime
 =====
 
