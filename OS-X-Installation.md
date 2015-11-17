@@ -115,11 +115,7 @@ $ fix-osx-virtualenv `which python`/../..
 ## Install CellProfiler
 
 ```sh
-$ git clone https://github.com/CellProfiler/CellProfiler.git ~/Documents/CellProfiler
-```
-
-```sh
-$ cd ~/Documents/CellProfiler
+$ python external_dependencies.py
 ```
 
 ```sh
