@@ -2,11 +2,6 @@
 
 This wiki orients developers to CellProfiler-related resources, the structure of CellProfiler’s code, the details of how modules function, the proper use of settings and their display in the user interface, and how image and object measurements are processed and stored.
 
-News
-----
-
--   2011-10-20: A [Roadmap](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-roadmap) was launched to plot future development of CellProfiler as a community.
-
 Developer resources
 -------------------
 
