@@ -1,4 +1,3 @@
-![](/CellProfiler/CellProfiler/wiki/images/leek-with-pony-300px.jpg)
 
 This wiki orients developers to CellProfiler-related resources, the structure of CellProfiler’s code, the details of how modules function, the proper use of settings and their display in the user interface, and how image and object measurements are processed and stored.
 
@@ -152,3 +151,5 @@ In 2009, software engineers at the Imaging Platform at the Broad Institute began
 -   **Improved reliability:** Give CellProfiler a richer and more flexible internal structure and develop a test suite to continuously validate CellProfiler's functionality.
 -   **Public development:** Open our SVN repository and accept contributed code from the community.
 -   Further summary of the features of CP 2.0 upon release were listed [here](Original_features_in_CP_2.0 "wikilink").
+
+![](/CellProfiler/CellProfiler/wiki/images/leek-with-pony-300px.jpg)
