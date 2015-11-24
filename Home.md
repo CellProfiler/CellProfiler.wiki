@@ -53,7 +53,6 @@ Creating/retrieving executables
 -------------------------------
 
 -   [Creating a standalone .exe on the PC](Creating_a_standalone_.exe_on_the_PC "wikilink")
--   [Creating a standalone .app on the Mac](Creating_a_standalone_.app_on_the_Mac "wikilink")
 -   Compiled, bleeding-edge versions of CellProfiler are available as [trunk builds](TrunkBuild "wikilink").
 -   Release versions (including past versions) are available at [www.cellprofiler.org](http://www.cellprofiler.org).
 
