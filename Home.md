@@ -29,7 +29,7 @@ There are development lists for the CellProfiler and CellProfiler Analyst tools.
 
 ### Release notes
 
-Release note [summaries](CellProfiler_release_notes "wikilink") and [detailed descriptions](fixes_by_version "wikilink") are available for each version of CellProfiler.
+Release note [summaries](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes) and [detailed descriptions](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed) are available for each version of CellProfiler.
 
 ### Bugs and Feature Requests
 
