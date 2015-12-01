@@ -60,7 +60,9 @@ $ python setup.py py2app
 ImportError: cannot import name _thread
 ```
 
-System Python (i.e. /usr/bin/python) uses an outdated version of six. You can fix the issue by removing the obsolete version:
+System Python (i.e. /usr/bin/python) uses an outdated version of six.
+
+Fix the issue by removing the obsolete version:
 
 ```sh
 $ sudo rm -fr /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/six.*
