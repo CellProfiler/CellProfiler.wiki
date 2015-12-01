@@ -1,12 +1,12 @@
 ## Installation
 
-Install pip, a package manager for software written in Python:
+Install [pip](http://pip.readthedocs.org/en/stable/), a package manager for software written in Python:
 
 ```sh
 $ sudo -H python get-pip.py
 ```
 
-Install Homebrew, a package manager for OS X:
+Install [Homebrew](http://brew.sh), a package manager for OS X:
 
 ```sh
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
