@@ -54,7 +54,11 @@ $ python setup.py py2app
 
 ### FAQ
 
-#### CellProfiler crashes and returns: `ImportError: cannot import name _thread`
+#### CellProfiler crashes and returns:
+
+```sh
+ImportError: cannot import name _thread
+```
 
 System Python (i.e. /usr/bin/python) uses an outdated version of six. You can fix the issue by removing the obsolete version:
 
