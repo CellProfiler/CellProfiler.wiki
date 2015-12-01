@@ -16,9 +16,9 @@ Use Homebrew to install a few of CellProfiler’s dependencies:
 
 ```sh
 $ brew install matplotlib mysql numpy pillow scipy wxpython
+```
 
 Use pip to install or upgrade some of CellProfiler’s Python dependencies: 
-```
 
 ```sh
 $ sudo -H pip install --upgrade cython matplotlib numpy pillow pip pyobjc scipy wheel
