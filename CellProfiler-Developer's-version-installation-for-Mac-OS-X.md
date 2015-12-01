@@ -34,26 +34,20 @@ $ pip install --editable $HOME/CellProfiler --user
 
 ### Usage
 
-Use
+#### Run CellProfiler
 
 ```sh
 $ python -m CellProfiler
 ```
 
-to run CellProfiler.
-
-Use:
+#### Run CellProfiler’s test suite
 
 ```sh
 $ python setup.py test
 ```
 
-to run CellProfiler’s test suite.
-
-Use
+#### Create a CellProfiler package (i.e. CellProfiler.app)
 
 ```sh
 $ python setup.py py2app
 ```
-
-to create a CellProfiler package (i.e. CellProfiler.app).
