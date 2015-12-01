@@ -52,7 +52,7 @@ $ python setup.py test
 $ python setup.py py2app
 ```
 
-### FAQ
+### Common problems
 
 #### CellProfiler crashes and returns:
 
