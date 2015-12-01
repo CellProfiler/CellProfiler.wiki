@@ -32,29 +32,29 @@ $ git clone https://github.com/CellProfiler/CellProfiler.git $HOME/CellProfiler
 $ pip install --editable $HOME/CellProfiler --user
 ```
 
-### Usage
+## Usage
 
-#### Run CellProfiler
+### Run CellProfiler
 
 ```sh
 $ python -m CellProfiler
 ```
 
-#### Run CellProfiler’s test suite
+### Run CellProfiler’s test suite
 
 ```sh
 $ python setup.py test
 ```
 
-#### Create a CellProfiler package (i.e. CellProfiler.app)
+### Create a CellProfiler package (i.e. CellProfiler.app)
 
 ```sh
 $ python setup.py py2app
 ```
 
-### Common problems
+## Common problems
 
-#### CellProfiler crashes and returns:
+### CellProfiler crashes and returns:
 
 ```sh
 ImportError: cannot import name _thread
