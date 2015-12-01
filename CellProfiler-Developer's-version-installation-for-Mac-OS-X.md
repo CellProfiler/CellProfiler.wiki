@@ -31,3 +31,29 @@ $ git clone https://github.com/CellProfiler/CellProfiler.git $HOME/CellProfiler
 
 $ pip install --editable $HOME/CellProfiler --user
 ```
+
+### Usage
+
+Use
+
+```sh
+$ python -m CellProfiler
+```
+
+to run CellProfiler.
+
+Use:
+
+```sh
+$ python setup.py test
+```
+
+to run CellProfiler’s test suite.
+
+Use
+
+```sh
+$ python setup.py py2app
+```
+
+to create a CellProfiler package (i.e. CellProfiler.app).
