@@ -12,13 +12,13 @@ Install [Homebrew](http://brew.sh), a package manager for OS X:
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-Use Homebrew to install a few of CellProfiler’s dependencies:
+Use Homebrew to install CellProfiler’s dependencies:
 
 ```sh
 $ brew install matplotlib mysql numpy pillow scipy wxpython
 ```
 
-Use pip to install or upgrade some of CellProfiler’s Python dependencies: 
+Use pip to install or upgrade CellProfiler’s Python dependencies: 
 
 ```sh
 $ sudo -H pip install --upgrade cython matplotlib numpy pillow pip pyobjc scipy wheel
