@@ -60,7 +60,7 @@ $ python setup.py py2app
 ImportError: cannot import name _thread
 ```
 
-Apple bundles an outdated version of six. Fix the issue by removing the obsolete version:
+Apple bundles an outdated version of [https://pypi.python.org/pypi/six](six). Fix the issue by removing the obsolete version:
 
 ```sh
 $ sudo rm -fr /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/six.*
