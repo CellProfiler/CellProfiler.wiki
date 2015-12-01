@@ -1,129 +1,33 @@
-## Install XCode from the App Store
+## Installation
 
-You may need to register to get an Apple ID for this. It may take a while, without any notifications, to download and install.
+Install pip, a package manager for software written in Python:
 
-## Install Homebrew
+```sh
+$ sudo -H python get-pip.py
+```
 
-[Homebrew](http://brew.sh/) is an open source software package manager.
+Install Homebrew, a package manager for OS X:
 
 ```sh
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-## Install Prerequisite Packages
-
-[pyenv](https://github.com/yyuu/pyenv) manages Python versions. [pyenv-virtualenv](https://github.com/yyuu/pyenv-virtualenv) adds [virtualenv](https://virtualenv.pypa.io/en/latest/) compatibility to pyenv.
-
-[wxpython](http://wxpython.org/) is a Python wrapper for the [wxWidgets](http://wxwidgets.org/) toolkit.
+Use Homebrew to install a few of CellProfiler’s dependencies:
 
 ```sh
-$ brew install pyenv pyenv-virtualenv wxpython
-```
+$ brew install matplotlib mysql numpy pillow scipy wxpython
 
-### Configure pyenv and pyenv-virtualenv
-
-```sh
-$ echo 'export PYENV_ROOT=/usr/local/var/pyenv' >> ~/.bash_profile
-$ echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bash_profile
-$ echo 'eval "$(pyenv init -)"' >> ~/.bash_profile
+Use pip to install or upgrade some of CellProfiler’s Python dependencies: 
 ```
 
 ```sh
-$ echo 'eval "$(pyenv virtualenv-init -)"' >> ~/.bash_profile
+$ sudo -H pip install --upgrade cython matplotlib numpy pillow pip pyobjc scipy wheel
 ```
 
-```sh
-$ source ~/.bash_profile
-```
-
-## Install Python
+Finally, use pip to install CellProfiler:
 
 ```sh
-$ env PYTHON_CONFIGURE_OPTS="--enable-framework" pyenv install 2.7.10 
-```
+$ git clone https://github.com/CellProfiler/CellProfiler.git $HOME/CellProfiler
 
-```sh
-$ pyenv global 2.7.10
-```
-
-### Create a Virtual Environment
-
-```sh
-$ pyenv virtualenv 2.7.10 CellProfiler-2.7.10
-```
-
-```sh
-$ pyenv activate CellProfiler-2.7.10
-```
-
-### Upgrade pip
-
-[pip](https://pip.pypa.io/en/stable/) is an open source package manager for software written in Python.
-
-```sh
-$ pip install --upgrade pip
-```
-
-### Install Python Packages
-
-```sh
-$ git clone https://github.com/CellProfiler/CellProfiler.git ~/Documents/CellProfiler
-```
-
-```sh
-$ cd ~/Documents/CellProfiler
-```
-
-```sh
-$ pip install --upgrade wheel
-$ pip install --upgrade lxml mysql-python numpy pandas
-$ pip install --editable git+https://github.com/CellH5/cellh5#egg=cellh5
-```
-
-```sh
-$ pip install -r ./requirements.txt
-```
-
-### Install wxPython
-
-```sh
-$ ln -s /usr/local/Cellar/wxpython/3.0.2.0/lib/python2.7/site-packages/wx.pth /usr/local/var/pyenv/versions/CellProfiler-2.7.10/lib/python2.7/site-packages/wx.pth 
-```
-
-```sh
-$ ln -s /usr/local/Cellar/wxpython/3.0.2.0/lib/python2.7/site-packages/wxversion.py /usr/local/var/pyenv/versions/CellProfiler-2.7.10/lib/python2.7/site-packages/wxversion.py
-```
-
-```sh
-$ ln -s /usr/local/Cellar/wxpython/3.0.2.0/lib/python2.7/site-packages/wx-3.0-osx_cocoa/ /usr/local/var/pyenv/versions/CellProfiler-2.7.10/lib/python2.7/site-packages/wx-3.0-osx_cocoa
-```
-
-#### Fix wxPython Installation
-
-```sh
-$ pip install git+https://github.com/gldnspud/virtualenv-pythonw-osx.git
-```
-
-```sh
-$ pyenv rehash
-```
-
-```sh
-$ fix-osx-virtualenv `which python`/../..
-```
-
-## Install CellProfiler
-
-```sh
-$ python external_dependencies.py
-```
-
-```sh
-$ python CellProfiler.py --build-and-exit
-```
-
-## Run CellProfiler
-
-```sh
-$ pythonw CellProfiler.py --do-not-build --do-not-fetch
+$ pip install --editable $HOME/CellProfiler --user
 ```
