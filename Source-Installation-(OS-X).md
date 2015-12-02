@@ -17,6 +17,8 @@ $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/maste
 Use Homebrew to install CellProfiler’s dependencies:
 
 ```sh
+$ brew tap homebrew/python
+
 $ brew install matplotlib mysql numpy pillow scipy wxpython
 ```
 
