@@ -3,6 +3,8 @@
 Install [pip](http://pip.readthedocs.org/en/stable/), a package manager for software written in Python:
 
 ```sh
+$ curl -O https://bootstrap.pypa.io/get-pip.py
+
 $ sudo -H python get-pip.py
 ```
 
