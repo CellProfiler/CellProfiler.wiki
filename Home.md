@@ -22,10 +22,12 @@ We perform regular builds of our source code for both CellProfiler and CellProfi
 
 ### Mailing Lists
 
-There are development lists for the CellProfiler and CellProfiler Analyst tools. These are not high-traffic lists and are intended for discussions or questions ranging from code details to long-term plans for the projects. The mailing lists are hosted on Google Groups:
+In December 2015, we discontinued the use of the CP-dev mailing list.
 
--   [cellprofiler-dev@broadinstitute.org](https://groups.google.com/a/broadinstitute.org/d/forum/cellprofiler-dev)
--   [cpa-dev@broadinstitute.org](https://groups.google.com/a/broadinstitute.org/forum/#!forum/cpa-dev)
+Please post and questions or comments to the CellProfiler forum.
+
+For CellProfiler developers: [CP-Dev](http://forum.cellprofiler.org/c/CP-dev)
+For CellProfiler Analyst developers: [CPA-Dev](http://forum.cellprofiler.org/c/cpa-dev)
 
 ### Release notes
 
