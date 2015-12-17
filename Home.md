@@ -22,12 +22,10 @@ We perform regular builds of our source code for both CellProfiler and CellProfi
 
 ### Mailing Lists
 
-In December 2015, we discontinued the use of the CP-dev mailing list.
+In December 2015, we discontinued the use of the CP-dev mailing list. Please post and questions or comments to the CellProfiler forum.
 
-Please post and questions or comments to the CellProfiler forum.
-
-For CellProfiler developers: [CP-Dev](http://forum.cellprofiler.org/c/CP-dev)
-For CellProfiler Analyst developers: [CPA-Dev](http://forum.cellprofiler.org/c/cpa-dev)
+- For CellProfiler developers: [CP-Dev](http://forum.cellprofiler.org/c/CP-dev)
+- For CellProfiler Analyst developers: [CPA-Dev](http://forum.cellprofiler.org/c/cpa-dev)
 
 ### Release notes
 
