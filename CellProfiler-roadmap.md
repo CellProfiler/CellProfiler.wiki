@@ -11,15 +11,14 @@ CellProfiler 2.1.2 Roadmap (~Sept 2015)
 -   [Workspace viewer](#workspace-viewer): clean up current functionality, get add’l feedback at July coding day
 -   auto-save pipelines
 -   [BatchProfiler on imagewebrhel6 new features](#batchprofiler): tell it where plugins/ImageJ folder is; Broad-specific automatically extract the batch data file location straight from CP window (already a Github issue)
--   [QC: run HT project on it](#qc), ensure results match old version (Shantanu)
 
 CellProfiler 2.2 Roadmap (~Spring 2016)
 ---------------------------------------
 
--   Incorporate yeast toolbox (2wk-1mo)
+-   [Incorporate yeast toolbox](#yeast) (2wk-1mo)
 -   SaveImages / ExportTo\* to URL (3 wk)
 -   Tiling/large format tissue images (2-3 mo, for the subset of work we want to prioritize)
--   Spectral / mega-multi channel
+-   Spectral / mega-multi channel (for instance mass-spec 50 antibody staining)
 -   ilastik upgrade to recent version (and fix for Mac) (~6wk)
     -   Past idea: Work with Ilastik developers to come up with a way to automate CP's interaction with Ilastik via command line or some sort of client/server protocol. But Lee is pretty sure we don’t want to do it.
 -   Build stuff
@@ -31,16 +30,17 @@ CellProfiler 2.2 Roadmap (~Spring 2016)
 -   UI (3 mo): Replace current UI which is based on WX toolkit (WX support is dwindling, UI thread causes problems on Mac). Potential rewrite to a web-based interface. Integration of workspace viewer into UI/complete UI overhaul (how do figure windows update? Should workspace viewer be a “custom” figure window?). Create a cellprofiler-ui package similar to centrosome.
 -   Detect regressions in execution times for pipelines
 -   Additional cell tracking algorithms (e.g., from ISBI Grand Challenge)
+-   Rotational alignment
 -   Novel microscopy types: algorithms and workflow support (Super-resolution and single-molecule imaging)
 -   BISQUE interface
 -   OMERO (enhance existing interface)
 -   KNIME (enhance existing interface)
--   A module allowing the user to plug in his own code. This would add tremendous flexibility, it is a feature in KNIME we love. Whenever the software does not have the functionality we want, we plonk in a R/Python node and write the code in there. You just have to handle how the data is passed and how it has to be passed back. (via Marc Bickle)
+-   Scripting module: A module allowing the user to plug in his own code. This would add tremendous flexibility, it is a feature in KNIME we love. Whenever the software does not have the functionality we want, we plonk in a R/Python node and write the code in there. You just have to handle how the data is passed and how it has to be passed back. (via Marc Bickle)
 -   Segmentation additions/improvements: template matching (in which a particular shape of interest is specified) as well as active contours, level sets, and graph cuts
 -   Tracer: make it work on a Mac, add a bunch of features
 -   Full support for overlapping objects
 -   MATLAB integration
--   Support for using a non-MySQL database - inspired by the Janssen project: Writing large numeric matrices to MySQL is not great for profiling. We create a local cache of the data on the filesystem and work out of that.
+-   Support for using a non-MySQL database or revised schema - inspired by the Janssen project: Writing large numeric matrices to MySQL is not great for profiling. We create a local cache of the data on the filesystem and work out of that.
   -   Make Measurements backing-store use CellH5
   -   HDF5
   -   SciDB - <http://www.paradigm4.com/technology/multidimensional-array-clustering/>
@@ -64,10 +64,9 @@ Smaller UI tasks:
 
 -   Simple/advanced modes
 -   Interactive thresholding settings, like real-time sliders
--   File output (needs cleaning up because the interface is a bit weird now)
 -   Better (ok, any) viewing of multi-plane images
 -   3D (Marc Bickle requests it) (2 mo)
--   Take similar approach for Export modules as for Input modules. **Plan:** In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process. SaveImages probably needs similar attention.
+-   File output: Take similar approach for Export modules as for Input modules. **Plan:** In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process. SaveImages probably needs similar attention.
 
         -   UI lets user composite images and objects (e.g. DNA channel is blue, Actin is red, display nucleus and cell object outlines)
     -   **Option 2**
