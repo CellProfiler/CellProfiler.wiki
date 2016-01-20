@@ -8,47 +8,28 @@ The roadmap is not intended to replace our detailed bug-tracking/feature request
 CellProfiler 2.1.2 Roadmap (~Sept 2015)
 ---------------------------------------
 
--   Workspace viewer: clean up current functionality, get add’l feedback at July coding day
+-   [Workspace viewer](#workspace-viewer): clean up current functionality, get add’l feedback at July coding day
 -   auto-save pipelines
--   BatchProfiler on imagewebrhel6 new features: tell it where plugins/ImageJ folder is; Broad-specific automatically extract the batch data file location straight from CP window (already a Github issue)
--   QC: run HT project on it, ensure results match old version (Shantanu)
-
-Lee’s issues to fix for 2.1.2:
-
-<https://github.com/CellProfiler/CellProfiler/issues/1381> <https://github.com/CellProfiler/CellProfiler/issues/1162> (test on ours)
-
-Lee’s issues to consider for 2.1.2:
-
-<https://github.com/CellProfiler/CellProfiler/issues/1283> <https://github.com/CellProfiler/CellProfiler/issues/1276> <https://github.com/CellProfiler/CellProfiler/issues/1182> <https://github.com/CellProfiler/CellProfiler/issues/1169> <https://github.com/CellProfiler/CellProfiler/issues/1158> which solves 1156 <https://github.com/CellProfiler/CellProfiler/issues/1131>
+-   [BatchProfiler on imagewebrhel6 new features](#batchprofiler): tell it where plugins/ImageJ folder is; Broad-specific automatically extract the batch data file location straight from CP window (already a Github issue)
+-   [QC: run HT project on it](#qc), ensure results match old version (Shantanu)
 
 CellProfiler 2.2 Roadmap (~Spring 2016)
 ---------------------------------------
 
 -   Incorporate yeast toolbox (2wk-1mo)
--   SaveImages / ExportTo\* to URL (3 wk): needs by September, for Tom Green
+-   SaveImages / ExportTo\* to URL (3 wk)
 -   Tiling/large format tissue images (2-3 mo, for the subset of work we want to prioritize)
-
-Awaiting new software engineer
-------------------------------
-
-(some items might be done for 2.2, but it won’t be Lee):
-
+-   Spectral / mega-multi channel
 -   ilastik upgrade to recent version (and fix for Mac) (~6wk)
     -   Past idea: Work with Ilastik developers to come up with a way to automate CP's interaction with Ilastik via command line or some sort of client/server protocol. But Lee is pretty sure we don’t want to do it.
--   Build stuff (3 mo)
-    -   Build of CP dependencies for Mac on Jenkins
-    -   Build of CP dependencies for PC on Jenkins
+-   Build stuff
+    -   Build of Ilastik 0.5 for Mac on Jenkins
     -   Docker or other VM-like methods for deployment
     -   Alternatives: <https://coreos.com/blog/rocket/>
--   UI (3 mo): Decide on a plan for making the UI decisions needed to avoid the impending death of CP on the Mac, taking into account the opportunities for redesign. Potential rewrite to a web-based interface. Integration of workspace viewer into UI/complete UI overhaul (how do figure windows update? Should workspace viewer be a “custom” figure window?)
--   Bioformats (and Java) do not play well with WX on Mac - Implement the ui as something besides WX (Java / Swing or web interface)
--   Mac 64-bit build
+-   Cloud CP: a solution for running an analysis on Amazon or similar, maybe from the CellProfiler UI
+
+-   UI (3 mo): Replace current UI which is based on WX toolkit (WX support is dwindling, UI thread causes problems on Mac). Potential rewrite to a web-based interface. Integration of workspace viewer into UI/complete UI overhaul (how do figure windows update? Should workspace viewer be a “custom” figure window?). Create a cellprofiler-ui package similar to centrosome.
 -   Detect regressions in execution times for pipelines
--   Investigate making CellProfiler more of a python+prereqs shell (infrequently updated) with an updatable set of python scripts (easily updatable).
-
-Future, unscheduled (random order)
-----------------------------------
-
 -   Additional cell tracking algorithms (e.g., from ISBI Grand Challenge)
 -   Novel microscopy types: algorithms and workflow support (Super-resolution and single-molecule imaging)
 -   BISQUE interface
@@ -60,55 +41,33 @@ Future, unscheduled (random order)
 -   Full support for overlapping objects
 -   MATLAB integration
 -   Support for using a non-MySQL database - inspired by the Janssen project: Writing large numeric matrices to MySQL is not great for profiling. We create a local cache of the data on the filesystem and work out of that.
--   Cell H5
--   HDF5
--   SciDB - <http://www.paradigm4.com/technology/multidimensional-array-clustering/>
--   Check CP crash reports for patterns
+  -   Make Measurements backing-store use CellH5
+  -   HDF5
+  -   SciDB - <http://www.paradigm4.com/technology/multidimensional-array-clustering/>
+  -   RDF
 -   Create a bioimaging community site describing interfaces
 -   MicroManager interface
 -   Metadata from images (via Bio-Formats), might help for profiling
--   RDF
 -   Profiling Toolbox? i.e. make it easy for users to set up a profiling workflow
 -   Neurons analysis additions/toolbox
     -   interface with Vaa3d (to use their measurement code, for example), etc?
     -   There is a hackathon here at Broad in November
 
-external contributions (Threshold Adjacency Statistics)
+-   external contributions (Threshold Adjacency Statistics)
 
 -   Edit objects manually connect to ilastik: create w new, intuitive interface for pixel-based machine learning: threshold the foreground, ask the user to correct errors, and iteratively train an ilastik classifier. This will reduce the time required to develop an analysis pipeline and improve the final result vs. the current ilastik-CellProfiler interface.
 
 `       * possibly input ilastik’s objects/prob maps rather than classifiers`
 `       * Consider `[`http://caffe.berkeleyvision.org/`](http://caffe.berkeleyvision.org/)` as one option for doing learning-based segmentation`
 
-UI:
+Smaller UI tasks:
 
 -   Simple/advanced modes
 -   Interactive thresholding settings, like real-time sliders
 -   File output (needs cleaning up because the interface is a bit weird now)
 -   Better (ok, any) viewing of multi-plane images
 -   3D (Marc Bickle requests it) (2 mo)
--   Cloud CP (1 wk \* just make Amazon instance available to others: Vebjorn ran jobs there already so it works; make it available for tutorials, for ppl who need Windows-based functions vs Mac)
-
-<!-- -->
-
--   Large-format images
-    -   Looking toward the future, images can be processed in tiles that are loaded from HDF5 or from image formats such as TIFF. This makes it possible to process images of arbitrary size.
--   Package and library upgrades
-    -   Ilastik - upgrade to Ilastik 1.0 / assess impact of incompatibility with 0.5
 -   Take similar approach for Export modules as for Input modules. **Plan:** In parallel manner to the refashioning of the Load modules, the Export modules (to spreadsheet, database, etc) should be combined into one and placed at the end of the pipeline, replacing the default output folder in the process. SaveImages probably needs similar attention.
-
-<!-- -->
-
--   Need a more sensible visual model for module output display
-    -   Don't use matplotlib to display images, it's too slow and eats too much memory
-    -   Two use cases:
-        1.  User wants to see 2 windows side-by-side for comparison
-        2.  User wants to merge all displays into one UI
-    -   **Option 1**
-        -   User picks images and objects to watch as pipeline progresses
-        -   Rather than opening multiple display windows, just one is opened with the ability to navigate to different steps and outputs of the pipeline.
-              
-            [Display\_window\_mockup.png](Display_window_mockup.png "wikilink")
 
         -   UI lets user composite images and objects (e.g. DNA channel is blue, Actin is red, display nucleus and cell object outlines)
     -   **Option 2**
@@ -116,7 +75,6 @@ UI:
         -   The results tab shows, for the selected module, what is currently the contents of the module display window.
         -   Users can switch between the two tabs or can pop one out (most likely, the results tab), which would give the functionality described in Option 1 above.
         -   Individual modules' results windows should be undockable as well, so users can view the results of two different modules side by side.
--   Various issues in this [document](https://docs.google.com/document/d/1ed7kdI8L1RWWp8yrYSD0lOmK-NBiVUOB_9AUQT3SWI0/edit?hl=en_US#) might be considered. The bottom became something of a dumping ground for future changes.
 
 Strategy for including external developers
 ------------------------------------------
@@ -129,10 +87,6 @@ Strategy for including external developers
         -   Lee, other Imaging Platform members and a few other people in the outside CP community have direct access to commit changes. All are required to submit unit tests for their code.
         -   Those without permissions to commit directly, or wanting to submit code without unit tests can open a Pull Request on github or submit patches by email to cp-dev, for us to assess, create unit tests, and commit.
         -   Pull requests should be accepted rapidly for obvious bugs and less rapidly when it's not clear that there actually is a bug. Any bug fix for something that's definitely a bug and accompanied by a regression test should be accepted almost instantaneously.
-
-<!-- -->
-
--   -   Relatively extensive changes (e.g., that require changes in multiple places in the code)
         -   Developers can create a branch to implement and test their changes. When stable, the developer can request that we assess it prior to merging back into the main version.
         -   To prevent branches from becoming unmerge-able:
             -   The developer should keep their branch current by pulling changes from the main project.
