@@ -49,6 +49,7 @@ CellProfiler 2.2 Roadmap (~Spring 2016)
 -   MicroManager interface
 -   Metadata from images (via Bio-Formats), might help for profiling
 -   Profiling Toolbox? i.e. make it easy for users to set up a profiling workflow
+-   Modules should specify schema for measurements. Currently, we need to infer the schema from the feature names.
 -   Neurons analysis additions/toolbox
     -   interface with Vaa3d (to use their measurement code, for example), etc?
     -   There is a hackathon here at Broad in November
