@@ -1,6 +1,8 @@
 
 This wiki orients developers to CellProfiler-related resources, the structure of CellProfiler’s code, the details of how modules function, the proper use of settings and their display in the user interface, and how image and object measurements are processed and stored.
 
+Release versions (including past versions) are available at [www.cellprofiler.org](http://www.cellprofiler.org).
+
 Developer resources
 -------------------
 
@@ -40,20 +42,6 @@ The [issue tracker](https://github.com/CellProfiler/CellProfiler/issues) on Gith
 ### Roadmap
 
 The developer community contributes to a [Roadmap](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-roadmap) for future development of CellProfiler.
-
-Installation
-------------
-
--   [CellProfiler Developer's version installation for Linux](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-Developer's-version-installation-for-Linux)
--   [CellProfiler Developer's version installation for PC](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-Developer's-version-installation-for-PC)
--   Installation instructions for compiled versions of CellProfiler are available at [www.cellprofiler.org](http://www.cellprofiler.org).
-
-Creating/retrieving executables
--------------------------------
-
--   [Creating a standalone .exe on the PC](Creating_a_standalone_.exe_on_the_PC "wikilink")
--   Compiled, bleeding-edge versions of CellProfiler are available as [trunk builds](TrunkBuild "wikilink").
--   Release versions (including past versions) are available at [www.cellprofiler.org](http://www.cellprofiler.org).
 
 Running CellProfiler from the command line
 ------------------------------------------
