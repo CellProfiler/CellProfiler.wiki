@@ -1,42 +1,3 @@
-You can customize CellProfiler by creating your own module which you can then use in any pipeline.
-
-Module Templates
-----------------
-
-We have examples of modules that create new images ([imagetemplate.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/plugins/imagetemplate.py) and [measurementtemplate.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/plugins/measurementtemplate.py)). These can be used as jumping-off points for your own module, feel free to rename them and use them as a skeleton for your own code.
-
-Module Structure and Data Storage/Retrieval
--------------------------------------------
-
-This section will familiarize you with the [class details](Module_Structure_and_Data_Storage/Retrieval "wikilink") of key data structures in CellProfiler.
-
-Error Handling
---------------
-
-Coming soon.
-
-Displaying Results
-------------------
-
-Coming soon.
-
-Debugging Hints
----------------
-
-This section provides some [tips on debugging](Debugging_hints "wikilink") to help you analyze your code for errors.
-
-Distributing your module
-------------------------
-
-The release version of CellProfiler scans its "plugins" directory for modules when it starts. You can set the directory that CellProfiler uses in the preferences dialog (File/Preferences in the menu, "CellProfiler plugins directory" in the dialog). You can also set the plugins directory from the command line with the --plugins-directory switch:
-
-` python CellProfiler.py --plugins-directory c:/my_plugins`
-
-Place your Python file in this directory and restart CellProfiler and your module will be available.
-
-We will also soon create a page on the www.cellprofiler.org website to enable the posting on contributed modules.
-
-
 What if I want to contribute to CellProfiler?
 ---------------------------------------------
 
@@ -77,7 +38,7 @@ Writing a CellProfiler module
 -----------------------------
 
 -   [Writing a CellProfiler module](https://github.com/CellProfiler/CellProfiler/wiki/Writing-a-CellProfiler-module)
--   [Converting a CellProfiler module from MATLAB (1.0) to python (2.0)](https://github.com/CellProfiler/CellProfiler/wiki/Converting-a-CellProfiler-module-from-MATLAB-(1.0)-to-Python-(2.0))
+-   [[Converting a CellProfiler module from MATLAB (1.0) to python (2.0)|Project history]]
 
 
 ### General Python Style Guide
