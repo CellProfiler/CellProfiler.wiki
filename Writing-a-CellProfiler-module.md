@@ -3,7 +3,7 @@ You can customize CellProfiler by creating your own module which you can then us
 Module Templates
 ----------------
 
-We have examples of modules that create new images ([imagetemplate.py](https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/plugins/imagetemplate.py) and [measurementtemplate.py](https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/plugins/measurementtemplate.py)). These can be used as jumping-off points for your own module, feel free to rename them and use them as a skeleton for your own code.
+We have examples of modules that create new images ([imagetemplate.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/plugins/imagetemplate.py) and [measurementtemplate.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/plugins/measurementtemplate.py)). These can be used as jumping-off points for your own module, feel free to rename them and use them as a skeleton for your own code.
 
 CellProfiler Style Guide
 ------------------------
