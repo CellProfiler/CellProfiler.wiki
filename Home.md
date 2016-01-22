@@ -73,27 +73,3 @@ On Mac OS X, to run a compiled install of CellProfiler 2.X without the graphical
 ### In a LIMS/cluster environment
 
 [This page](Adapting-CellProfiler-to-a-LIMS-environment "wikilink") has a detailed discussion of issues and strategies involving integrating CellProfiler into a LIMS or cluster environment. The page also has a list and explanation of the CellProfiler command-line switches that are designed to be used in an integration.
-
-
-
-Producing the Manual
---------------------
-
-The following procedure will create a PDF manual composed of the module and non-module help with a table of contents for each
-
--   Make sure you've svn updated to the head version for the most recent help text.
--   From the CellProfiler directory, run *CellProfiler.py --html*. This command will create a folder called located at *CellProfiler\_Manual\_(cp\_svn\_version)* containing the HTML files of svn version *(cp\_svn\_version)*. If you want a specific output directory, use *CellProfiler.py --html -o (output\_dir\_path)*.
--   In Adobe Acrobat, goto *File &gt; Create PDF... &gt; From Web Page...* **This step requires the professional version of Acrobat**.
--   Point the URL to the *index.html* file in the *CellProfiler\_Manual* folder. Also, make sure that *Get entire site* is selected (click *Capture Multiple Levels* for Adobe 9.0+ first to get this option)
--   In *Settings..*
-    -   Under *General*, uncheck *Place headers and footers on new page*
-    -   Under *Page layout*, change the margins to 0.25 for all margins
--   Since the images are embedded within the document, the PDF can be rather large. To reduce the file size, re-save the document in Adobe using *Document &gt; Reduce File Size* and chose the latest version of Acrobat you want the PDF to be compatible with. Choosing Acrobat 4.0 and later will reduce the file to ~1/5 the original size.
--   After creating the PDF, to insert page numbers, do the following with the PDF open in Acrobat Pro
-    -   Select *Document &gt; Header & Footer &gt; Add...*
-    -   Click in the Center Footer Text box and then click *Insert Page Number*.
-    -   Set the top and bottom margins to 0.25 inches (or whatever you've chosen for the Page Layout above)
-    -   Click *Page Range Options...*, select the *Pages from* radio button and enter the beginning page for the numbering to begin. This should be the first page after the Table of Contents.
-    -   Click OK, and then OK again to add the text.
-
-
