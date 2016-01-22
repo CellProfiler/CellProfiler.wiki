@@ -97,7 +97,7 @@ your module will be available.
 We will also soon create a page on the www.cellprofiler.org website to
 enable the posting on contributed modules.
 
--   [[Converting a CellProfiler module from MATLAB (1.0) to python (2.0)|Project history]]
+## [[Converting a CellProfiler module from MATLAB (1.0) to python (2.0)|Project history]]
 
 
 ### General Python Style Guide
