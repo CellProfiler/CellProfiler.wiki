@@ -2,7 +2,7 @@ This page contains instructions on how to interface other software with CellProf
 
 OMERO
 =====
-See our [[OMERO|Accessing images from OMERO in CellProfiler 2.1.0]] page.
+See our [[OMERO|OMERO: Accessing images from CellProfiler]] page.
 
 Knime
 =====
