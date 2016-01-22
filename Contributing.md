@@ -1,3 +1,46 @@
+What if I want to contribute to CellProfiler?
+---------------------------------------------
+
+We will be glad to take a look at any code you wish to contribute to the CellProfiler Python project, though we cannot guarantee that the code will be included. New modules can be easily run in CellProfiler as a plugin; see [Distributing your Module](https://github.com/CellProfiler/CellProfiler/wiki/Writing-a-CellProfiler-module#distributing-your-module) for more details. A plugin would make sense for feature that are decoupled from all the others, e.g, MeasureTexture has code that operates entirely separately from MeasureObjectSizeShape and if someone were to add another measurement module, it might as well be a plugin.
+
+For more sophisticated features, the situation is more complicated. For example, if someone wrote an improvement to our watershed algorithm, it would fit better as an option to IdentifyPrimaryObjects which would allow them to avoid having to copy the code to do the thresholding and initial segmentation.
+
+In short, the decision as to where code best fits is often pragmatic:
+
+-   If possible, include your code as an extension to a current module, such as by adding a new setting.
+-   If your code is not suited for any of the current modules, create a new module with the new functionality.
+
+Also, keep these considerations in mind:
+
+-   Does the method work for many conditions?
+-   Is it robust?
+-   Are the parameters, if any, difficult to tune?
+-   Does it fit the typical CellProfiler time budget (~ 1 minute / megapixel / core)?
+-   Does the code scale to large numbers of objects (i.e. no looping over pixels, looping over objects discouraged)?
+-   Is the code localized to a single file or a handful of new files (it's harder to take a change that requires a large number of new files or a lot of touches to many existing files)?
+-   Does the code come with unit tests?
+-   Does the code maintain backwards compatibility for CellProfiler pipelines? See [example1f_upgradesettings.py](https://github.com/CellProfiler/CellProfiler/blob/5cf50a7bba919853c58da94af6b0f862d33a33e1/tutorial/example1f_upgradesettings.py) for hints on how to do this.
+-   Does it require adding any dependencies to CellProfiler?
+-   Does it require compilation?
+-   Is it single-threaded? (yes is the correct answer)
+-   Does it add complexity that might be confusing for new users?
+
+We also recommend the following:
+
+-   During implementation, try to mimic the style already present in the CellProfiler project source code. See our [style guide](https://github.com/CellProfiler/CellProfiler/wiki/Writing-a-CellProfiler-module#cellprofiler-style-guide) for more details.
+-   Provide test code and test cases. The new functionality should pass current and new tests or give expected results. See the section on [tests](https://github.com/CellProfiler/CellProfiler/wiki/Writing-a-CellProfiler-module#debugging-hints) for more details.
+-   If possible, test the code on more than one platform. It is good to combine testing on Windows with testing on Linux, Mac OS X or another Unix platform.
+-   Please refer to the [Writing a CellProfiler module](https://github.com/CellProfiler/CellProfiler/wiki/Writing-a-CellProfiler-module) section of the developer wiki for more details on how to write compatible code for the CellProfiler project.
+
+If we receive a pull request of code meeting the above criteria, a pipeline using the method and some representative images (a hypothetical, not asking you to put this together right now), it would make it easy for us to accept and we'd welcome it. Many such efforts stall out because they omitted these considerations.
+
+Writing a CellProfiler module
+-----------------------------
+
+-   [Writing a CellProfiler module](https://github.com/CellProfiler/CellProfiler/wiki/Writing-a-CellProfiler-module)
+-   [Converting a CellProfiler module from MATLAB (1.0) to python (2.0)](https://github.com/CellProfiler/CellProfiler/wiki/Converting-a-CellProfiler-module-from-MATLAB-(1.0)-to-Python-(2.0))
+
+
 ### General Python Style Guide
 
 [PEP8](http://www.python.org/dev/peps/pep-0008) is a "Style Guide for Python Code", which provides coding conventions that we attempt to follow.
