@@ -8,10 +8,10 @@ Developer resources
 
 The source code for the CellProfiler project is hosted in Git repositories administered by GitHub. The code can be checked out from these locations:
 
--   CellProfiler 2.0 (Python 2.5): <https://github.com/CellProfiler/CellProfiler/>
--   CellProfiler Analyst 2.0 (Python 2.5): <https://github.com/CellProfiler/CellProfiler-Analyst/>
+-   CellProfiler: <https://github.com/CellProfiler/CellProfiler/>
+-   CellProfiler Analyst: <https://github.com/CellProfiler/CellProfiler-Analyst/>
 
-Deprecated versions, no longer actively developed:
+Deprecated versions:
 
 -   CellProfiler 1.0 (MATLAB, no longer under development): <https://github.com/CellProfiler/CellProfiler1.0>
 -   CellProfiler Analyst 1.0 (Java 1.6, no longer under development): <https://svn.broadinstitute.org/CellProfiler/trunk/oldCPA/>
