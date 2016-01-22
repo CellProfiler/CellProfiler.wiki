@@ -43,21 +43,6 @@ The [issue tracker](https://github.com/CellProfiler/CellProfiler/issues) on Gith
 
 The developer community contributes to a [Roadmap](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-roadmap) for future development of CellProfiler.
 
-Running CellProfiler from the command line
-------------------------------------------
-
-For a full list of command-line options, run CellProfiler like this:
-
-`python CellProfiler.py --help`
-
-To run CellProfiler 2.X without the graphical user interface, use this:
-
-`python CellProfiler.py -c -r -i ~/my_image_directory -o ~/my_output_directory -p ~/my_pipe.mat`
-
-On Mac OS X, to run a compiled install of CellProfiler 2.X without the graphical user interface (add ' --help' to the end to see all the switches),
-
-`arch -i386 /Applications/`<YOUR_CP_APP_NAME>`/Contents/MacOS/CellProfiler`
-
 ### In a LIMS/cluster environment
 
 [This page](Adapting-CellProfiler-to-a-LIMS-environment "wikilink") has a detailed discussion of issues and strategies involving integrating CellProfiler into a LIMS or cluster environment. The page also has a list and explanation of the CellProfiler command-line switches that are designed to be used in an integration.
