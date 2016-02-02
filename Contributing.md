@@ -35,8 +35,10 @@ We also recommend the following:
 If we receive a pull request of code meeting the above criteria, a pipeline using the method and some representative images (a hypothetical, not asking you to put this together right now), it would make it easy for us to accept and we'd welcome it. Many such efforts stall out because they omitted these considerations.
 
 # Table of Contents
-  * [Writing a CellProfiler module](#writing)
-  * [Module Templates](#template)
+2. Another item
+⋅⋅
+  1. [Writing a CellProfiler module](#writing)
+  2 [Module Templates](#template)
   * [CellProfiler Style Guide](#style)
   * [Module Structure and Data Storage](#structure)
   * [Error Handling](#error)
