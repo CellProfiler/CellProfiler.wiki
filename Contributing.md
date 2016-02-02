@@ -43,7 +43,10 @@ If we receive a pull request of code meeting the above criteria, a pipeline usin
   * [Displaying Results](#display)
   * [Debugging Hints](#debug)
   * [Distributing your module](#distributing)
-  * [General Python Style Guide](#general_py)
+  * [Distributing your module](#distributing)
+  * [Distributing your module](#distributing)
+  * [Distributing your module](#distributing)
+
 ----------------------------
 
 <a name="writing">Writing a CellProfiler module</a>
