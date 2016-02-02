@@ -8,12 +8,26 @@ CellProfiler splits internal data into two broad categories:
 -   **Workspace data:** Workspace data is data that is saved during the course of your run, e.g., images, objects and measurements.
 
 CellProfiler's modules store their configuration in the form of *settings*, which are attributes of the module. You can access them from your code using *self.\[my\_setting\]*. CellProfiler's modules never store workspace data in module attributes - they use the workspace or image set list that is passed to their methods to store workspace data.
+# Table of Contents
+  * [*pipeline*](#pipe)
+  ** [Pipeline utility functions](#util)
+  ** [Pipeline modification functions](#mod)
+  ** [Running a pipeline](#run)
+  * [cpmodule](#cpmodule)
+  ** [Module settings](#modset)
+  * [Debugging Hints](#debug)
+  * [General Python Style Guide](#general_py)
+  * [Module Help](#module)
+  * [Buttons](#button)
+  * [Distributing your module](#distributing)
+  * [General stylistic notes](#general)
+  * [Settings](#set)
 
-### *pipeline*
+### <a name="pipe">*pipeline*</a>
 
 *cellprofiler.pipeline* is the Python class CellProfiler uses to save the list of modules to run. You might need the pipeline to look at modules that run before your module, for instance, to see what measurements those modules produce. Very few modules need to look into the pipeline; none modify the pipeline. The pipeline is also used to load and save pipeline files to and from disk and to run your pipeline file.
 
-#### Pipeline utility functions
+#### <a name="util">Pipeline utility functions</a>
 
 The following is a list of pipeline functions that can be called from test code or from your module:
 
@@ -26,7 +40,7 @@ The following is a list of pipeline functions that can be called from test code 
     -   *get\_measurement\_columns:* Returns a list of the measurements your pipeline makes
     -   *test\_valid:* Throws an exception if any pipeline modules are in invalid states (for instance, if the user entered an invalid file name in the LoadData module).
 
-#### Pipeline modification functions
+#### <a name="mod">Pipeline modification functions</a>
 
 The pipeline is the center of CellProfiler's UI. Some parts of the UI plug into the pipeline to find out about changes and events. Others make changes to the pipeline. The pipeline itself keeps track of changes in a way that lets you undo the changes.
 
@@ -55,7 +69,7 @@ Register as an event listener with the pipeline:
 
 At this point, the callback function will receive notifications when the pipeline is edited and when exceptions happen when the pipeline is run.
 
-#### Running a pipeline
+#### <a name="run">Running a pipeline</a>
 
 CellProfiler runs the pipeline by calling methods on the pipeline. A run is a nested hierarchy.
 
@@ -74,13 +88,13 @@ Below are the methods called while running a pipeline; the calling order corresp
         -   *post\_group:* Perform any necessary post-group processing. Modules that aggregate can write their results during this stage. For instance, [SaveImages](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/saveimages.py?r=trunk) writes out aggregate images during post\_group.
     -   *post\_run:* Tell each module to perform post-run processing (for instance, [ExportToSpreadsheet](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/exporttospreadsheet.py?r=trunk) writes its spreadsheets in post\_run)
 
-### cpmodule
+### <a name="cpmodule">cpmodule</a>
 
 *cellprofiler.cpmodule.CPModule* is the Python class that represents a CellProfiler module. Modules have settings. These settings hold the parameters that control the module's operation. They are loaded and saved in the pipeline file and are displayed in the UI.
 
 A module has methods that do things as the pipeline is run. The module also has methods that tell pipeline users about what the module does. If you write a module, you'll have to fill in some or all of these methods in order to get your module to communicate with other modules and the user interface.
 
-#### Module settings
+#### <a name="modset">Module settings</a>
 
 A module tells CellProfiler about its settings using the following methods:
 
