@@ -27,10 +27,10 @@ Also, keep these considerations in mind:
 
 We also recommend the following:
 
--   During implementation, try to mimic the style already present in the CellProfiler project source code. See our [style guide](https://github.com/CellProfiler/CellProfiler/wiki/Writing-a-CellProfiler-module#cellprofiler-style-guide) for more details.
--   Provide test code and test cases. The new functionality should pass current and new tests or give expected results. See the section on [tests](https://github.com/CellProfiler/CellProfiler/wiki/Writing-a-CellProfiler-module#debugging-hints) for more details.
+-   During implementation, try to mimic the style already present in the CellProfiler project source code. See our [style guide](#style) for more details.
+-   Provide test code and test cases. The new functionality should pass current and new tests or give expected results. See the section on [tests](#debug) for more details.
 -   If possible, test the code on more than one platform. It is good to combine testing on Windows with testing on Linux, Mac OS X or another Unix platform.
--   Please refer to the [Writing a CellProfiler module](https://github.com/CellProfiler/CellProfiler/wiki/Writing-a-CellProfiler-module) section of the developer wiki for more details on how to write compatible code for the CellProfiler project.
+-   Please refer to the [Writing a CellProfiler module](#writing) section of the developer wiki for more details on how to write compatible code for the CellProfiler project.
 
 If we receive a pull request of code meeting the above criteria, a pipeline using the method and some representative images (a hypothetical, not asking you to put this together right now), it would make it easy for us to accept and we'd welcome it. Many such efforts stall out because they omitted these considerations.
 
