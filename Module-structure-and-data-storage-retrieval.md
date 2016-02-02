@@ -9,11 +9,11 @@ CellProfiler splits internal data into two broad categories:
 
 CellProfiler's modules store their configuration in the form of *settings*, which are attributes of the module. You can access them from your code using *self.\[my\_setting\]*. CellProfiler's modules never store workspace data in module attributes - they use the workspace or image set list that is passed to their methods to store workspace data.
 # Table of Contents
-  * [*pipeline*](#pipe)
+  1. [*pipeline*](#pipe)
   ⋅⋅* [Pipeline utility functions](#util)
-  ** [Pipeline modification functions](#mod)
-  ** [Running a pipeline](#run)
-  * [cpmodule](#cpmodule)
+  ..* [Pipeline modification functions](#mod)
+  ..* [Running a pipeline](#run)
+  2. [cpmodule](#cpmodule)
   ** [Module settings](#modset)
   * [Debugging Hints](#debug)
   * [General Python Style Guide](#general_py)
