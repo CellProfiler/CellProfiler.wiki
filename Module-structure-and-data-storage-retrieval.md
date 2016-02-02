@@ -39,9 +39,9 @@ CellProfiler's modules store their configuration in the form of *settings*, whic
     * [Measurements group](#group)
     * [Measurement HDF5 structure](#struct)
     * [Relationships HDF5 structure](#relation)
-    *[FileList](#filelist)
-      *[VStringArrays](#vstring)
-      *[Directories](#direct)
+    * [FileList](#filelist)
+      * [VStringArrays](#vstring)
+      * [Directories](#direct)
 
   
 ### <a name="pipe">*pipeline*</a>
