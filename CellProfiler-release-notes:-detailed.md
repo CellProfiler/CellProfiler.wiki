@@ -3,12 +3,18 @@ Overview
 
 This page contains a very detailed list of bugs fixed in each version. For brief overviews of each release, see the [CellProfiler release notes](CellProfiler_release_notes "wikilink").
 
-Changes in version 2.1.1 (rev 6c2d896)
+# Table of Contents
+1. [Changes in version 2.1.1](#2.1.1)
+  * [**Features added**](#feature)
+  * [Features removed](#remove)
+2. [Changes in version 2.1.0](#2.1.0)
+
+<a name="2.1.1">Changes in version 2.1.1</a> (rev 6c2d896)
 --------------------------------------
 
 Issue numbers cited below correspond to those on Github (https://github.com/CellProfiler/CellProfiler).
 
-**Features added**
+<a name="feature">**Features added**</a>
 
 -   Improved display of notifications when user tries to analyze images, but the project configuration does not produce any image sets (Issue \#1055)
 -   Better error messages if File -&gt; Open Recent and other try to open a non-existent file (Issue \#668)
@@ -60,7 +66,7 @@ Load Data, Metadata
     -   The FillHoles option will not fill holes larger than the maximum cell diameter, squared. FillHoles is designed to fill holes within objects so it’s inappropriate to fill a hole that is larger than any potential object that could contain that hole.
     -   The user can choose to never fill holes, to fill holes only in the final segmentation or fill holes both after thresholding and segmentation. Old pipelines will fill holes both after thresholding and segmentation.
 
-Features removed
+<a name="remove">Features removed</a>
 
 -   Semi-pointless tooltip removed from module settings panel (issue \#1065)
 -   The option to join small objects has been removed from IdentifyPrimaryObjects. The option is present in 2.1.0, but IdentifyPrimaryObjects had no code to join small objects and behavior was the same whether or not the option was selected.
@@ -158,7 +164,7 @@ Features removed
 -   Issue \#639, 1104 – reversed order of primary/secondary objects when writing relationships during phase 2 of LAP.
 -   Issue \#1109 – save the Kalman feature measurements as floating point values instead of truncating them to integers.
 
-Changes in version 2.1.0 (rev 0c7fb94) released on 2014-01-24
+<a name="2.1.0">Changes in version 2.1.0 (rev 0c7fb94) released on 2014-01-24</a>
 -------------------------------------------------------------
 
 Issue numbers cited below correspond to those on Github (https://github.com/CellProfiler/CellProfiler).
@@ -581,4 +587,3 @@ Bugs fixed in version 9978 (3rd Beta)
 -   img-942 BatchProfiler error - stops after 10 modules?
 -   img-943 SaveImages fails on grayscale image when scaled
 -   img-947 IdentifySecondary: Filtered obj outlines not saved properly
-
