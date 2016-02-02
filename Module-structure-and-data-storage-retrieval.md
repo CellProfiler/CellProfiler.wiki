@@ -31,7 +31,7 @@ CellProfiler's modules store their configuration in the form of *settings*, whic
 6. [cpimage](#cpimage)
   * [image](#imag)
   * [ImageSet](#imset)
-     *[ImageSetProvider](#provide)
+    *[ImageSetProvider](#provide)
   * [ImageSetList](#setlist)
 7. [measurements](#measure)
   * [Hierarchy of feature names](#hierarchy)
