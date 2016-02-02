@@ -6,7 +6,7 @@ The CellProfiler developer community plots out its ideas and plans for future de
 The roadmap is not intended to replace our detailed bug-tracking/feature request system, which is available via Github "Issues". Instead, our goal for the roadmap is to stay big-picture and prioritize plans.
 
 # Table of Contents
-1. [CellProfiler 2.1.2 Roadmap (~Sept 2015](#2.1.2)
+1. [CellProfiler 2.1.2 Roadmap (~Sept 2015)](#2.1.2)
 2. [CellProfiler 2.2 Roadmap (~Spring 2016)](#2.2)
 
 <a name="2.1.2">CellProfiler 2.1.2 Roadmap (~Sept 2015)</a>
