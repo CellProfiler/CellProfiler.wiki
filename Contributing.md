@@ -1,7 +1,7 @@
 What if I want to contribute to CellProfiler?
 ---------------------------------------------
 
-We will be glad to take a look at any code you wish to contribute to the CellProfiler Python project, though we cannot guarantee that the code will be included. New modules can be easily run in CellProfiler as a plugin; see [Distributing your Module](https://github.com/CellProfiler/CellProfiler/wiki/Writing-a-CellProfiler-module#distributing-your-module) for more details. A plugin would make sense for feature that are decoupled from all the others, e.g, MeasureTexture has code that operates entirely separately from MeasureObjectSizeShape and if someone were to add another measurement module, it might as well be a plugin.
+We will be glad to take a look at any code you wish to contribute to the CellProfiler Python project, though we cannot guarantee that the code will be included. New modules can be easily run in CellProfiler as a plugin; see <a id="Distributing">Distributing your Module</a> for more details. A plugin would make sense for feature that are decoupled from all the others, e.g, MeasureTexture has code that operates entirely separately from MeasureObjectSizeShape and if someone were to add another measurement module, it might as well be a plugin.
 
 For more sophisticated features, the situation is more complicated. For example, if someone wrote an improvement to our watershed algorithm, it would fit better as an option to IdentifyPrimaryObjects which would allow them to avoid having to copy the code to do the thresholding and initial segmentation.
 
@@ -79,7 +79,7 @@ Coming "soon".
 This section provides some [tips on debugging](Debugging_hints
 "wikilink") to help you analyze your code for errors.
 
-### Distributing your module
+### [Distributing your module](#distributing)
 ------------------------
 
 The release version of CellProfiler scans its "plugins" directory for
