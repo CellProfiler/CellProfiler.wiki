@@ -11,9 +11,7 @@ CellProfiler's modules store their configuration in the form of *settings*, whic
 # Table of Contents
 1. [*pipeline*](#pipe)
   * [Pipeline utility functions](#util)
-
   * [Pipeline modification functions](#mod)
-
   * [Running a pipeline](#run)
 2. [cpmodule](#cpmodule)
   * [Module settings](#modset)
