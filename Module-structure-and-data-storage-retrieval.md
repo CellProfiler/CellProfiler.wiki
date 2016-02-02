@@ -29,6 +29,20 @@ CellProfiler's modules store their configuration in the form of *settings*, whic
 5. [objects](#obj)
   * [Inside *cellprofiler.objects*](#ins)
 6. [cpimage](#cpimage)
+  * [image](#imag)
+  * [ImageSet](#imset)
+     *[ImageSetProvider](#provide)
+  * [ImageSetList](#setlist)
+7. [measurements](#measure)
+  * [Hierarchy of feature names](#hierarchy)
+  * [HDF5 Measurement and Workspace Format](#HDF5)
+  * [Measurements group](#group)
+  * [Measurement HDF5 structure](#struct)
+  * [Relationships HDF5 structure](#relation)
+    *[FileList](#filelist)
+    *[VStringArrays](#vstring)
+    *[Directories](#direct)
+
   
 ### <a name="pipe">*pipeline*</a>
 
@@ -426,7 +440,7 @@ You can access the image that was used during segmentation through the "parent\_
 
 *cpimage* holds the three classes that define how images are handled in CellProfiler: *Image*, *ImageSet* and *ImageSetList*. These correspond to three levels of image hierarchy: a single image, a set of images that are processed together by one iteration of the pipeline and the list of all image sets to be run by the pipeline. A module builds the image set list during *prepare\_run*, inserts images into image sets during *prepare\_run* and *run* and processes the images during *run*.
 
-#### Image
+#### <a name="imag">Image</a>
 
 The main purpose of *Image* is to hold onto one image array. This array can either be a two-dimensional matrix representing a single channel of detection data or a three-dimensional multichannel or color image where the third dimension indexes the channel or color. The array can be composed of boolean, integer or floating point values. Images loaded from disk are normalized so that the detector's minimum value is a floating point zero and the maximum value is a floating point one. You can retrieve the array through the image's *pixel\_data* attribute. You should treat the pixel\_data as read-only; copy the pixel data before modifying it.
 
@@ -450,7 +464,7 @@ Here's a typical example of how an image might be used to generate a derived ima
 `       std_img[mask] = (pixel_data[mask] - mean) / std   # pixels in the ROI`
 `   std_image = cpi.Image(pixel_data, parent_image = img) # The parent's mask becomes the new image's mask`
 
-#### ImageSet
+#### <a name="imset">ImageSet</a>
 
 CellProfiler keeps your images in an *ImageSet* as it executes your pipeline. You can fetch an image from the image set like this:
 
@@ -470,7 +484,7 @@ You can put an image into the image set like this:
 
 Each image set has a dictionary of metadata keys and values: ImageSet.keys. You can use this dictionary to find the image sets that match your metadata values. For instance, one module might load images that have "Plate" and "Well" metadata and another module might load per-plate illumination correction images that only have "Plate" metadata. You can match the illumination correction images with the corresponding regular images by matching the "Plate" metadata values (you may want to use the LoadData module instead, which lets you explicitly specify which images should be loaded for each image set).
 
-###### ImageSetProvider
+###### <a name="provide">ImageSetProvider</a>
 
 Behind the scenes, *ImageSet* uses *ImageProvider*s. These are promises of images - for images that are loaded from disk or are calculated from aggregates, the ImageProvider doesn't actually have an image until the first time that someone asks for the image. You can use an *ImageProvider* to efficiently supply the same image to every image set in a group:
 
@@ -483,7 +497,7 @@ Behind the scenes, *ImageSet* uses *ImageProvider*s. These are promises of image
 
 Typically, you'll use the *VanillaImageProvider* if you use one at all. This is just a plain-vanilla image provider that holds an already-created image. You can look at [loadimages.py](https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/loadimages.py) and [makeprojection.py](https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/makeprojection.py) for more complex examples.
 
-#### ImageSetList
+#### <a name="setlist">ImageSetList</a>
 
 The *ImageSetList* holds the *ImageSet*s for a run. The *ImageSetList* is saved when you create a batch file and is restored when the batch file is run. CellProfiler your module's dictionary in the image set list; this dictionary is saved and restored as well.
 
@@ -491,7 +505,7 @@ The image set list operates in one of two modes: by image set index or by key. T
 
 Most modules make little or no use of image set lists; typically the image set list is used behind the scenes by CellProfiler and modules use the image set that's in the workspace.
 
-### measurements
+### <a name="measure">measurements</a>
 
 CellProfiler saves measurements made on images and objects in the *Measurements* structure which is accessible through the workspace. *Measurements* organizes measurements by object name, feature and image set. Image measurements are stored using the special object name, "Image" (cellprofiler.measurements.IMAGE is the symbolic name) and there are methods for saving and retrieving image measurements and object measurements. Each measurement is named by a measurement name; the measurement name should describe the measurement, for instance, "Intensity\_MeanIntensity\_GFP" is the feature name for the mean intensity measurement taken on the GFP channel.
 
@@ -528,7 +542,7 @@ Some modules use measurements made by prior modules. You can get the image and o
 `   speckles_per_object = workspace.measurements.get_current_measurement(objects_name, scount)`
 `   fraction_of_speckles = speckles_per_object.astype(float) / float(total_speckles)`
 
-#### Hierarchy of feature names
+#### <a name="hierarchy">Hierarchy of feature names</a>
 
 CellProfiler has a standardized nomenclature for features; this helps out in the GUI and helps organize measurements during analysis. A measurement name has several parts, some of which may not be present. By convention, the parts are separated by the underbar ("\_") character.
 
@@ -540,7 +554,7 @@ CellProfiler has a standardized nomenclature for features; this helps out in the
 
 Modules define the categories, feature names, objects, images and scales using the methods, "get\_categories", "get\_measurements", "get\_measurement\_images", "get\_measurement\_objects" and "get\_measurement\_scales". Modules also define the measurements they output using "get\_measurement\_columns". A module must report each measurement it makes using "get\_measurement\_columns". It should report each measurement it makes using the other methods in order to let the user select those measurements in the user interface. The [measuretexture.py](https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/measuretexture.py) module is a good example of a module that defines these methods.
 
-#### HDF5 Measurement and Workspace Format
+#### <a name="HDF5">HDF5 Measurement and Workspace Format</a>
 
 Measurements are stored in an [HDF5](http://www.hdfgroup.org/HDF5) file. The workspace is also stored in an HDF5 file using an augmented measurements file format. HDF5 files are composed of three types of data:
 
@@ -552,7 +566,7 @@ Each group, dataset and attribute has a name that can be used to fetch it from i
 
 All Measurements files and workspaces have a dataset named "/Version" which contains a single integer version number. The current version number is "1".
 
-##### Measurements group
+##### <a name="group">Measurements group</a>
 
 Measurements are stored inside the "Measurements" group. We have added a two-level hierarchy to the group to allow a single file to store results from any number of CellProfiler runs, but at present, each measurements file contains only one set of measurements. Each set of measurements is designated with a timestamp whose format is YYYY-MM-DD-HH-mm-SS where YYYY is year, MM is month, DD is day, HH is a 0-23 hour, mm is minute and SS is second. The latest measurement set is the last alphabetically so the convention is to sort them all and take the last if there's any ambiguity about which should be used.
 
@@ -570,7 +584,7 @@ Each measurement object has a corresponding group within the timestamp group. Th
     -   **Metadata\_Tags**: The **Metadata\_Tags** measurement contains a JSON-encoded list of the metadata tags that uniquely identify an image set for image sets ordered by metadata.
 -   **Relationships**: The **Relationships** group and its subgroups are used to store object-object relationships. Examples of relationships are frame-to-frame linking of objects in a time series or neighbor relationships recorded by the *RelateObjects* or *MeasureObjectNeighbors* modules.
 
-##### Measurement HDF5 structure
+##### <a name="struct">Measurement HDF5 structure</a>
 
 CellProfiler uses two datasets to encode measurements, **index** and **data**. A measurement's datasets are stored in the group, "/Measurements/*timestamp*/*object-name*/*feature-name*".
 
@@ -589,7 +603,7 @@ The **data** dataset can have a numeric or variable-length string type. Strings 
 |-------|-----|-----|-----|-----|-----|
 | data  | 25  | 32  | 41  | 27  | 35  |
 
-##### Relationships HDF5 structure
+##### <a name="relation">Relationships HDF5 structure</a>
 
 A relationship is recorded by a module and the relationship has a name and relates one object to another. Consequently, a relationship measurement is a conceptual tuple of module, relationship name, first object name and second object name. Each measurement instance records the image number and object number of the two related objects. CellProfiler creates a nested group structure to encode the parts of the tuple. The path to the relationship dataset is "/Measurements/*timestamp*/Relationships/*module-number*/*relationship-name*/*object1-name*/*object2-name*". *module-number* is the module number of the module that created the relationship - the actual module can be found by searching the pipeline for the module with the corresponding module number. *relationship-name* is the name assigned to the relationship by the module, for instance, "Parent". *object1-name* and *object2-name* are the names of the objects being related.
 
@@ -602,7 +616,7 @@ The following datasets are stored per-relationship:
 
 The datasets are one-dimensional arrays of integer values. There is no guaranteed ordering of the relationship records.
 
-##### FileList
+##### <a name="filelist">FileList</a>
 
 The **FileList** is the list of active image files that are the input to the Images module. Both the file list and the collected OME-XML metadata area stored in the HDF5 file. The file list's group structure mirrors the directory structure of the collected files - in the HDF5 file, the default file list's root is in the group, "/FileList/Default" (other file lists can be accessed using option arguments to HDF5FileList).
 
@@ -614,10 +628,10 @@ Groups and datasets in the FileList are tagged with metadata attributes that pro
 
 Each path to an image is URL-encoded. This produces an ASCII 8-bit character string that is capable of encoding unicode file names. HDF5 group names are restricted to a subset of ASCII, so each of the directory parts undergoes a secondary encoding where characters other than "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\_-+.%=" are encoded as a two-digit hexadecimal number, preceded by backslash. For instance, the DOS path, "c:\\Users\\developer", is URL-encoded as "<file:///C:/Users/developer>". By convention, the URL schema is encoded as the first group in the path and the slashes that follow the schema are included in the second group of the path. Subsequent slashes are used as splitpoints for the grouping. The above DOS path is broken into the groups, "file", "///C:", "Users", "developer". "///C:" must be escape-encoded to "\\2f\\2f\\2fC\\3a", so the path to the file list in the HDF5 file is "/FileList/Default/file/\\2f\\2f\\2fC\\3a/Users/developer".
 
-###### VStringArrays
+###### <a name="vstring">VStringArrays</a>
 
 A **VStringArray** is an encoding of an array of variable-length strings. Two datasets define a VStringArray - the **index** dataset and the **data** dataset. The **index** dataset is an Nx2 integer array that gives the begin and end indices into the **data** dataset of the nth string in the array. Strings are encoded using utf-8. The null string is represented as an index row whose end is zero and whose beginning is after the end (e.g. 2147483647, 0)
 
-###### Directories
+###### <a name="direct">Directories</a>
 
 If a **FileListGroup** contains an **VStringArrayIndex** and **VStringArrayData**, then the corresponding **VStringArray** is interpreted as an alphabetically-ordered listing of the corresponding directory. Each directory also includes a **metadata** group. This group holds a second VStringArray that holds the OME-XML metadata for the correspondingly indexed file.
