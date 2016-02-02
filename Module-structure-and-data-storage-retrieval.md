@@ -15,7 +15,7 @@ CellProfiler's modules store their configuration in the form of *settings*, whic
   * [Running a pipeline](#run)
 2. [cpmodule](#cpmodule)
   * [Module settings](#modset)
-3. [upgrade\_settings and variable revision number](#citi)
+     * [upgrade\_settings and variable revision number](#citi)
   * [Modules and measurements](#modmeas)
   * [Modules and pipeline execution](#exec)
   
