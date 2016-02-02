@@ -27,7 +27,7 @@ CellProfiler's modules store their configuration in the form of *settings*, whic
      * [Settings that interact with your pipeline](#interact)
 4. [workspace](#work)
 5. [objects](#obj)
-  * [Inside *cellprofiler.objects*](#ins)
+  * [Inside *cellprofiler.objects*](#in)
 6. [cpimage](#cpimage)
   * [image](#imag)
   * [ImageSet](#imset)
