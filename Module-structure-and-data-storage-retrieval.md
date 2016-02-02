@@ -18,6 +18,17 @@ CellProfiler's modules store their configuration in the form of *settings*, whic
      * [upgrade\_settings and variable revision number](#citi)
   * [Modules and measurements](#modmeas)
   * [Modules and pipeline execution](#exec)
+     * [Display during execution](#display)
+3. [*settings*](#setting)
+  * [Setting Types](#type)
+     * [Simple Settings](#simp)
+     * [Buttons and Dividers](#button)
+     * [Additional Settings](#add)
+     * [Settings that interact with your pipeline](#interact)
+4. [workspace](#work)
+5. [objects](#obj)
+  * [Inside *cellprofiler.objects*](#ins)
+6. [cpimage](#cpimage)
   
 ### <a name="pipe">*pipeline*</a>
 
@@ -159,7 +170,7 @@ The following methods are called during the course of a run:
 -   *post\_group:* Called just after running each group
 -   *post\_run:* Called at the conclusion of a run
 
-##### Display during execution
+##### <a name="display">Display during execution</a>
 
 CellProfiler uses the [matplotlib](http://matplotlib.sourceforge.net/) library for display. Matplotlib has plotting graphics patterned after those in the MATLAB language. You have three display choices in your module:
 
@@ -193,7 +204,7 @@ You implement the display separately. CellProfiler makes it easy to create a mon
 `       f.subplot_imshow_labels(0, 0, workspace.display_data.labels)`
 `       f.subplot_table(0, 1, workspace.display_data.statistics)`
 
-### *settings*
+### <a name="setting">*settings*<a/>
 
 Settings store your module's parameters in the pipeline file. They tell the user interface how the parameters should be displayed and edited. They give names to your pipeline's data and link one module's inputs to another module's outputs. They complain when a user enters invalid data.
 
@@ -214,11 +225,11 @@ Settings are initialized inside your module's create\_settings method. Here's a 
 
 The first parameter in cps.Text is the prompt text. The second is the initial value for the setting. "doc" is the documentation for the setting.
 
-#### Setting Types
+#### <a name="type">Setting Types</a>
 
 CellProfiler has settings that handle a number of different kinds of inputs such as numeric values, ranges, choices and yes/no questions. It also has some settings that hook into the CellProfiler data: the measurements, images and objects. Finally, it has settings whose only purpose is display or UI interaction. Here's a list:
 
-##### Simple Settings
+##### <a name="simp">Simple Settings</a>
 
 Simple settings are designed to capture values similar to Python's built-in Boolean, string and numeric types. You can use these in comparisons in your code as if they were built-ins, but you have to use the *.value* attribute during numeric operations. Here's an example:
 
@@ -247,7 +258,7 @@ The different types of simple settings are:
 -   *Binary:* Represents a yes/no or True / False value, displayed as a checkbox.
 -   *Choice:* Represents one of a set of possible choices, displayed as a drop-down choice box.
 
-##### Buttons and Dividers
+##### <a name="button">Buttons and Dividers</a>
 
 You might want to do something if the user presses a button, e.g., add another image or read a file.
 
@@ -275,7 +286,7 @@ The second argument to *DoSomething* is the function to run when the button is p
 
 -   *Divider:* Displays a vertical line between the previous and following setting.
 
-##### Additional Settings
+##### <a name="add">Additional Settings</a>
 
 CellProfiler has settings that give users a sophisticated and useful interface intended for specific situations. These include file choosers, color map choosers and regular expression editors:
 
@@ -296,7 +307,7 @@ You can supply the example text if you pass RegexpText an optional *get\_example
 
 -   *Colormap:* Lets the user pick one of Matplotlib's [color maps](http://matplotlib.sourceforge.net/api/colors_api.html). The [ConvertObjectsToImage](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/convertobjectstoimage.py?r=trunk) module is an example of how the Colormap setting might be used.
 
-##### Settings that interact with your pipeline
+##### <a name="interact">Settings that interact with your pipeline</a>
 
 Modules get their data from images, objects and/or measurements. CellProfiler has settings that supply names for images and objects and that let users choose from the names supplied by prior modules.
 
@@ -366,7 +377,7 @@ Measurements are made on images and objects. You have to supply an object name o
 `              object_name, self.measurement.value)`
 `          ...`
 
-### workspace
+### <a name="work">workspace</a>
 
 The [workspace](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/workspace.py?r=trunk) is a central location for the data needed to process an image set.
 
@@ -384,7 +395,7 @@ The workspace has properties that provide access to the image set and the image 
 
 Finally, the workspace controls a module's figure window.
 
-### objects
+### <a name="obj">objects</a>
 
 Segmentation (and other operations) group collections of pixel positions into *objects*. CellProfiler represents this data as a two-dimensional array of integer values. The special value, "0", marks a position as being outside of any object; all pixels with the same value, other than zero, are part of the same object. This value is used in CellProfiler to represent the object; for instance, the value is used as the one-based index into the object's measurements and the value is used to identify the object as being the parent of some other object. We refer to the array as the "labels matrix" in the code.
 
@@ -398,7 +409,7 @@ or you can put new ones that you make into the workspace like this:
 
 You might want to look at how objects are added in a fairly simple module like [FilterObjects](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/filterobjects.py?r=trunk).
 
-#### Inside *cellprofiler.objects*
+#### <a name="in">Inside *cellprofiler.objects*</a>
 
 You get an instance of *cellprofiler.objects.Objects* when you call *get\_objects*, not the labels matrix. Most often, you'll only want the labels matrix which is accessible through the "segmented" property. For instance, you might set all pixels in an image that are outside of a labeled object like this:
 
@@ -411,7 +422,7 @@ There is a third labels matrix, "small\_removed\_segmented". This is a labels ma
 
 You can access the image that was used during segmentation through the "parent\_image" property. This image may have secondary properties that are useful during downstream analysis. The image mask and cropping can be used to exclude areas in other channels from consideration during measurement.
 
-### cpimage
+### <a name="cpimage">cpimage</a>
 
 *cpimage* holds the three classes that define how images are handled in CellProfiler: *Image*, *ImageSet* and *ImageSetList*. These correspond to three levels of image hierarchy: a single image, a set of images that are processed together by one iteration of the pipeline and the list of all image sets to be run by the pipeline. A module builds the image set list during *prepare\_run*, inserts images into image sets during *prepare\_run* and *run* and processes the images during *run*.
 
