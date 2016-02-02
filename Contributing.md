@@ -79,7 +79,7 @@ Coming "soon".
 This section provides some [tips on debugging](Debugging_hints
 "wikilink") to help you analyze your code for errors.
 
-### <a name="#distributing">Distributing your module</a>
+### <a name="distributing">Distributing your module</a>
 ------------------------
 
 The release version of CellProfiler scans its "plugins" directory for
