@@ -1,19 +1,26 @@
 ImageJ 2.0 comes with several scripting languages that can be used to more fully take advantage of ImageJ's capabilities. This page documents how to use the Beanshell scripting language to write RunImageJ scripts for ImageJ 2.0.
 
-## Setting up to use Beanshell
+# Table of Contents
+1. [Setting up to use Beanshell](#bean)
+2. [Basic ImageJ concepts](#basic)
+3. [The Beanshell language](#lang)
+4. [The ImageJ context](#context)
+5. [Example: running a command](#run)
+
+## <a name="bean">Setting up to use Beanshell</a>
 
 RunImageJ is initially configured to run ImageJ commands. To run Beanshell, select "Macro" in the "Run an ImageJ command or macro?" setting and select "Beanshell" as the programming language. You then write your script in the "Macro" setting. Your macro will probably take some image as input - if it does, check the box marked "Input the currently active image in ImageJ" and select the CellProfiler image that should be ImageJ's current image when the macro starts. If your macro produces an image after running, you can import that image into CellProfiler by checking the "Retrieve the currently active image from ImageJ".
 <p/>You may find that image displays accumulate as your pipeline runs (press the "Show" button on the Run_ImageJ module to see the ImageJ UI and all open image displays to check this). You can close all image displays at the end of each cycle by placing a Run_ImageJ module that executes the "File > Close All" command after the last Run_ImageJ module in your pipeline.
 
-## Basic ImageJ concepts
+## <a name="basic">Basic ImageJ concepts</a>
 
 ImageJ 2.0 has a modular, pluggable architecture. It has a base framework and structure for managing services and plugins and beyond this small base framework, everything is a plugin, including services. Examples of services are the command service which lets you run ImageJ commands and the display service which manages <i>displays</i> that hold ImageJ's images. The overall container of this is called the <i>context</i> - all of the pieces in ImageJ use the <i>context</i> to find the other pieces they need. CellProfiler does much the same; it uses the context to find the services it needs to find commands, find scripting languages and to run commands and scripts. As ImageJ 2.0 evolves on its way to post-beta release, functionality will be built into the scripting service to streamline writing scripts, but for now, some of what needs to be done may be difficult to understand and technical.
 
-## The Beanshell language
+## <a name="lang">The Beanshell language</a>
 
 The Beanshell language is similar to both Java and Javascript. The Beanshell manual can be found <a href="http://www.beanshell.org/manual/contents.html">here</a>.
 
-## The ImageJ context
+## <a name="context">The ImageJ context</a>
 
 The ImageJ context is the container for your operating environment. It holds your images and your scripts change and reference only things within that context. CellProfiler automatically assigns the context to a variable called "ImageJ" before running script (this will soon be augmented with a second variable named "IJ", set by ImageJ itself which points to the ImageJ 2.0 service gateway). At a minimum, you can use the ImageJ object to get any service using the following boilerplate (the command service is shown as an example):
 <code><br/>
@@ -22,7 +29,7 @@ cmdSvcClass = CommandService.class;<br/>
 cmdSvc = ImageJ.getService(cmdSvcClass);<br/>
 </code>
 
-## Example: running a command
+## <a name="run">Example: running a command</a>
 
 You need the command service to run a command. The command service has a <i>run</i> method that will run an ImageJ 2.0 plugin, chosen by class name. If you run the current version of the macro recorder, the recorder will display the class name as it's recording as well as the variable arguments for the plugin, for instance for the Invert... command:<br/>
 <code><br/>
