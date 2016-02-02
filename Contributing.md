@@ -43,9 +43,11 @@ If we receive a pull request of code meeting the above criteria, a pipeline usin
   * [Displaying Results](#display)
   * [Debugging Hints](#debug)
   * [General Python Style Guide](#general_py)
+  * [Module Help](#module)
+  * [Buttons](#button)
   * [Distributing your module](#distributing)
-  * [Distributing your module](#distributing)
-  * [Distributing your module](#distributing)
+  * [General stylistic notes](#general)
+  * [Settings](#set)
 
 ----------------------------
 
@@ -119,7 +121,7 @@ enable the posting on contributed modules.
 
 [PEP8](http://www.python.org/dev/peps/pep-0008) is a "Style Guide for Python Code", which provides coding conventions that we attempt to follow.
 
-### Module Help
+### <a name="module">Module Help</a>
 
 The Module Help window (which also constitutes a section of the CellProfiler manual) is populated by the documentation string of the module's code, and contains the following:
 
@@ -156,18 +158,18 @@ The Module Help window (which also constitutes a section of the CellProfiler man
 -   **License information** follows and is commented out using *\#*
 -   **Help for each available setting for the module**: this text is automatically extracted from the documentation strings for each setting and hence does not need to be written out here.
 
-### Buttons
+### <a name="button">Buttons</a>
 
 Buttons which add or remove items should follow the form *"Add another \[item\]"* if adding and *Remove this \[item\]* if removing, where *\[item\]* is *Object, Image, Measurement*, etc.
 
 Buttons should have a minimum width of 30 pixels to look good on the Mac.
 
-### General stylistic notes
+### <a name="general">General stylistic notes</a>
 
 -   Other module names that are mentioned in the help should be **<b> bold </b>**. We will add hyperlinking function to go the other module's help eventually.
 -   References/citations that are mentioned should be '''' italicized ''''
 
-### Settings
+### <a name="set">Settings</a>
 
 In general, settings descriptions (which are displayed to the user in the GUI) should be:
 
