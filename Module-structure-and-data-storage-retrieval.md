@@ -17,15 +17,10 @@ CellProfiler's modules store their configuration in the form of *settings*, whic
   * [Running a pipeline](#run)
 2. [cpmodule](#cpmodule)
   * [Module settings](#modset)
-  ** [Module settings](#modset)
-  * [Debugging Hints](#debug)
-  * [General Python Style Guide](#general_py)
-  * [Module Help](#module)
-  * [Buttons](#button)
-  * [Distributing your module](#distributing)
-  * [General stylistic notes](#general)
-  * [Settings](#set)
-
+3. [upgrade\_settings and variable revision number](#citi)
+  * [Modules and measurements](#modmeas)
+  * [Modules and pipeline execution](#exec)
+  
 ### <a name="pipe">*pipeline*</a>
 
 *cellprofiler.pipeline* is the Python class CellProfiler uses to save the list of modules to run. You might need the pipeline to look at modules that run before your module, for instance, to see what measurements those modules produce. Very few modules need to look into the pipeline; none modify the pipeline. The pipeline is also used to load and save pipeline files to and from disk and to run your pipeline file.
@@ -108,7 +103,7 @@ A module tells CellProfiler about its settings using the following methods:
 
 Modules can handle some complex setting situations as a pipeline is loaded. A module can make itself compatible with older versions of itself by implementing *upgrade\_settings* (see the [EnhanceEdges](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/enhanceedges.py?r=trunk) module for an example). A module can adjust its settings in order to handle different numbers of inputs and outputs using *prepare\_settings* (see the [Morph](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/morph.py?r=trunk) module for an example). A module can call *help\_settings* when the help text for the module needs to be ordered for display differently than that given by *settings.*
 
-##### Being a good citizen - upgrade\_settings and variable revision number
+##### <a name="citi">Being a good citizen - upgrade\_settings and variable revision number<a/>
 
 Modules change over time. Developers add settings and this changes how the modules are loaded and saved in a pipeline. You can be a good citizen and make a module capable of loading settings saved with older versions using *variable\_revision\_number* and *upgrade\_settings*. Each module has a variable\_revision\_number and this number is saved in the pipeline. The number correlates with how the settings were saved. If you change *settings*, you should increase the variable\_revision\_number in your module and you should change or override *upgrade\_settings* to account for the changes. For instance, here is *settings* for a hypothetical module:
 
@@ -142,7 +137,7 @@ Now what happens when we load the old version? Binary gets saved as either "Yes"
 
 The module will now load the old version, read the old setting value and translate to the new format.
 
-#### Modules and measurements
+#### <a name="modmeas">Modules and measurements</a>
 
 Modules can make measurements when they process image sets and groups. Other modules want to know about these measurements; for instance, [ExportToDatabase](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/exporttodatabase.py?r=trunk) wants to make tables based on these measurements before the run starts. Every module that makes measurements implements the following methods:
 
@@ -152,7 +147,7 @@ Modules can make measurements when they process image sets and groups. Other mod
 
 A module can break its measurement names into category and measurement. It can specialize them further by implementing *get\_measurement\_objects*, *get\_measurement\_images* and/or *get\_measurement\_scales*. For example, the [MeasureTexture](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/measuretexture.py?r=trunk) module allows you can measure an object's texture at different scales and can measure the texture of an object in different images. MeasureTexture's measurements show up in an easy-to-navigate hierarchy in the [ClassifyObjects](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/classifyobjects.py?r=trunk) module because it implements *get\_measurement\_images* and *get\_measurement\_scales*.
 
-#### Modules and pipeline execution
+#### <a name="exec">Modules and pipeline execution</a>
 
 You write a module in order to have it do something when it is executed during the course of a pipeline run. Each module implements some of the pipeline execution methods; CellProfiler calls these as it executes. CellProfiler calls pipeline execution methods with an image set list (prepare\_run) or with a workspace (all other methods). Your module can get the results of prior modules from the image set list or workspace and can add its results to the image set list or workspace.
 
