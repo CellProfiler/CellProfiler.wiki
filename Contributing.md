@@ -39,6 +39,11 @@ If we receive a pull request of code meeting the above criteria, a pipeline usin
   * [Module Templates](#template)
   * [CellProfiler Style Guide](#style)
   * [Module Structure and Data Storage](#structure)
+  * [Error Handling](#error)
+  * [Displaying Results](#display)
+  * [Debugging Hints](#debug)
+  * [Distributing your module](#distributing)
+  * [General Python Style Guide](#general_py)
 ----------------------------
 
 <a name="writing">Writing a CellProfiler module</a>
@@ -70,17 +75,17 @@ This section will familiarize you with the [class
 details](Module_Structure_and_Data_Storage/Retrieval "wikilink") of
 key data structures in CellProfiler.
 
-### Error Handling
+### <a name="error">Error Handling</a>
 --------------
 
 Coming "soon".
 
-### Displaying Results
+### <a name="display">Displaying Results</a>
 ------------------
 
 Coming "soon".
 
-### Debugging Hints
+### <a name="debug">Debugging Hints</a>
 ---------------
 
 This section provides some [tips on debugging](Debugging_hints
@@ -107,7 +112,7 @@ enable the posting on contributed modules.
 ## [[Converting a CellProfiler module from MATLAB (1.0) to python (2.0)|Project history]]
 
 
-### General Python Style Guide
+### <a name="general_py">General Python Style Guide</a>
 
 [PEP8](http://www.python.org/dev/peps/pep-0008) is a "Style Guide for Python Code", which provides coding conventions that we attempt to follow.
 
