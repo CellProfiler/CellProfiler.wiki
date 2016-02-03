@@ -8,7 +8,6 @@ This page contains a very detailed list of bugs fixed in each version. For brief
   * [Features added](#feature)
   * [Behavior changed](#behave)
   * [Features removed](#remove)
-  * [*Behavior changed*]
 2. [Changes in version 2.1.0](#2.1.0)
   * [General changes](#gen)
   * [Specific module](#specific)
