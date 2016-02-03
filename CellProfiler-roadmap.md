@@ -8,6 +8,7 @@ The roadmap is not intended to replace our detailed bug-tracking/feature request
 # Table of Contents
 1. [CellProfiler 2.1.2 Roadmap (~Sept 2015)](#2.1.2)
 2. [CellProfiler 2.2 Roadmap (~Spring 2016)](#2.2)
+3. [Strategy for including external developers](#strat)
 
 <a name="2.1.2">CellProfiler 2.1.2 Roadmap (~Sept 2015)</a>
 ---------------------------------------
@@ -80,7 +81,7 @@ Smaller UI tasks:
         -   Users can switch between the two tabs or can pop one out (most likely, the results tab), which would give the functionality described in Option 1 above.
         -   Individual modules' results windows should be undockable as well, so users can view the results of two different modules side by side.
 
-Strategy for including external developers
+<a name="strat">Strategy for including external developers</a>
 ------------------------------------------
 
 -   Host in-person developer's conferences/hackathons periodically to help guide outside developers and incorporate their feedback into the local team's plans. Invite cp-dev and cpa-dev mailing lists and people from key sites like ETH, EMBL, UToronto, etc. Locations: often at the Broad Institute (Cambridge, MA, USA), but definitely hold some in Europe. Frequency: perhaps every 6 months
