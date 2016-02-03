@@ -15,6 +15,8 @@ At the Broad Institute, we split a CellProfiler analysis into a number of small 
   * [Headless operation](#head)
 2. [Future directions](#future)
 3. [CellProfiler command-line switches](#cmd)
+
+-------------------------------------------------------
 ## <a name="strat">Strategy choice: LoadData and/or CreateBatchFiles</a>
 CellProfiler has two modules which have been designed to work in a server-farm environment: LoadData and CreateBatchFiles. They can be used in conjunction or used separately with the choice being largely determined by your analysis workflow.
 ### <a name="load">LoadData</a>
