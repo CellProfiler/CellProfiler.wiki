@@ -15,8 +15,9 @@ Overview
   * [Version 9978 (beta) released on 2010-05-20](#9978)
   * [Version 9777 (beta) released on 2010-04-12](#9777)
   * [Version 9722 (beta) and 9764 (beta)](#9764)
-3. [CellProfiler 2.0  April, 2010](#2.0)
   * [Version 9336 released on 2010-02-22](#9336)
+3. [CellProfiler 2.0  April, 2010](#2.0)
+  
 
 <a name="2.1.1">Version 2.1.1 (rev 6c2d896) released on 2014-07-25</a>
 ==================================================
