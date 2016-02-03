@@ -122,7 +122,7 @@ A module tells CellProfiler about its settings using the following methods:
 -   *create\_settings:* CellProfiler calls *create\_settings* when it makes a new instance of a module. This is the place to create the settings that you want a user to see in the new module. Look at cellprofiler.modules.colortogray for a simple example of how to create settings.
 -   *settings:* CellProfiler calls *settings* whenever it wants to find out which settings should be saved to the pipeline. You should return a list of the settings that you want saved.
 -   *visible\_settings:* CellProfiler calls *visible\_settings* whenever it wants to find out which settings to display in its user interface. You can omit visible\_settings - if you do, CellProfiler will use *settings* instead. You can implement visible\_settings if you want to show different settings in different circumstances. For instance, *cellprofiler.modules.colortogray* can either combine the color channels to form one grayscale image or it can split each channel into a separate image. [ColorToGray](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/colortogray.py) uses *visible\_settings* to either show the split options or the combine options; users only see the settings they have to set.
--   *validate\_module:* CellProfiler calls *validate\_module* whenever it wants to determine whether the module's settings are valid. You might have some combinations of settings that won't work in your pipeline. You can implement validate\_module and raise the [ValidationError](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/settings.py?r=trunk) exception if the settings are wrong. See the [LoadData](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/loaddata.py) module for an example.
+-   *validate\_module:* CellProfiler calls *validate\_module* whenever it wants to determine whether the module's settings are valid. You might have some combinations of settings that won't work in your pipeline. You can implement validate\_module and raise the [ValidationError](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/settings.py) exception if the settings are wrong. See the [LoadData](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/loaddata.py) module for an example.
 
 Modules can handle some complex setting situations as a pipeline is loaded. A module can make itself compatible with older versions of itself by implementing *upgrade\_settings* (see the [EnhanceEdges](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/enhanceedges.py) module for an example). A module can adjust its settings in order to handle different numbers of inputs and outputs using *prepare\_settings* (see the [Morph](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/morph.py) module for an example). A module can call *help\_settings* when the help text for the module needs to be ordered for display differently than that given by *settings.*
 
@@ -210,7 +210,7 @@ This tells CellProfiler that your module's *run* method can be executed in the w
 `       for measurement_name, value in ...:`
 `           workspace.display_data.statistics.append((measurement_name, value))`
 
-You implement the display separately. CellProfiler makes it easy to create a montage of images, tables and other displays in a window that's reserved for your module (see the documentation for [CPFigure](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/gui/cpfigure.py?r=trunk) for a full list). CellProfiler lays out your display in a grid where each grid cell is a subplot. You choose which grid cell displays which plot using x and y coordinates. Here's an example with an image and a table laid out side-by-side:
+You implement the display separately. CellProfiler makes it easy to create a montage of images, tables and other displays in a window that's reserved for your module (see the documentation for [CPFigure]( https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/gui/cpfigure.py) for a full list). CellProfiler lays out your display in a grid where each grid cell is a subplot. You choose which grid cell displays which plot using x and y coordinates. Here's an example with an image and a table laid out side-by-side:
 
 `   ...`
 `   def display(self, workspace):`
@@ -222,7 +222,7 @@ You implement the display separately. CellProfiler makes it easy to create a mon
 
 Settings store your module's parameters in the pipeline file. They tell the user interface how the parameters should be displayed and edited. They give names to your pipeline's data and link one module's inputs to another module's outputs. They complain when a user enters invalid data.
 
-You can see a full list of settings in [settings.py](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/settings.py?r=trunk). All settings have text that is displayed to the left of the setting and HTML documentation that appears in a window when the user presses the help button to the right of the setting. Almost all settings have a value which holds the parameter that's stored in the pipeline and made available inside your module.
+You can see a full list of settings in [settings.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/settings.py). All settings have text that is displayed to the left of the setting and HTML documentation that appears in a window when the user presses the help button to the right of the setting. Almost all settings have a value which holds the parameter that's stored in the pipeline and made available inside your module.
 
 Settings are initialized inside your module's create\_settings method. Here's a simple example:
 
@@ -393,7 +393,7 @@ Measurements are made on images and objects. You have to supply an object name o
 
 ### <a name="work">workspace</a>
 
-The [workspace](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/workspace.py?r=trunk) is a central location for the data needed to process an image set.
+The [workspace]( https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/workspace.py) is a central location for the data needed to process an image set.
 
 -   A module's *run* method gets called with the workspace for the current image set.
 -   A module's *post\_group* method gets called with the workspace for the last image set in the group.
@@ -413,7 +413,7 @@ Finally, the workspace controls a module's figure window.
 
 Segmentation (and other operations) group collections of pixel positions into *objects*. CellProfiler represents this data as a two-dimensional array of integer values. The special value, "0", marks a position as being outside of any object; all pixels with the same value, other than zero, are part of the same object. This value is used in CellProfiler to represent the object; for instance, the value is used as the one-based index into the object's measurements and the value is used to identify the object as being the parent of some other object. We refer to the array as the "labels matrix" in the code.
 
-Each image set's workspace has an object set. This object set is a dictionary that links the name for an object to its representation. You can find the classes for *ObjectSet* and *Objects* [here](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/objects.py?r=trunk). You can get objects by name like this:
+Each image set's workspace has an object set. This object set is a dictionary that links the name for an object to its representation. You can find the classes for *ObjectSet* and *Objects* [here]( https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/objects.py). You can get objects by name like this:
 
 `   my_objects = workspace.object_set.get_objects("my_objects")`
 
