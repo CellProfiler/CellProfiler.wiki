@@ -10,7 +10,9 @@ This page contains a very detailed list of bugs fixed in each version. For brief
   * [Features removed](#remove)
   * [*Behavior changed*]
 2. [Changes in version 2.1.0](#2.1.0)
-  *[Specific module](#specific)
+  * [General changes](#gen)
+  * [Specific module](#specific)
+  * [Bug fixes](#bug)
 
 <a name="2.1.1">Changes in version 2.1.1</a> (rev 6c2d896)
 --------------------------------------
@@ -57,7 +59,7 @@ Load Data, Metadata
 
 -   Better error messages if matching by order and NamesAndTypes finds more images in one channel than another (Issue \#714)
 
-<a name="behav">**Behavior changed**</a>
+<a name="behave">**Behavior changed**</a>
 
 -   The default choice for file output location for ExportToSpreadsheet and UntangleWorms has been changed to the default output folder to match the behavior of ExportToDatabase, SaveImages, CreateBatchFiles and MeasureNeurons (issue \#1070)
 -   Removed the “-w” switch. Use “-p” for both pipelines and projects – CellProfiler will figure out what to do based on file type. (Issue \#1072)
@@ -172,7 +174,7 @@ Load Data, Metadata
 
 Issue numbers cited below correspond to those on Github (https://github.com/CellProfiler/CellProfiler).
 
-**General changes**
+<a name="gen">**General changes**</a>
 
 -   Module displays use table UI element to display table data, enabling scrolling and column resizing.
 -   The default input and output directories have been deprecated in many instances and absolute paths are the preferred method for referencing file locations.
@@ -229,7 +231,7 @@ Issue numbers cited below correspond to those on Github (https://github.com/Cell
 -   StraightenWorms manual flipping mode – the user can choose the worm orientation through the user interface in addition to automatic orientation detection.
 -   TrackObjects - improved memory consumption in 2nd phase of LAP (issue \#916)
 
-**Bug fixes**
+<a name="bug">**Bug fixes**</a>
 
 -   Align: can produce a mask whose size is different from the image (issue \#766).
 -   CalculateImageOverlap: Fixed bug when calculating object overlap - last object in image was not being included in calculation of false positives / negatives / f-factor.
