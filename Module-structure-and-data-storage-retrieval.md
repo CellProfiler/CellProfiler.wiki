@@ -105,9 +105,9 @@ Below are the methods called while running a pipeline; the calling order corresp
 -   *run\_with\_yield:* A version of run that yields after running each module (to be UI-friendly)
     -   *prepare\_run:* Build the run's image set list
     -   *get\_groupings:* Find the groups and grouping criteria from within the image set list
-        -   *prepare\_group:* Build the image sets from the grouping criteria. Modules that aggregate over groups (for instance, [CorrectIlluminationCalculate](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/correctilluminationcalculate.py?r=trunk)) can initialize a group during this stage. The pipeline calls each module's *run* and *display* methods, passing a workspace that holds the data for an image set.
-        -   *post\_group:* Perform any necessary post-group processing. Modules that aggregate can write their results during this stage. For instance, [SaveImages](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/saveimages.py?r=trunk) writes out aggregate images during post\_group.
-    -   *post\_run:* Tell each module to perform post-run processing (for instance, [ExportToSpreadsheet](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/exporttospreadsheet.py?r=trunk) writes its spreadsheets in post\_run)
+        -   *prepare\_group:* Build the image sets from the grouping criteria. Modules that aggregate over groups (for instance, [CorrectIlluminationCalculate](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/correctilluminationcalculate.py)) can initialize a group during this stage. The pipeline calls each module's *run* and *display* methods, passing a workspace that holds the data for an image set.
+        -   *post\_group:* Perform any necessary post-group processing. Modules that aggregate can write their results during this stage. For instance, [SaveImages](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/saveimages.py) writes out aggregate images during post\_group.
+    -   *post\_run:* Tell each module to perform post-run processing (for instance, [ExportToSpreadsheet](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/exporttospreadsheet.py) writes its spreadsheets in post\_run)
 
 ### <a name="cpmodule">cpmodule</a>
 
@@ -121,10 +121,10 @@ A module tells CellProfiler about its settings using the following methods:
 
 -   *create\_settings:* CellProfiler calls *create\_settings* when it makes a new instance of a module. This is the place to create the settings that you want a user to see in the new module. Look at cellprofiler.modules.colortogray for a simple example of how to create settings.
 -   *settings:* CellProfiler calls *settings* whenever it wants to find out which settings should be saved to the pipeline. You should return a list of the settings that you want saved.
--   *visible\_settings:* CellProfiler calls *visible\_settings* whenever it wants to find out which settings to display in its user interface. You can omit visible\_settings - if you do, CellProfiler will use *settings* instead. You can implement visible\_settings if you want to show different settings in different circumstances. For instance, *cellprofiler.modules.colortogray* can either combine the color channels to form one grayscale image or it can split each channel into a separate image. [ColorToGray](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/colortogray.py?r=trunk) uses *visible\_settings* to either show the split options or the combine options; users only see the settings they have to set.
--   *validate\_module:* CellProfiler calls *validate\_module* whenever it wants to determine whether the module's settings are valid. You might have some combinations of settings that won't work in your pipeline. You can implement validate\_module and raise the [ValidationError](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/settings.py?r=trunk) exception if the settings are wrong. See the [LoadData](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/loaddata.py?r=trunk) module for an example.
+-   *visible\_settings:* CellProfiler calls *visible\_settings* whenever it wants to find out which settings to display in its user interface. You can omit visible\_settings - if you do, CellProfiler will use *settings* instead. You can implement visible\_settings if you want to show different settings in different circumstances. For instance, *cellprofiler.modules.colortogray* can either combine the color channels to form one grayscale image or it can split each channel into a separate image. [ColorToGray](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/colortogray.py) uses *visible\_settings* to either show the split options or the combine options; users only see the settings they have to set.
+-   *validate\_module:* CellProfiler calls *validate\_module* whenever it wants to determine whether the module's settings are valid. You might have some combinations of settings that won't work in your pipeline. You can implement validate\_module and raise the [ValidationError](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/settings.py?r=trunk) exception if the settings are wrong. See the [LoadData](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/loaddata.py) module for an example.
 
-Modules can handle some complex setting situations as a pipeline is loaded. A module can make itself compatible with older versions of itself by implementing *upgrade\_settings* (see the [EnhanceEdges](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/enhanceedges.py?r=trunk) module for an example). A module can adjust its settings in order to handle different numbers of inputs and outputs using *prepare\_settings* (see the [Morph](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/morph.py?r=trunk) module for an example). A module can call *help\_settings* when the help text for the module needs to be ordered for display differently than that given by *settings.*
+Modules can handle some complex setting situations as a pipeline is loaded. A module can make itself compatible with older versions of itself by implementing *upgrade\_settings* (see the [EnhanceEdges](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/enhanceedges.py) module for an example). A module can adjust its settings in order to handle different numbers of inputs and outputs using *prepare\_settings* (see the [Morph](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/morph.py) module for an example). A module can call *help\_settings* when the help text for the module needs to be ordered for display differently than that given by *settings.*
 
 ##### <a name="citi">Being a good citizen - upgrade\_settings and variable revision number<a/>
 
@@ -162,13 +162,13 @@ The module will now load the old version, read the old setting value and transla
 
 #### <a name="modmeas">Modules and measurements</a>
 
-Modules can make measurements when they process image sets and groups. Other modules want to know about these measurements; for instance, [ExportToDatabase](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/exporttodatabase.py?r=trunk) wants to make tables based on these measurements before the run starts. Every module that makes measurements implements the following methods:
+Modules can make measurements when they process image sets and groups. Other modules want to know about these measurements; for instance, [ExportToDatabase](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/exporttodatabase.py) wants to make tables based on these measurements before the run starts. Every module that makes measurements implements the following methods:
 
 -   *get\_measurement\_columns:* This returns a list that has the measurement's name, the object being measured and the data type of the measurement.
 -   *get\_category:* Given an object, this returns the measurement categories that the module makes on that object. For instance, [IdentifyPrimaryObjects](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/identifyprimaryobjects.py?r=trunk) makes Location\_CenterX measurements and these are in the "Location" category.
 -   *get\_measurement:* Given an object and a category, this method returns the feature name. For example, the feature name of the category *Location\_CenterX* is 'CenterX'.
 
-A module can break its measurement names into category and measurement. It can specialize them further by implementing *get\_measurement\_objects*, *get\_measurement\_images* and/or *get\_measurement\_scales*. For example, the [MeasureTexture](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/measuretexture.py?r=trunk) module allows you can measure an object's texture at different scales and can measure the texture of an object in different images. MeasureTexture's measurements show up in an easy-to-navigate hierarchy in the [ClassifyObjects](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/classifyobjects.py?r=trunk) module because it implements *get\_measurement\_images* and *get\_measurement\_scales*.
+A module can break its measurement names into category and measurement. It can specialize them further by implementing *get\_measurement\_objects*, *get\_measurement\_images* and/or *get\_measurement\_scales*. For example, the [MeasureTexture](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/measuretexture.py) module allows you can measure an object's texture at different scales and can measure the texture of an object in different images. MeasureTexture's measurements show up in an easy-to-navigate hierarchy in the [ClassifyObjects](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/classifyobjects.py) module because it implements *get\_measurement\_images* and *get\_measurement\_scales*.
 
 #### <a name="exec">Modules and pipeline execution</a>
 
@@ -189,7 +189,7 @@ The following methods are called during the course of a run:
 CellProfiler uses the [matplotlib](http://matplotlib.sourceforge.net/) library for display. Matplotlib has plotting graphics patterned after those in the MATLAB language. You have three display choices in your module:
 
 -   No display: Your module doesn't have a display window and produces no feedback.
--   Interactive display: Your module has an interactive user interface which lets the user provide input during the course of a run. [IdentifyObjectsManually](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/identifyobjectsmanually.py?r=trunk) is an example of this sort of module.
+-   Interactive display: Your module has an interactive user interface which lets the user provide input during the course of a run. [IdentifyObjectsManually](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/identifyobjectsmanually.py) is an example of this sort of module.
 -   Informational display: Your module displays information or images after analysis.
 
 Informational displays have some advantages. The user interface is live during calculation because the "run" method is executed in a worker thread while the user interface runs in the main thread. Informational displays are slightly harder to code, but can be accomplished with a little planning. First, you have to implement the *is\_interactive* method as follows:
@@ -199,7 +199,7 @@ Informational displays have some advantages. The user interface is live during c
 `       def is_interactive(self):`
 `           return False`
 
-This tells CellProfiler that your module's *run* method can be executed in the worker thread. Next, you can optionally store intermediate results in the workspace during run. Many modules (for example, [MeasureImageQuality](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/measureimagequality.py?r=trunk)) collect a table of results for display. These are stored in the workspace's *display\_data*. Here's an example:
+This tells CellProfiler that your module's *run* method can be executed in the worker thread. Next, you can optionally store intermediate results in the workspace during run. Many modules (for example, [MeasureImageQuality](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/measureimagequality.py)) collect a table of results for display. These are stored in the workspace's *display\_data*. Here's an example:
 
 `   ...`
 `   def run(self, workspace):`
@@ -304,7 +304,7 @@ The second argument to *DoSomething* is the function to run when the button is p
 
 CellProfiler has settings that give users a sophisticated and useful interface intended for specific situations. These include file choosers, color map choosers and regular expression editors:
 
--   *FilenameText:* Displays the file name dialog when the user presses the browse button next to the edit box. At its simplest, the button just stores the file name in the edit box, but you can get it to save the path and do other, more complicated things. Look at [LoadData's](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/loaddata.py?r=trunk) *create\_settings* method for a pretty complex example of how you can get the FilenameText setting to interact with other settings in your module.
+-   *FilenameText:* Displays the file name dialog when the user presses the browse button next to the edit box. At its simplest, the button just stores the file name in the edit box, but you can get it to save the path and do other, more complicated things. Look at [LoadData's](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/loaddata.py) *create\_settings* method for a pretty complex example of how you can get the FilenameText setting to interact with other settings in your module.
 
   
 The FilenameText constructor has some optional parameters that can help you:
@@ -317,9 +317,9 @@ The FilenameText constructor has some optional parameters that can help you:
 -   *RegexpText:* Displays a regular expression editor when the user presses the browse button. The editor tells the user if the regular expression is valid and it displays the fields that would be captured by groupings if the regexp was applied to the example text.
 
   
-You can supply the example text if you pass RegexpText an optional *get\_example\_fn* parameter. This should be a function that returns the example text when called. [LoadImages'](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/loadimages.py?r=trunk) create\_settings method has an example of this.
+You can supply the example text if you pass RegexpText an optional *get\_example\_fn* parameter. This should be a function that returns the example text when called. [LoadImages'](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/loadimages.py) create\_settings method has an example of this.
 
--   *Colormap:* Lets the user pick one of Matplotlib's [color maps](http://matplotlib.sourceforge.net/api/colors_api.html). The [ConvertObjectsToImage](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/convertobjectstoimage.py?r=trunk) module is an example of how the Colormap setting might be used.
+-   *Colormap:* Lets the user pick one of Matplotlib's [color maps](http://matplotlib.sourceforge.net/api/colors_api.html). The [ConvertObjectsToImage](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/convertobjectstoimage.py) module is an example of how the Colormap setting might be used.
 
 ##### <a name="interact">Settings that interact with your pipeline</a>
 
@@ -353,7 +353,7 @@ Modules get their data from images, objects and/or measurements. CellProfiler ha
 `           maximum = my_pixels.max()`
 `           ...`
 
--   *Measurement setting:* Supplies a measurement name to your module. You might want to feed the measurement results of one module into another; [CalculateMath](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/calculatemath.py?r=trunk) is an obvious example of a module that does this, but you might have more subtle reasons for using measurements such as adjusting a calculation based on some arbitrary measurement made on an object.
+-   *Measurement setting:* Supplies a measurement name to your module. You might want to feed the measurement results of one module into another; [CalculateMath](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/calculatemath.py) is an obvious example of a module that does this, but you might have more subtle reasons for using measurements such as adjusting a calculation based on some arbitrary measurement made on an object.
 
   
 Measurements are made on images and objects. You have to supply an object name or the keyword, "Image", to the Measurement setting to tell it where to look for measurements. This is done using the *object\_fn* argument to Measurements. Here's a comprehensive example:
@@ -421,7 +421,7 @@ or you can put new ones that you make into the workspace like this:
 
 `   workspace.object_set.add_objects(my_objects, "my_objects")`
 
-You might want to look at how objects are added in a fairly simple module like [FilterObjects](http://crucible.broadinstitute.org/browse/CellProfiler/trunk/CellProfiler/cellprofiler/modules/filterobjects.py?r=trunk).
+You might want to look at how objects are added in a fairly simple module like [FilterObjects](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/filterobjects.py).
 
 #### <a name="in">Inside *cellprofiler.objects*</a>
 
@@ -495,7 +495,7 @@ Behind the scenes, *ImageSet* uses *ImageProvider*s. These are promises of image
 `           image_set = image_set_list.get_image_set(image_set_index)`
 `           image_set.providers.append(my_provider)`
 
-Typically, you'll use the *VanillaImageProvider* if you use one at all. This is just a plain-vanilla image provider that holds an already-created image. You can look at [loadimages.py](https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/loadimages.py) and [makeprojection.py](https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/makeprojection.py) for more complex examples.
+Typically, you'll use the *VanillaImageProvider* if you use one at all. This is just a plain-vanilla image provider that holds an already-created image. You can look at [loadimages.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/loadimages.py) and [makeprojection.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/makeprojection.py) for more complex examples.
 
 #### <a name="setlist">ImageSetList</a>
 
@@ -552,7 +552,7 @@ CellProfiler has a standardized nomenclature for features; this helps out in the
 -   *Object:* Object measurements can be made relative to other objects. For instance, the IdentifySecondaryObjects module might save the object number of a secondary object's parent (say it's nucleus) in the "Parent\_Nucleus" measurement. "Nucleus" is the object part of the measurement name.
 -   *Scale:* The "Scale" part of the measurement can be used to capture the scale in pixels that was used when making a measurement. It can also be used as a catch-all for parameters used when making the measurement in order to distinguish two measurements made using the same algorithm, image and/or object. For instance, texture measurements are made by correlating pixels that are a certain distance away from each other; "3" and "5" in "Texture\_Gabor\_Actin\_3" and "Texture\_Gabor\_Actin\_5" designate two measurements of the Gabor transform, made on the Actin image at scales of 3 and 5.
 
-Modules define the categories, feature names, objects, images and scales using the methods, "get\_categories", "get\_measurements", "get\_measurement\_images", "get\_measurement\_objects" and "get\_measurement\_scales". Modules also define the measurements they output using "get\_measurement\_columns". A module must report each measurement it makes using "get\_measurement\_columns". It should report each measurement it makes using the other methods in order to let the user select those measurements in the user interface. The [measuretexture.py](https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler/cellprofiler/modules/measuretexture.py) module is a good example of a module that defines these methods.
+Modules define the categories, feature names, objects, images and scales using the methods, "get\_categories", "get\_measurements", "get\_measurement\_images", "get\_measurement\_objects" and "get\_measurement\_scales". Modules also define the measurements they output using "get\_measurement\_columns". A module must report each measurement it makes using "get\_measurement\_columns". It should report each measurement it makes using the other methods in order to let the user select those measurements in the user interface. The [measuretexture.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/measuretexture.py) module is a good example of a module that defines these methods.
 
 #### <a name="HDF5">HDF5 Measurement and Workspace Format</a>
 
