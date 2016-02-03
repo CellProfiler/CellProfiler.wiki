@@ -3,10 +3,19 @@ This wiki orients developers to CellProfiler-related resources, the structure of
 
 Release versions (including past versions) are available at [www.cellprofiler.org](http://www.cellprofiler.org).
 
+# Table of Contents
+1. [Source code](#source)
+2. [Trunk Builds](#trunk)
+3. [Mailing Lists](#mail)
+4. [Release notes](#release)
+5. [Bugs and Feature Requests](#bug)
+6. [Roadmap](#road)
+7. [In a LIMS/cluster environment](#LIMS)
+
 Developer resources
 -------------------
 
-### Source code
+### <a name="source">Source code</a>
 
 The source code for the CellProfiler project is hosted in Git repositories administered by GitHub. The code can be checked out from these locations:
 
@@ -18,31 +27,31 @@ Deprecated versions:
 -   CellProfiler 1.0 (MATLAB, no longer under development): <https://github.com/CellProfiler/CellProfiler1.0>
 -   CellProfiler Analyst 1.0 (Java 1.6, no longer under development): <https://svn.broadinstitute.org/CellProfiler/trunk/oldCPA/>
 
-### Trunk Builds
+### <a name="trunk">Trunk Builds</a>
 
 We perform regular builds of our source code for both CellProfiler and CellProfiler Analyst. They are not as heavily vetted as our releases, but are available [here](TrunkBuild "wikilink").
 
-### Mailing Lists
+### <a name="mail">Mailing Lists</a>
 
 In December 2015, we discontinued the use of the CP-dev mailing list. Please post and questions or comments to the CellProfiler forum.
 
 - For CellProfiler developers: [CP-Dev](http://forum.cellprofiler.org/c/CP-dev)
 - For CellProfiler Analyst developers: [CPA-Dev](http://forum.cellprofiler.org/c/cpa-dev)
 
-### Release notes
+### <a name="release">Release notes</a>
 
 Release note [summaries](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes) and [detailed descriptions](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed) are available for each version of CellProfiler.
 
-### Bugs and Feature Requests
+### <a name="bug">Bugs and Feature Requests</a>
 
 Most users should use the [CellProfiler forum](http://cellprofiler.org/forum/) to ask for help and report issues. We monitor the forum and may be able to help you find a workaround for the problem. If you have discovered a new bug, we will take care of filing a bug report on your behalf and include all necessary technical information.
 
 The [issue tracker](https://github.com/CellProfiler/CellProfiler/issues) on Github is primarily for developer of CellProfiler and related software. For non-developers, please post questions with attachments on our [Forum](http://forum.cellprofiler.org/). Please attach sufficient information to reproduce the bug. For many bugs, it is appropriate to attach a CellProfiler pipeline and an image. Please visit the [FAQ page](http://forum.cellprofiler.org/faq) on our Forum for more information. 
 
-### Roadmap
+### <a name="road">Roadmap</a>
 
 The developer community contributes to a [Roadmap](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-roadmap) for future development of CellProfiler.
 
-### In a LIMS/cluster environment
+### <a name="LIMS">In a LIMS/cluster environment</a>
 
 [This page](Adapting-CellProfiler-to-a-LIMS-environment "wikilink") has a detailed discussion of issues and strategies involving integrating CellProfiler into a LIMS or cluster environment. The page also has a list and explanation of the CellProfiler command-line switches that are designed to be used in an integration.
