@@ -7,11 +7,11 @@ This page contains a very detailed list of bugs fixed in each version. For brief
 1. [Changes in version 2.1.1](#2.1.1)
   * [Features added](#feature)
   * [Behavior changed](#behave)
-  * [Features removed](#remove)
 2. [Changes in version 2.1.0](#2.1.0)
   * [General changes](#gen)
   * [Specific module](#specific)
   * [Bug fixes](#bug)
+  * [General Fixes](#fix)
 
 <a name="2.1.1">Changes in version 2.1.1</a> (rev 6c2d896)
 --------------------------------------
@@ -283,7 +283,7 @@ Issue numbers cited below correspond to those on Github (https://github.com/Cell
 -   StraightenWorms: fixed exception on re-execution in test mode (issue \#400).
 -   StraightenWorms bug fix when worm objects are not numbered consecutively (issue \#892).
 
-**General fixes**
+<a name="fix">**General fixes**</a>
 
 -   2-frame TIF stacks could not be opened (issue \#855 and related BioFormats fix, issue \#775).
 -   Entering decimal and integer setting values – ui glitchiness with leading and trailing zeros fixed (issue \#833).
