@@ -5,9 +5,12 @@ This page contains a very detailed list of bugs fixed in each version. For brief
 
 # Table of Contents
 1. [Changes in version 2.1.1](#2.1.1)
-  * [**Features added**](#feature)
+  * [Features added](#feature)
+  * [Behavior changed](#behave)
   * [Features removed](#remove)
+  * [*Behavior changed*]
 2. [Changes in version 2.1.0](#2.1.0)
+  *[Specific module](#specific)
 
 <a name="2.1.1">Changes in version 2.1.1</a> (rev 6c2d896)
 --------------------------------------
@@ -54,7 +57,7 @@ Load Data, Metadata
 
 -   Better error messages if matching by order and NamesAndTypes finds more images in one channel than another (Issue \#714)
 
-**Behavior changed**
+<a name="behav">**Behavior changed**</a>
 
 -   The default choice for file output location for ExportToSpreadsheet and UntangleWorms has been changed to the default output folder to match the behavior of ExportToDatabase, SaveImages, CreateBatchFiles and MeasureNeurons (issue \#1070)
 -   Removed the “-w” switch. Use “-p” for both pipelines and projects – CellProfiler will figure out what to do based on file type. (Issue \#1072)
@@ -72,7 +75,7 @@ Load Data, Metadata
 -   The option to join small objects has been removed from IdentifyPrimaryObjects. The option is present in 2.1.0, but IdentifyPrimaryObjects had no code to join small objects and behavior was the same whether or not the option was selected.
 -   Removed non-functional option in SaveImages to save image displays.
 
-*Bugs fixed*
+<a name="bug">*Bugs fixed*</a>
 
 -   Issue \#1166 – upgraded CellProfiler’s support for Paramorama to conform to the 2.1.x API.
 -   Issue \#1157 – Use path rather than directory + file name when loading project files. In some instances, for Linux, directory + file != path.
@@ -192,7 +195,7 @@ Issue numbers cited below correspond to those on Github (https://github.com/Cell
 -   TIFF files are saved with the “.tif” extension (issue \#315).
 -   CellProfiler reports two pieces of revision information (in pipeline and about-box): Timestamp of repository check-in (format is YYYYMMDDHHMMSS), GIT hash
 
-**Specific modules**
+<a name="specific">**Specific modules**</a>
 
 -   CalculateImageOverlap: added Rand Index and Adjusted Rand Index measurements for scoring segmentation accuracy vs ground truth (issue \#298).
 -   CalculateImageOverlap: measurement names changed to include object names when comparing one object against another (issue \#489).
