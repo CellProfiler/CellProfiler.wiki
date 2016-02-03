@@ -8,6 +8,9 @@ At present, manually curating the URL list can be somewhat time-consuming, but w
 
 #Table of Contents
 1. [OMERO login credentials](#cred)
+  * [Connect by session ID](#id)
+  * [Connect by user name and password](#user)
+  * [Connect by ice.config](#ice)
 2. [Using OMERO URLs with the Input modules](#URL)
 3. [OMERO URLs and LoadData](#load)
 4. [OMERO server revisions](#serve)
@@ -22,9 +25,9 @@ The 2.1.0 CellProfiler release cannot establish a connection to OMERO when runni
 `--omero-credentials <keyword1>=<value2>,<keyword2>=<value2>`
 
 There are three different ways to connect: by session ID, by user and password and by ice.config file.
-* **Connect by session ID**: The OMERO team will be integrating CellProfiler with OMERO, launching CellProfiler with a session ID formulated by the server. Generally, the session ID is only accessible programatically - you need to write a script to get it. To connect by session ID, provide the host, port and session ID like this: `--omero-credentials host=demo.openmicroscopy.org,port=4064,session-id=00000000-0000-0000-000000000000`
-* **Connect by user name and password**: You can enter the user name and password on the command-line. This is not secure (any user can see your password using "ps" or similar), but it may be appropriate for firewalled environments where user identification is mostly for organization and not for security. Provide a host, a port (optional), a user name and password like this: `--omero-credentials host=demo.openmicroscopy.org,port=4064,user=jdoe,password=12345`
-* **Connect by ice.config**: The OMERO client supports connection using a configuration file. Here is a link to an example configuration file: https://github.com/Sophrinix/CellAnimation/blob/2b8dbd6a9f16eda10da656a1ec061a8bd2b963c8/OmeroCode/demo/ice.config . File permissions can be set on the config file to make it accessible only by the user to provide reasonable security. To connect by ice.config, provide the name of the file like this: `--omero-credentials config-file=~/ice.config`
+* **<a name="id">Connect by session ID</a>**: The OMERO team will be integrating CellProfiler with OMERO, launching CellProfiler with a session ID formulated by the server. Generally, the session ID is only accessible programatically - you need to write a script to get it. To connect by session ID, provide the host, port and session ID like this: `--omero-credentials host=demo.openmicroscopy.org,port=4064,session-id=00000000-0000-0000-000000000000`
+* **<a name="user">Connect by user name and password</a>**: You can enter the user name and password on the command-line. This is not secure (any user can see your password using "ps" or similar), but it may be appropriate for firewalled environments where user identification is mostly for organization and not for security. Provide a host, a port (optional), a user name and password like this: `--omero-credentials host=demo.openmicroscopy.org,port=4064,user=jdoe,password=12345`
+* **<a name="ice">Connect by ice.config<a/>**: The OMERO client supports connection using a configuration file. Here is a link to an example configuration file: https://github.com/Sophrinix/CellAnimation/blob/2b8dbd6a9f16eda10da656a1ec061a8bd2b963c8/OmeroCode/demo/ice.config . File permissions can be set on the config file to make it accessible only by the user to provide reasonable security. To connect by ice.config, provide the name of the file like this: `--omero-credentials config-file=~/ice.config`
 
 ## <a name="URL">Using OMERO URLs with the Input modules</a>
 The **Images** module has a file list panel of all of the image files in a project. This file list supports URLs including OMERO urls. You can drag URLs from a text document and drop them into the file list. The URLs do not end with image file extensions (like .TIF), so you need to change the "Filter images?" setting to "No filtering" to allow the OMERO urls to be processed further. You should be able to view the image by double-clicking on it and you should be able to extract plate, well, site and channel name metadata from each image using the "Extract from image file headers" method in the **Metadata** module (press the "Update Metadata" button after selecting the "Extract from image file headers" method).
