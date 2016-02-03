@@ -5,7 +5,20 @@ Overview
 -   This page contains brief release notes; detailed descriptions of improvements and bug fixes are [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]].
 -   We keep a listing of [unimplemented modules/data tools vs. CellProfiler 1.0](http://cellprofiler.org/forum/viewtopic.php?f=14&t=806&p=3221)
 
-Version 2.1.1 (rev 6c2d896) released on 2014-07-25
+#Table of Contents
+1. [Version 2.1.1 (rev 6c2d896) released on 2014-07-25](#2.1.1)
+2. [Version 2.1.0 (rev 0c7fb94) released on 2014-01-24](#2.1.0)
+  * [Version 11710 released on 2012-02-27](#11710)
+  * [Version 10977 released on 2011-03-03](#10977)
+  * [Version 10415 released on 2010-08-20](#10415)
+  * [Version 10211 released on 2010-07-16](#10211)
+  * [Version 9978 (beta) released on 2010-05-20](#9978)
+  * [Version 9777 (beta) released on 2010-04-12](#9777)
+  * [Version 9722 (beta) and 9764 (beta)](#9764)
+3. [CellProfiler 2.0  April, 2010](#2.0)
+  * [Version 9336 released on 2010-02-22](#9336)
+
+<a name="2.1.1">Version 2.1.1 (rev 6c2d896) released on 2014-07-25</a>
 ==================================================
 
 CellProfiler 2.1.1 is a scheduled patch release whose primary purpose is to address any issues in 2.1.0. Significant improvements:
@@ -17,7 +30,7 @@ CellProfiler 2.1.1 is a scheduled patch release whose primary purpose is to addr
 
 We have fixed a bug in the “fill holes” algorithm which will likely result in slightly different (and we feel, better) segmentations for IdentifyPrimaryObjects and IdentifySecondaryObjects modules with the “fill holes” option enabled. This will not affect most assays, but you may want to confirm this and continue to use 2.1.0 if reproducibility is a concern.
 
-Version 2.1.0 (rev 0c7fb94) released on 2014-01-24
+<a name="2.1.0">Version 2.1.0 (rev 0c7fb94) released on 2014-01-24</a>
 ==================================================
 
 The CellProfiler 2.1.0 release enhances CellProfiler in eight general areas:
@@ -62,7 +75,7 @@ The following feature names have changed:
 
 -   Haralick texture features - The Haralick texture features can now be measured using horizontal, vertical, diagonal and anti-diagonal displacements. The feature names have been given an additional “scale” suffix to indicate these four directions. The features measure along the same displacement as CellProfiler 2.0 by default.
 
-Version 11710 released on 2012-02-27
+<a name="11710">Version 11710 released on 2012-02-27</a>
 ====================================
 
 This release updates CellProfiler to include the features and code base as detailed in two upcoming papers. It is a patch release and does not include most of the improvements from the development version. The details are [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]]:
@@ -73,7 +86,7 @@ Highlights:
 -   We have added many new measurements to MeasureImageQuality. These can be used to diagnose image artifacts such as inappropriate focus. MeasureImageQuality will be described in an upcoming paper.
 -   We have incorporated a number of fixes to the worm toolbox which will be described in an upcoming paper.
 
-Version 10977 released on 2011-03-03
+<a name="10977">Version 10977 released on 2011-03-03</a>
 ====================================
 
 We have released a new version of CellProfiler. This release includes numerous small improvements and bug fixes (details [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]]).
@@ -88,7 +101,7 @@ Highlights:
 -   Thumbnails saved to database - ExportToDatabase can save thumbnails of images in either MySQL or SQLite databases. These are .png images which can be accessed by CellProfiler Analyst.
 -   More help / improved help
 
-Version 10415 released on 2010-08-20
+<a name="10415">Version 10415 released on 2010-08-20</a>
 ====================================
 
 A new version of CellProfiler has been released. The new version provides better image handling (stability, transparancy, multi-channel TIFFs, grouping of movie frames, and loading by order). A new module for unmixing colors can be useful for histologically stained images. Granularity measurements can now be made for each object. It is now possible to call ImageJ on both Windows and Mac. There is a new metadata editor. Finally, a new splines background calculation has been added to CorrectIllumination\_Calculate.
@@ -105,7 +118,7 @@ Details:
 -   Plugins support: Write your own module for CellProfiler
 -   Many bug fixes (see [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]]).
 
-Version 10211 released on 2010-07-16
+<a name="10211">Version 10211 released on 2010-07-16</a>
 ====================================
 
 -   Memory leaks in UI dialogs fixed (particularly EditObjectsManually).
@@ -114,13 +127,13 @@ Version 10211 released on 2010-07-16
 
 Thank you to everyone that sent us feedback and bug reports!
 
-Version 9978 (beta) released on 2010-05-20
+<a name="9978">Version 9978 (beta) released on 2010-05-20</a>
 ==========================================
 
 -   Many bug fixes (see [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]]).
 -   Very preliminary support for ImageJ plugins (currently Windows only)
 
-Version 9777 (beta) released on 2010-04-12
+<a name="9777">Version 9777 (beta) released on 2010-04-12</a>
 ==========================================
 
 -   Build for 64-bit Windows system now available.
@@ -129,7 +142,7 @@ Version 9777 (beta) released on 2010-04-12
 -   Fix crash on Snow Leopard when "Analyze Images" button is pushed.
 -   Bundle JRE on windows to avoid install problems.
 
-Version 9722 (beta) and 9764 (beta)
+<a name="9764">Version 9722 (beta) and 9764 (beta)</a>
 ===================================
 
 -   Orientation screen on startup
@@ -138,10 +151,10 @@ Version 9722 (beta) and 9764 (beta)
 -   Many new features: See [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]])
 -   Limitations: The 32-bit Windows release may run out of memory when run on large images, pipelines that use many images simultaneously or pipelines that open many module display windows. We've taken steps to plug memory leaks and reduce the amount of memory that module display windows take up. However, if memory issues still occur, Windows users should use the ConserveMemory module to delete intermediate images, should only keep the windows that they need open and should consider resizing very large images before processing with their pipeline. Alternately, users with 64-bit machines may use our new 64-bit beta Windows release (r9777) which will help with some of the memory issues.
 
-Version 9717 released on 2010-04-02
+<a name="9717">Version 9717 released on 2010-04-02</a>
 ===================================
 
-Version 9336 released on 2010-02-22
+<a name="9336">Version 9336 released on 2010-02-22</a>
 ===================================
 
 -   Goals
@@ -157,7 +170,7 @@ Version 9336 released on 2010-02-22
     -   SVN: [<https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler>](https://svn.broadinstitute.org/CellProfiler/trunk/CellProfiler)
     -   Development mailing list: Send mail with "help" in subject to cellprofiler-dev-request@broadinsitute.org
 
-CellProfiler 2.0  April, 2010
+<a name="2.0">CellProfiler 2.0  April, 2010</a>
 ===================================
 
 A number of new features were incorporated into the Python version of CellProfiler (as of its release, April 2010).
