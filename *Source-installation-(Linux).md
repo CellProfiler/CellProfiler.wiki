@@ -1,7 +1,7 @@
 Install Compiled Linux CP for CentOS, using yum
 -----------------------------------------------
 
-Note: Unless you really need the Developer's Version of CellProfiler, the easiest way to get Linux CP running (on CentOS at least) is the compiled version. Instructions are here: <http://cellprofiler.org/linux.shtml>
+Note: Unless you really need the Developer's Version of CellProfiler, the easiest way to get Linux CP running (on CentOS at least) is the compiled version. Instructions are here: <http://cellprofiler.org/linux.html>
 
 Ubuntu 14
 ---------
