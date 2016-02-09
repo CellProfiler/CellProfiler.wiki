@@ -1,7 +1,7 @@
 Overview
 --------
 
-This page contains a very detailed list of bugs fixed in each version. For brief overviews of each release, see the [CellProfiler release notes](CellProfiler_release_notes "wikilink").
+This page contains a very detailed list of bugs fixed in each version. For brief overviews of each release, see the [CellProfiler release notes](CellProfiler-release-notes).
 
 # Table of Contents
 1. [Changes in version 2.1.1](#2.1.1)
