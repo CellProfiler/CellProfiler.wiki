@@ -14,7 +14,7 @@ To use CellProfiler output (MySQL database) in Knime
 
 *Note: This has only been tested with Mac OS X*
 
-1.  Download and install [Knime Desktop](http://knime.org/download-desktop)
+1.  Download and install [Knime Desktop](https://www.knime.org/downloads/overview)
 2.  Download the [MySQL driver](http://www.mysql.com/downloads/connector/j/) and unzip it somewhere on your local machine. Note: it's easiest if you choose the 'Platform-independent zip file download, even if on Windows
 3.  Launch Knime
     1.  In Knime -&gt; Preferences, open the settings for Knime-&gt;Database Driver
