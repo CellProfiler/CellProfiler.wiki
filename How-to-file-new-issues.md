@@ -1,4 +1,4 @@
-Most users should use the [CellProfiler forum](http://cellprofiler.org/forum/) to ask for help and report 
+Most users should use the [CellProfiler forum](http://forum.cellprofiler.org) to ask for help and report 
 issues. We monitor the forum and may be able to help you find a workaround 
 for the problem. If you have discovered a new bug, we will take care of 
 filing a bug report on your behalf and include all necessary technical 
