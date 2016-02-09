@@ -164,7 +164,7 @@ Thank you to everyone that sent us feedback and bug reports!
 -   Known Bugs
     -   <s>Version 9336: Mac build doesn't work on PPC.</s>
 -   Downloads
-    -   Mac [CellProfiler\_2.0\_9336\_alpha.dmg](http://cellprofiler.org/linked_files/Distributions/9336/http://cellprofiler.org/previousReleases.html)
+    -   Mac [CellProfiler\_2.0\_9336\_alpha.dmg](9336)
     -   Windows: [CellProfilerSetup\_2.0\_9336\_alpha.exe](http://cellprofiler.org/previousReleases.html)</del>
     -   Linux: run from source (see wiki for requirements).
 -   Developer info:
