@@ -186,7 +186,7 @@ The following methods are called during the course of a run:
 
 ##### <a name="display">Display during execution</a>
 
-CellProfiler uses the [matplotlib](http://matplotlib.sourceforge.net/) library for display. Matplotlib has plotting graphics patterned after those in the MATLAB language. You have three display choices in your module:
+CellProfiler uses the [matplotlib](http://matplotlib.org/) library for display. Matplotlib has plotting graphics patterned after those in the MATLAB language. You have three display choices in your module:
 
 -   No display: Your module doesn't have a display window and produces no feedback.
 -   Interactive display: Your module has an interactive user interface which lets the user provide input during the course of a run. [IdentifyObjectsManually](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/identifyobjectsmanually.py) is an example of this sort of module.
