@@ -6,7 +6,7 @@ Note: Unless you really need the Developer's Version of CellProfiler, the easies
 Ubuntu 14
 ---------
 
-As detailed here (http://cellprofiler.org/forum/viewtopic.php?f=14&t=3797\#p12106), this has worked for Ubuntu 14: \`\`\`
+As detailed here (http://forum.cellprofiler.org/t/crash-on-running-after-install--cpmorphology/2168/5), this has worked for Ubuntu 14: \`\`\`
 
 ` apt-get install -y git python-h5py python-zmq python-matplotlib cython openjdk-7-jdk python-wxgtk2.8 python-scipy python-mysqldb python-vigra`
 `  export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64`
@@ -144,4 +144,3 @@ The supplied Makefile for CP2 prerequisites tries to check for many known error 
 -   For wxWidgets (the GUI toolkit), a GTK installation is highly preferred over the native X11 toolkit. Without GTK, wxWidgets will look very bad and might have limited functionality. If the Unix you are compiling on does not provide GTK, you can compile it from the supplied Makefile using "make gtk". This, again, requires several X11 development packages to be available - but is out of the scope of this document (sorry).
 -   CellProfiler 2 has an excellent Java bridge. To make this Java bridge available, a recent Java is required (openJDK6 or Sun JDK6 both seem to work). It is recommended to set the JAVA\_HOME variable, in order for python to select the correct (newest) java. Also, add JAVA\_HOME to your PATH and LD\_LIBRARY\_PATH variable.
 -   Java is not downloaded or installed automatically. Please download and unpack it yourself, and adjust your JAVA\_HOME variable accordingly.
-
