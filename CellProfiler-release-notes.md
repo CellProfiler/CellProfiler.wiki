@@ -3,7 +3,7 @@ Overview
 
 -   Current release: [CellProfiler 2.1.1](http://cellprofiler.org/download.html)
 -   This page contains brief release notes; detailed descriptions of improvements and bug fixes are [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]].
--   We keep a listing of [unimplemented modules/data tools vs. CellProfiler 1.0](http://cellprofiler.org/forum/viewtopic.php?f=14&t=806&p=3221)
+-   We keep a listing of [unimplemented modules/data tools vs. CellProfiler 1.0](http://forum.cellprofiler.org/t/cellprofiler-2-0-faq/664/2)
 
 #Table of Contents
 1. [Version 2.1.1 (rev 6c2d896) released on 2014-07-25](#2.1.1)
