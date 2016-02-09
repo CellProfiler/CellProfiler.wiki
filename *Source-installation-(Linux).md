@@ -20,7 +20,7 @@ As detailed here (http://forum.cellprofiler.org/t/crash-on-running-after-install
 CellProfiler 2.0 for Batch processing
 -------------------------------------
 
-There is a discussion in the forum about [using CP2.0 for batch processing](http://cellprofiler.org/forum/viewtopic.php?f=18&t=951), from where much of the following section originates. A similar approach using pip/virtualenv is probably the easiest way to get many of the required python libraries.
+There is a discussion in the forum about [using CP2.0 for batch processing](http://forum.cellprofiler.org/t/cell-profiler-on-cluster-batch-processing-problems/1914), from where much of the following section originates. A similar approach using pip/virtualenv is probably the easiest way to get many of the required python libraries.
 
 Note that with CellProfiler 2, there is no need for a separate CPCluster anymore. See the command line options for CellProfiler.py to invoke it in (headless) batch mode for cluster operation.
 
@@ -69,7 +69,7 @@ CellProfiler 2.0 requires that you install the following:
 2.  [WxPython](http://www.wxpython.org/): A wrapper for the cross-platform GUI API wxWidgets (which is written in C++) for Python
 3.  [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 4.  [Cython](http://cython.org/): Generates C extensions to Python.
-5.  [MySQLdb](http://sourceforge.net/projects/mysql-python/): A Python interface to MySQL
+5.  [MySQLdb](http://mysql-python.sourceforge.net/MySQLdb.html): A Python interface to MySQL
 6.  [NumPy](http://www.numpy.org/): A Python extension which provides convenient and fast N-dimensional array manipulation. **Important note:** You will need to download the NumPy MKL version of the package for compatibility with Scipy.
 7.  [SciPy](http://www.scipy.org/): A library of algorithms and mathematical tools for Python; depends on Numpy.
 8.  [ZMQ](http://zeromq.github.io/pyzmq/) Inter-process communication for multiprocessing mode.
