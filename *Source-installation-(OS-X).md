@@ -69,3 +69,6 @@ Apple bundles an outdated version of [six](https://pypi.python.org/pypi/six). Fi
 ```sh
 $ sudo rm -fr /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/six.*
 ```
+
+#### If you get 'brew' errors, this may help:
+http://apple.stackexchange.com/questions/153790/how-to-fix-brew-after-osx-upgrade-to-yosemite
