@@ -79,3 +79,21 @@ If you get this when running the "sudo -H pip install --upgrade ...":
 xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance
 ```
 Try solution here: http://stackoverflow.com/questions/17980759/xcode-select-active-developer-directory-error
+
+#### pyobjc error
+If you get 
+```
+Command "python setup.py egg_info" failed with error code -9 in /private/tmp/pip-build-7EAnkB/pyobjc-framework-AddressBook
+```
+Upon running 
+```
+sudo -H pip install --upgrade pyobjc
+``` 
+then try installing pyobj-core first with 
+```
+sudo -H pip install --upgrade pyobjc-core
+```
+followed by 
+```
+sudo -H pip install --upgrade pyobjc
+```
