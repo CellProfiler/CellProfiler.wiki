@@ -70,6 +70,14 @@ Apple bundles an outdated version of [six](https://pypi.python.org/pypi/six). Fi
 $ sudo rm -fr /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/six.*
 ```
 
+#### Errors on installing multiple packages simultaneously
+Try installing them sequentially!
+e.g.
+```
+sudo -H pip install --upgrade cython
+sudo -H pip install --upgrade matplotlib
+...
+```
 #### If you get 'brew' errors, this may help:
 http://apple.stackexchange.com/questions/153790/how-to-fix-brew-after-osx-upgrade-to-yosemite
 
