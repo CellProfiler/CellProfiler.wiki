@@ -72,3 +72,10 @@ $ sudo rm -fr /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/li
 
 #### If you get 'brew' errors, this may help:
 http://apple.stackexchange.com/questions/153790/how-to-fix-brew-after-osx-upgrade-to-yosemite
+
+#### XCode issue
+If you get this when running the "sudo -H pip install --upgrade ...":
+```
+xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance
+```
+Try solution here: http://stackoverflow.com/questions/17980759/xcode-select-active-developer-directory-error
