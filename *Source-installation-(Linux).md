@@ -46,14 +46,14 @@ More options are available and are documented within the header of the makefile 
 After installation, you will want to export the paths to CellProfiler, its library dependencies, and to Java in your environment. For an installation `PREFIX="${HOME}/usr/cp2"`, the following should be entered into your shells startup scripts (i.e. into `$HOME/.bashrc`):
 
 ```
-# python and other CP2 prerequisites`
-export PATH="$HOME/usr/cp2/bin:${PATH}"`
-export LD_LIBRARY_PATH="$HOME/usr/cp2/lib:$HOME/usr/cp2/lib/mysql:$HOME/usr/cp2/lib64:${LD_LIBRARY_PATH}"`
+# python and other CP2 prerequisites
+export PATH="$HOME/usr/cp2/bin:${PATH}"
+export LD_LIBRARY_PATH="$HOME/usr/cp2/lib:$HOME/usr/cp2/lib/mysql:$HOME/usr/cp2/lib64:${LD_LIBRARY_PATH}"
 
-# OpenJDK 1.6 for 64bit (this will depend on your Java installation!)`
-export JAVA_HOME="/usr/lib/jvm/java-6-openjdk"`
-export PATH="$JAVA_HOME/bin:${PATH}"`
-export LD_LIBRARY_PATH="${JAVA_HOME}/jre/lib/amd64:${JAVA_HOME}/jre/lib/amd64/server:${LD_LIBRARY_PATH}"`
+# OpenJDK 1.6 for 64bit (this will depend on your Java installation!)
+export JAVA_HOME="/usr/lib/jvm/java-6-openjdk"
+export PATH="$JAVA_HOME/bin:${PATH}"
+export LD_LIBRARY_PATH="${JAVA_HOME}/jre/lib/amd64:${JAVA_HOME}/jre/lib/amd64/server:${LD_LIBRARY_PATH}"
 ```
 
 You can then start CellProfiler by invoking python in the PREFIX directory:
