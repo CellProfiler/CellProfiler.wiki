@@ -1,3 +1,7 @@
+EDIT: Please give the Ubuntu version this is supposed to work on.
+
+I just confirmed that this does NOT work on a clean install of Ubuntu 14.04 LTS, which only provides older versions of some of the packages and fails later due to an outdated cython version (requires >=0.21, put Ubuntu 14.04 provides 0.20.1post0). So this must be for some newer Ubuntu version.
+
 ```
 $ sudo apt-get update
 $ sudo apt-get install --yes  \
