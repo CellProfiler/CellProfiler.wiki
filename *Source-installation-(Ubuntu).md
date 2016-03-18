@@ -1,6 +1,8 @@
-EDIT: Please give the Ubuntu version this is supposed to work on.
+This procedure has been confirmed to work on a clean install of Ubuntu 15.10. I had to install some additional packages on the clean system though to make it work:
 
-I just confirmed that this does NOT work on a clean install of Ubuntu 14.04 LTS, which only provides older versions of some of the packages and fails later due to an outdated cython version (requires >=0.21, put Ubuntu 14.04 provides 0.20.1post0). So this must be for some newer Ubuntu version. (I think the command given below also lacks libhdf5-dev and python-pip, though the latter is most likely installed on many systems.)
+apt-get install libmysqlclient-dev python-pip libhdf5-dev
+
+I also confirmed that this does NOT work on a clean install of Ubuntu 14.04 LTS, which only provides older versions of some of the packages and fails during compilation due to an outdated cython version (requires >=0.21, put Ubuntu 14.04 provides 0.20.1post0).
 
 ```
 $ sudo apt-get update
