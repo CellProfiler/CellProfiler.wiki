@@ -4,7 +4,7 @@ Note: Unless you really need the Developer's Version of CellProfiler, the easies
 
 
 # Ubuntu 14.04 LTS
-### As of ~2016-02-20 please see these instructions for Ubuntu: https://github.com/CellProfiler/CellProfiler/wiki/*Source-installation-(Ubuntu)
+### As of ~2016-02-20 please see these instructions for Ubuntu: https://github.com/CellProfiler/CellProfiler/wiki/*Source-installation-(Ubuntu-15.10)
 
 ### Older Ubuntu instructions
 As detailed in [this forum thread from July 2014](http://forum.cellprofiler.org/t/crash-on-running-after-install--cpmorphology/2168/5), this has worked for Ubuntu 14.04 LTS:
