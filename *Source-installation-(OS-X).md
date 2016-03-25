@@ -36,6 +36,11 @@ $ git clone https://github.com/CellProfiler/CellProfiler.git $HOME/CellProfiler
 $ pip install --editable $HOME/CellProfiler --user
 ```
 
+If you already have it installed, and want to go a git pull, be sure to clean your directory after pulling
+```
+git clean -d -f -x
+```
+
 ## Usage
 
 ### Run CellProfiler
