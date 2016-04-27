@@ -18,3 +18,9 @@ $ sudo -i
 # pip install prokaryote
 # pip install javabridge
 ```
+
+You can then run CP, which has been installed in /opt/CellProfiler. The recommended way to do this is:
+```
+cd /opt/CellProfiler
+python CellProfiler.py
+```
