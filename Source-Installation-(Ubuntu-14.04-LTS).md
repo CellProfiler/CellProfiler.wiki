@@ -17,9 +17,10 @@ $ sudo -i
 # pip uninstall prokaryote
 # pip install prokaryote
 # pip install javabridge
+exit
 ```
 
-You can then run CP, which has been installed in /opt/CellProfiler. The recommended way to do this is:
+You can then run CP, which has been installed in /opt/CellProfiler, as a normal user. The recommended way to do this is:
 ```
 cd /opt/CellProfiler
 python CellProfiler.py
