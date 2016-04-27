@@ -1,0 +1,13 @@
+$ sudo -i 
+# apt-get install cython git openjdk-7-jdk python-h5py python-matplotlib python-mysqldb python-scipy python-vigra python-wxgtk2.8 python-zmq 
+# apt-get install libmysqlclient-dev python-pip libhdf5-dev
+# pip install --upgrade cython
+# pip install dask
+# pip install --upgrade six
+# git clone https://github.com/CellProfiler/CellProfiler.git /opt/CellProfiler
+# cd /opt/CellProfiler/
+# python setup.py install
+# pip install --editable .
+# pip uninstall prokaryote
+# pip install prokaryote
+# pip install javabridge
