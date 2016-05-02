@@ -1,9 +1,16 @@
-
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
 This wiki orients developers to CellProfiler-related resources, the structure of CellProfiler’s code, the details of how modules function, the proper use of settings and their display in the user interface, and how image and object measurements are processed and stored.
 
 Release versions (including past versions) are available at [www.cellprofiler.org](http://www.cellprofiler.org).
 
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+# Table of Contents
+1. [Source code](#source)
+2. [Trunk Builds](#trunk)
+3. [Mailing Lists](#mail)
+4. [Release notes](#release)
+5. [Bugs and Feature Requests](#bug)
+6. [Roadmap](#road)
+7. [In a LIMS/cluster environment](#LIMS)
 
 Developer resources
 -------------------
