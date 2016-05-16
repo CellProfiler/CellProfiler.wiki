@@ -5,12 +5,12 @@ Release versions (including past versions) are available at [www.cellprofiler.or
 
 # Table of Contents
 1. [Source code](#source)
-2. [Trunk Builds](#trunk)
-3. [Mailing Lists](#mail)
-4. [Release notes](#release)
-5. [Bugs and Feature Requests](#bug)
-6. [Roadmap](#road)
-7. [In a LIMS/cluster environment](#LIMS)
+1. [Trunk Builds](#trunk)
+1. [Mailing Lists](#mail)
+1. [Release notes](#release)
+1. [Bugs and Feature Requests](#bug)
+1. [Roadmap](#road)
+1. [In a LIMS/cluster environment](#LIMS)
 
 Developer resources
 -------------------
