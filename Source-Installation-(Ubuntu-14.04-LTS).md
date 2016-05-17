@@ -1,6 +1,13 @@
-This uses the latest CP version from GIT.
-
 This procedure has been confirmed to work on a clean install of Ubuntu LTS 14.04.
+
+The commands given here use the latest development CP version from GIT.
+
+### Installing a different version
+WARNING: Depending on the version, this may need other dependencies, so you may need to do additional steps which are not listed in the commands below.
+
+To install the stable version or some specific release of CP instead, first select the one you want from the 'Branch' menu on the CP GitHub page at https://github.com/CellProfiler/CellProfiler. This will give you a URI pointing to the source for that CP version. In the git clone command below, replace the default checkout URI (https://github.com/CellProfiler/CellProfiler.git) with the URI of the version you want. 
+
+
 
 
 ```
@@ -21,8 +28,12 @@ $ sudo -i
 $
 ```
 
+### Running CP
 You can then run CP, which has been installed in /opt/CellProfiler, as a normal user. The recommended way to do this is:
 ```
 $ cd /opt/CellProfiler
 $ python CellProfiler.py
 ```
+
+### Uninstalling 
+Just delete the CP directory, which is at /opt/CellProfiler after following the commands. To uninstall the other packages, see the manual of your Linux distribution.
