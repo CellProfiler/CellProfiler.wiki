@@ -20,7 +20,7 @@ $ sudo -i
 $
 ```
 
-On Ubuntu Server 14.04 LTS:
+On Ubuntu Server 14.04 LTS (AWS):
 ```
 sudo apt update
 sudo apt upgrade
