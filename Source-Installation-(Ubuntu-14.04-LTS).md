@@ -20,6 +20,24 @@ $ sudo -i
 $
 ```
 
+On Ubuntu Server 14.04 LTS:
+```
+sudo apt update
+sudo apt upgrade
+
+sudo apt-get install --yes git python-h5py python-matplotlib python-mysqldb python-scipy python-vigra default-jdk libmysqlclient-dev python-pip libhdf5-dev python-zmq python-lxml python-pandas python-scipy python-sklearn python-wxgtk2.8 unzip
+
+sudo apt-get autoremove
+sudo -H pip install --upgrade cython
+sudo -H pip install --upgrade scikit-image
+
+git clone https://github.com/CellProfiler/CellProfiler.git
+cd CellProfiler/
+git checkout stable
+sudo pip install -e .
+
+```
+
 ### Running CP
 You can then run CP, which has been installed in /opt/CellProfiler, as a normal user. The recommended way to do this is:
 ```
