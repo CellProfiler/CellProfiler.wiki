@@ -1,6 +1,5 @@
-# CentOS 6: Install Precompiled CellProfiler using yum
-Note: Unless you need the Developer's Version of CellProfiler, the easiest way to get Linux CP running on CentOS 6 is the compiled version. Instructions are here: <http://cellprofiler.org/linux.html>
-
+# CentOS 6
+Unless you need the Developer's Version of CellProfiler, the easiest way to get CellProfiler running on CentOS 6 is to install the compiled version with yum. Instructions can be found here: <http://cellprofiler.org/linux.html>
 
 # Ubuntu 15.10 LTS
 https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Ubuntu-15.10)
@@ -8,7 +7,7 @@ https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Ubuntu-15
 # Ubuntu 14.04 LTS
 https://github.com/CellProfiler/CellProfiler/wiki/Source-Installation-(Ubuntu-14.04-LTS)
 
-### Older Ubuntu instructions
+# Older Ubuntu
 As detailed in [this forum thread from July 2014](http://forum.cellprofiler.org/t/crash-on-running-after-install--cpmorphology/2168/5), this has worked for Ubuntu 14.04 LTS:
 
 ```
