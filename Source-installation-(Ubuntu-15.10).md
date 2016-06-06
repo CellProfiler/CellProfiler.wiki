@@ -1,5 +1,3 @@
-This uses the latest CP version from GIT.
-
 This procedure has been confirmed to work on a clean install of Ubuntu 15.10. First install system prerequisites for CellProfiler with apt. You will have to confirm the list of installed packages:
 
 ```
@@ -35,10 +33,24 @@ or to use version 2.2.0, use:
 $ git checkout tags/2.2.0
 ```
 
-Finally when you have checked out the version you want, start the compile and install of python dependencies with:
+Finally when you have checked out the version you want, you are ready to start the compile / install of python dependencies. This will install python packages and a CellProfiler start script to sub-directories of /usr/local/. To avoid installing with sudo, the easiest solution is to temporarily allow write access to the required install directories using:
 ```
-$ sudo python setup.py install
-$ sudo pip install --editable .
+sudo chmod -R o+w \
+    /usr/local/lib/python2.7/dist-packages \
+    /usr/local/bin
+```
+
+Then start the compile:
+```
+$ python setup.py install
+$ pip install --editable .
+```
+
+Finally revoke the write permissions on the /usr/local sub-directories again:
+```
+sudo chmod -R o-w \
+    /usr/local/lib/python2.7/dist-packages \
+    /usr/local/bin
 ```
 
 You can then run CP, which has been installed in /opt/CellProfiler, as a normal user. The recommended way to do this is:
