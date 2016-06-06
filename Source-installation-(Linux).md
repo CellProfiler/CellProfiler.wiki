@@ -3,8 +3,11 @@
 Note: Unless you really need the Developer's Version of CellProfiler, the easiest way to get Linux CP running (on CentOS at least) is the compiled version. Instructions are here: <http://cellprofiler.org/linux.html>
 
 
+# Ubuntu 15.10 LTS
+https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Ubuntu-15.10)
+
 # Ubuntu 14.04 LTS
-### As of ~2016-02-20 please see these instructions for Ubuntu: https://github.com/CellProfiler/CellProfiler/wiki/*Source-installation-(Ubuntu-15.10)
+https://github.com/CellProfiler/CellProfiler/wiki/Source-Installation-(Ubuntu-14.04-LTS)
 
 ### Older Ubuntu instructions
 As detailed in [this forum thread from July 2014](http://forum.cellprofiler.org/t/crash-on-running-after-install--cpmorphology/2168/5), this has worked for Ubuntu 14.04 LTS:
@@ -20,7 +23,7 @@ git checkout 2.1.1
 python CellProfiler.py
 ```
 
-# CellProfiler 2.0 for Batch processing
+# CellProfiler 2 for Batch processing
 
 There is a discussion in the forum about [using CP2.0 for batch processing](http://forum.cellprofiler.org/t/cell-profiler-on-cluster-batch-processing-problems/1914), from where much of the following section originates. A similar approach using pip/virtualenv is probably the easiest way to get many of the required python libraries.
 
@@ -73,7 +76,7 @@ python CellProfiler.py --do-not-build --do-not-fetch
 Option 2: Install all the individual libraries and dependencies
 ---------------------------------------------------------------
 
-CellProfiler 2.0 requires that you install the following:
+CellProfiler 2 requires that you install the following:
 
 1.  [MatplotLib](http://matplotlib.sourceforge.net/): A Python plotting library for Numpy.
 2.  [WxPython](http://www.wxpython.org/): A wrapper for the cross-platform GUI API wxWidgets (which is written in C++) for Python
