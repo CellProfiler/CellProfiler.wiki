@@ -7,7 +7,10 @@ $ sudo apt-get install \
     git                \
     libmysqlclient-dev \
     libhdf5-dev        \
+    libxml2-dev        \
+    libxslt1-dev       \
     openjdk-8-jdk      \
+    python-dev         \
     python-pip         \
     python-h5py        \
     python-matplotlib  \
