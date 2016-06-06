@@ -1,6 +1,5 @@
-# CentOS: Install Precompiled CellProfiler using yum
-
-Note: Unless you really need the Developer's Version of CellProfiler, the easiest way to get Linux CP running (on CentOS at least) is the compiled version. Instructions are here: <http://cellprofiler.org/linux.html>
+# CentOS 6: Install Precompiled CellProfiler using yum
+Note: Unless you need the Developer's Version of CellProfiler, the easiest way to get Linux CP running on CentOS 6 is the compiled version. Instructions are here: <http://cellprofiler.org/linux.html>
 
 
 # Ubuntu 15.10 LTS
@@ -13,7 +12,7 @@ https://github.com/CellProfiler/CellProfiler/wiki/Source-Installation-(Ubuntu-14
 As detailed in [this forum thread from July 2014](http://forum.cellprofiler.org/t/crash-on-running-after-install--cpmorphology/2168/5), this has worked for Ubuntu 14.04 LTS:
 
 ```
-apt-get install -y git python-h5py python-zmq python-matplotlib cython \
+apt-get install git python-h5py python-zmq python-matplotlib cython \
     openjdk-7-jdk python-wxgtk2.8 python-scipy python-mysqldb python-vigra
 export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64
 export LD_LIBRARY_PATH=$JAVA_HOME/jre/lib/amd64/server:$JAVA_HOME:$JAVA_HOME/include:$LD_LIBRARY_PATH
@@ -29,7 +28,7 @@ There is a discussion in the forum about [using CP2.0 for batch processing](http
 
 Note that with CellProfiler 2, there is no need for a separate CPCluster anymore. See the command line options for CellProfiler.py to invoke it in (headless) batch mode for cluster operation.
 
-Option 1: Using the makefile
+Option 1: Using the Makefile
 ----------------------------
 
 These instructions will compile and install CellProfiler into a specific directory. If you are looking for an installation on your Linux desktop computer, you might prefer the instructions in the next section.
@@ -116,7 +115,7 @@ This is one user's log of getting CP running on Ubuntu 9.10 (note that much of s
     `echo "JAVA_HOME=/usr/lib/jvm/java-6-sun" | sudo tee -a /etc/environment`
 
 1. Configure shared library loading:
-    `echo "export LD_LIBRARY_PATH=/usr/lib/jvm/java-6-sun/jre/lib/amd64/server" | sudo tee -a /etc/bash.bashrc`
+    `echo 'export LD_LIBRARY_PATH=/usr/lib/jvm/java-6-sun/jre/lib/amd64/server:${LD_LIBRARY_PATH}' | sudo tee -a /etc/bash.bashrc`
 
 1. Install Cython, numpy, scipy, setuptools, numeric, matplotlib, wxgtk, decorator, mysql, nose, zmq, h5py and development libraries for Python
     `sudo aptitude install cython python-numpy python-scipy python-setuptools python-numeric python-matplotlib python-wxgtk2.8 python-decorator python-mysqldb python-nose python-dev python-h5py hdf5-helpers libhdf5-dev libjpeg8-dev libpgm-5.1-0 libzmq1 python-zmq`
