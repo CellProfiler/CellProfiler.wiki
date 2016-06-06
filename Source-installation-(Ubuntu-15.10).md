@@ -53,8 +53,21 @@ sudo chmod -R o-w \
     /usr/local/bin
 ```
 
-You can then run CP, which has been installed in /opt/CellProfiler, as a normal user. The recommended way to do this is:
+You can then run CP, which has been installed in /opt/CellProfiler, as a normal user. Since version 2.2.0, you can use the installed shell script `cellprofiler` from /usr/local/bin:
+```
+$ cellprofiler
+```
+
+Older versions used to start via python manually:
 ```
 $ cd /opt/CellProfiler
 $ python CellProfiler.py
+```
+
+### Issues and Workarounds
+
+There is an issue in 2.2.0 that breaks the java bindings in prokaryote. To work around the issue, its sufficient to re-install prokaryote from the CellProfiler source directory:
+```
+pip uninstall prokaryote
+pip install prokaryote
 ```
