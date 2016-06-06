@@ -3,8 +3,8 @@
 [[Home]]
 
 ### Project overview
-- [[Project-history]]
-- [[CellProfiler-roadmap]]
+- [[Project history|Project-history]]
+- [[Roadmap|CellProfiler-roadmap]]
 
 ### CellProfiler release notes
 - [[Short notes|CellProfiler-release-notes]]
@@ -18,13 +18,13 @@
 - [[Ubuntu-15.10|Source-installation-(Ubuntu-15.10)]]
 
 ### Interfacing 
-- [[Interfacing-with-other-software]]
-- [[ImageJ-2.0-scripting]]
-- [[OMERO:-Accessing-images-from-CellProfiler]]
-- [[Adapting-CellProfiler-to-a-LIMS-environment]]
+- [[Interfacing with other software|Interfacing-with-other-software]]
+- [[ImageJ-2.0 scripting|ImageJ-2.0-scripting]]
+- [[OMERO: Accessing images from CellProfiler|OMERO:-Accessing-images-from-CellProfiler]]
+- [[Adapting CellProfiler to a LIMS environment]]
 
 ### Contributing and filing issues
 - [[Contributing]]
-- [[Module-structure-and-data-storage-retrieval]]
-- [[How-to-file-new-issues]]
+- [[Module structure and data storage retrieval]]
+- [[How to file new issues]]
 
