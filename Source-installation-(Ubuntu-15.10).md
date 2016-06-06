@@ -2,6 +2,7 @@ This procedure has been confirmed to work on a clean install of Ubuntu 15.10. Fi
 
 ```
 $ sudo apt-get update
+$ sudo apt-get upgrade
 $ sudo apt-get install \
     cython             \
     git                \
@@ -73,4 +74,13 @@ There is an issue in 2.2.0 that breaks the java bindings in prokaryote. To work 
 ```
 pip uninstall prokaryote
 pip install prokaryote
+```
+
+### Uninstalling CellProfiler and dependencies
+
+To uninstall CellProfiler, delete the source directory at /opt/CellProfiler. Then delete the executable script from /usr/local/bin/cellprofiler. Optionally, you can also remove the python dependency packages at /usr/lib/python2.7/dist-packages, but *beware* that python dependency packages might be used by other python tools as well! The full instructions are:
+```
+rm -fr /opt/CellProfiler
+rm -fr /usr/local/bin/cellprofiler
+rm -fr /usr/lib/python2.7/dist-packages/*
 ```
