@@ -1,11 +1,14 @@
 # CentOS 6
 Unless you need the Developer's Version of CellProfiler, the easiest way to get CellProfiler running on CentOS 6 is to install the compiled version with yum. Instructions can be found here: <http://cellprofiler.org/linux.html>
 
+There are currently no instructions how to install on CentOS 6 from source.
+
 # Ubuntu 15.10 LTS
 https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Ubuntu-15.10)
 
 # Ubuntu 14.04 LTS
 https://github.com/CellProfiler/CellProfiler/wiki/Source-Installation-(Ubuntu-14.04-LTS)
+
 As detailed in [this forum thread from July 2014](http://forum.cellprofiler.org/t/crash-on-running-after-install--cpmorphology/2168/5), this has worked for Ubuntu 14.04 LTS:
 ```
 apt-get install git python-h5py python-zmq python-matplotlib cython \
