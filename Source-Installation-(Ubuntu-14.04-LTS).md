@@ -62,7 +62,7 @@ sudo -H pip install --upgrade cython
 sudo -H pip install --upgrade scikit-image
 sudo git clone https://github.com/CellProfiler/CellProfiler.git /opt/CellProfiler
 cd /opt/CellProfiler
-git checkout stable
+sudo git checkout stable
 sudo pip install -e .
 ```
 
