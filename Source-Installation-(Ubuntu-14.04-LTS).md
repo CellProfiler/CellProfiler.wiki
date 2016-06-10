@@ -36,34 +36,34 @@ $ sudo pip install javabridge
 
 On Ubuntu Server 14.04 LTS (AWS):
 ```
-$ sudo apt-get update
-$ sudo apt-get upgrade
-$ sudo apt-get install \
-    cython             \
-    default-jdk        \
-    git                \
-    libmysqlclient-dev \
-    libhdf5-dev        \
-    python-pip         \
-    python-h5py        \
-    python-matplotlib  \
-    python-mysqldb     \
-    python-scipy       \
-    python-vigra       \
-    python-lxml        \
-    python-pandas      \
-    python-scipy       \
-    python-sklearn     \
-    python-wxgtk2.8    \
-    python-zmq         \
-    unzip
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install \
+  cython             \
+  default-jdk        \
+  git                \
+  libmysqlclient-dev \
+  libhdf5-dev        \
+  python-pip         \
+  python-h5py        \
+  python-matplotlib  \
+  python-mysqldb     \
+  python-scipy       \
+  python-vigra       \
+  python-lxml        \
+  python-pandas      \
+  python-scipy       \
+  python-sklearn     \
+  python-wxgtk2.8    \
+  python-zmq         \
+  unzip
 
-$ sudo -H pip install --upgrade cython
-$ sudo -H pip install --upgrade scikit-image
-$ sudo git clone https://github.com/CellProfiler/CellProfiler.git /opt/CellProfiler
-$ cd /opt/CellProfiler
-$ git checkout stable
-$ sudo pip install -e .
+sudo -H pip install --upgrade cython
+sudo -H pip install --upgrade scikit-image
+sudo git clone https://github.com/CellProfiler/CellProfiler.git /opt/CellProfiler
+cd /opt/CellProfiler
+git checkout stable
+sudo pip install -e .
 ```
 
 ### Running CellProfiler
