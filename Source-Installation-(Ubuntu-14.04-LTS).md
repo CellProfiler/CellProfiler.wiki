@@ -1,40 +1,40 @@
-This procedure has been confirmed to work on a clean install of Ubuntu LTS 14.04. You need root (or sudo) access for this to work.
+This procedure has been confirmed to work on a clean install of Ubuntu LTS 14.04. You need root (or sudo) access for this to work. 
 
-The commands given here use the latest development CP version from GIT. See below if you want another version.
+The commands given here use the latest development CP version from git. See below if you want another version.
 
 ```
-$ sudo apt-get update
-$ sudo apt-get upgrade
-$ sudo apt-get install \
-    cython             \
-    git                \
-    libmysqlclient-dev \
-    libhdf5-dev        \
-    libxml2-dev        \
-    libxslt1-dev       \
-    openjdk-7-jdk      \
-    python-dev         \
-    python-pip         \
-    python-h5py        \
-    python-matplotlib  \
-    python-mysqldb     \
-    python-scipy       \
-    python-vigra       \
-    python-wxgtk2.8    \
-    python-zmq
-$ sudo pip install --upgrade cython
-$ sudo pip install dask
-$ sudo pip install --upgrade six
-$ sudo git clone https://github.com/CellProfiler/CellProfiler.git /opt/CellProfiler
-$ cd /opt/CellProfiler/
-$ sudo python setup.py install
-$ sudo pip install --editable .
-$ sudo pip uninstall prokaryote
-$ sudo pip install prokaryote
-$ sudo pip install javabridge
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install \
+  cython             \
+  git                \
+  libmysqlclient-dev \
+  libhdf5-dev        \
+  libxml2-dev        \
+  libxslt1-dev       \
+  openjdk-7-jdk      \
+  python-dev         \
+  python-pip         \
+  python-h5py        \
+  python-matplotlib  \
+  python-mysqldb     \
+  python-scipy       \
+  python-vigra       \
+  python-wxgtk2.8    \
+  python-zmq
+sudo pip install --upgrade cython
+sudo pip install dask
+sudo pip install --upgrade six
+sudo git clone https://github.com/CellProfiler/CellProfiler.git /opt/CellProfiler
+cd /opt/CellProfiler/
+sudo python setup.py install
+sudo pip install --editable .
+sudo pip uninstall prokaryote
+sudo pip install prokaryote
+sudo pip install javabridge
 ```
 
-On Ubuntu Server 14.04 LTS (AWS):
+The following instructions were used to create an EC2 AMI (ami-f44bb099) on Ubuntu Server 14.04 LTS:
 ```
 sudo apt-get update
 sudo apt-get upgrade
