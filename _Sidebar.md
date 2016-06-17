@@ -28,3 +28,5 @@
 - [[Module structure and data storage retrieval]]
 - [[How to file new issues]]
 
+### Modules Conversations
+- [[How to use Pixel Classification in CellProfiler]]
