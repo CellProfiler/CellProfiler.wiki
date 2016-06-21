@@ -51,6 +51,8 @@ Downloading CellProfiler's libraries and dependencies
     9. [pyreadline](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyreadline): Required by the PDB module - tools for unix-style single-line editing.
     10. [javabridge](http://www.lfd.uci.edu/~gohlke/pythonlibs/#javabridge): Our Python / Java bridge via the JVM.
     11. [python-bioformats](http://www.lfd.uci.edu/~gohlke/pythonlibs/#bioformats): Our connector to the OME Bio-Formats Java library.
+    12. [centrosome](https://pypi.python.org/pypi/centrosome)
+    13. [prokaryote](https://pypi.python.org/pypi/prokaryote)
 
 </br>
 
