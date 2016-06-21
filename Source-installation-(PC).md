@@ -20,6 +20,7 @@ Downloading CellProfiler's libraries and dependencies
 -----------------------------------------------------
 
 -   Download and install packages for **[Python 2.7](http://www.python.org/download/)** on your machine (find the latest version less than 3.0, as 3.0+ is not yet supported).
+    -   If using Windows do NOT use Python XY, as it only installs as 32 bit.
     -   When installing, it's a good idea to enable the "Add python to path" option
 -   You need a Microsoft Compiler installed. 
     -   We have successfully used the free-of-charge [Microsoft Windows SDK](http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11310) for Windows Server 2008 and .NET Framework 3.5. Using Visual Studio 2008 Professional might work as well.
