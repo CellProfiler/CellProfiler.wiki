@@ -14,8 +14,9 @@
 - [[OSX|Source-installation-(OS-X)]]
 - [[Windows|Source-installation-(PC)]]
 - [[Linux|Source-installation-(Linux)]]
-- [[Ubuntu 14.04 LTS|Source-Installation-(Ubuntu-14.04-LTS)]]
+- [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
 - [[Ubuntu 15.10|Source-installation-(Ubuntu-15.10)]]
+- [[Ubuntu 14.04 LTS|Source-Installation-(Ubuntu-14.04-LTS)]]
 
 ### Interfacing 
 - [[Interfacing with other software|Interfacing-with-other-software]]
