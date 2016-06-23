@@ -6,23 +6,11 @@ There are currently no instructions how to install on CentOS 6 from source.
 # Ubuntu 16.04 LTS (currently not working!)
 https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Ubuntu-16.04-LTS)
 
-# Ubuntu 15.10 LTS
+# Ubuntu 15.10
 https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Ubuntu-15.10)
 
 # Ubuntu 14.04 LTS
 https://github.com/CellProfiler/CellProfiler/wiki/Source-Installation-(Ubuntu-14.04-LTS)
-
-As detailed in [this forum thread from July 2014](http://forum.cellprofiler.org/t/crash-on-running-after-install--cpmorphology/2168/5), this has worked for Ubuntu 14.04 LTS:
-```
-apt-get install git python-h5py python-zmq python-matplotlib cython \
-    openjdk-7-jdk python-wxgtk2.8 python-scipy python-mysqldb python-vigra
-export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64
-export LD_LIBRARY_PATH=$JAVA_HOME/jre/lib/amd64/server:$JAVA_HOME:$JAVA_HOME/include:$LD_LIBRARY_PATH
-git clone https://github.com/CellProfiler/CellProfiler.git
-cd CellProfiler/
-git checkout 2.1.1
-python CellProfiler.py
-```
 
 # Ubuntu 9.10
 https://github.com/CellProfiler/CellProfiler/wiki/Source-Installation-(Ubuntu-9.10)
