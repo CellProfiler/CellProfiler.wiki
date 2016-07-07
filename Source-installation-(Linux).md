@@ -3,7 +3,7 @@ Unless you need the Developer's Version of CellProfiler, the easiest way to get 
 
 There are currently no instructions how to install on CentOS 6 from source.
 
-# Ubuntu 16.04 LTS (currently not working!)
+# Ubuntu 16.04 LTS
 https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Ubuntu-16.04-LTS)
 
 # Ubuntu 15.10
