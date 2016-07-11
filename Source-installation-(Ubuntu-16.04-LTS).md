@@ -64,7 +64,6 @@ def clean_up_temporary_directory():
 
 Then start the compile:
 ```
-$ python setup.py install
 $ pip install --editable .
 ```
 
