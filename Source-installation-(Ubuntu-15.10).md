@@ -46,7 +46,6 @@ sudo chmod -R o+w \
 
 Then start the compile:
 ```
-$ python setup.py install
 $ pip install --editable .
 ```
 
