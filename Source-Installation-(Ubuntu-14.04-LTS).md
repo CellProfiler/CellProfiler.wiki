@@ -27,7 +27,6 @@ sudo pip install dask
 sudo pip install --upgrade six
 sudo git clone https://github.com/CellProfiler/CellProfiler.git /opt/CellProfiler
 cd /opt/CellProfiler/
-sudo python setup.py install
 sudo pip install --editable .
 sudo pip uninstall prokaryote
 sudo pip install prokaryote
