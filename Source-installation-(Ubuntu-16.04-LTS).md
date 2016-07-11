@@ -1,5 +1,3 @@
-There is currently a problem with **python-numpy** that prevents to compile CellProfiler on Ubuntu 16.04 LTS ([link to CellProfiler issue](https://github.com/CellProfiler/CellProfiler/issues/2113), [link to numpy issue](https://github.com/numpy/numpy/issues/7809)). However the issue is relatively easy to fix, by modifying one numpy source file. See below for instructions.
-
 This procedure has been confirmed to work on a clean install of Ubuntu 16.04. First install system prerequisites for CellProfiler with apt. You will have to confirm the list of installed packages:
 
 ```
@@ -44,22 +42,6 @@ Finally when you have checked out the version you want, you are ready to start t
 sudo chmod -R o+w \
     /usr/local/lib/python2.7/dist-packages \
     /usr/local/bin
-```
-
-NOTE: It is required to make a change to python-numpy, otherwise the compile will fail. This involves changing a system file, so do it at your own discretion. However the change has a relatively low probability to introduce problems. To perform the change, open /usr/lib/python2.7/dist-packages/numpy/distutils/misc_util.py in a text editor (i.e. vim):
-```
-sudo vim /usr/lib/python2.7/dist-packages/numpy/distutils/misc_util.py
-```
-Then change the function clean_up_temporary_directory() to add the test `if _tmpdirs is not None:` as outlined here:
-```
-_tmpdirs = []
-def clean_up_temporary_directory():
-    if _tmpdirs is not None:
-        for d in _tmpdirs:
-            try:
-                shutil.rmtree(d)
-            except OSError:
-                pass
 ```
 
 Then start the compile:
