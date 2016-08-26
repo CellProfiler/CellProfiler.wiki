@@ -22,3 +22,4 @@
 * decouple `cellprofiler.gui` from `cellprofiler`
 * replace `cellprofiler.image.Image` and `cellprofiler.object.Objects` with `numpy` arrays
 * replace `centrosome` with `scipy`, `skimage`, and `sklearn`
+* replace [Bio-Formats](https://loci.wisc.edu/software/bio-formats) with [imageio](https://imageio.github.io/)
