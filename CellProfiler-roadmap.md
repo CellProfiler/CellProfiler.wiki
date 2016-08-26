@@ -21,4 +21,4 @@
 * decouple `cellprofiler.modules` from `cellprofiler`
 * decouple `cellprofiler.gui` from `cellprofiler`
 * `numpy` compatible image and object representations
-* replace module functions with `scipy`, `skimage`, and `sklearn`
+* replace `centrosome` with `scipy`, `skimage`, and `sklearn`
