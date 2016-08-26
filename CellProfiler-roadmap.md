@@ -1,12 +1,15 @@
 * Tiling/large format tissue images
 * Upgrade to WXPython Phoenix
-* 3D
 * Python3 compatibility
 
 * Tiling/large format tissue images
 * Upgrade to WXPython Phoenix
 
-# Modules
+# Features
+
+* process and analyze three-dimensional volumes
+
+## Modules
 
 * [Image segmentation](https://en.wikipedia.org/wiki/Image_segmentation)
   * [Active contour model](https://en.wikipedia.org/wiki/Active_contour_model)
