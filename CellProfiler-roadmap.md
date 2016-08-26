@@ -7,7 +7,7 @@
 
 # Features
 
-* process and analyze single-and-multi-channel three-dimensional volumes
+* process and analyze single-channel three-dimensional volumes
 
 ## Modules
 
