@@ -33,7 +33,7 @@ We are working on a pixel classifier fully embedded in CellProfiler (likely, v 2
 = CellProfiler 2.4+ (work in progress)=
 * ClassifyPixels that uses ilastik will be removed from CellProfiler, because as mentioned above it was impossible to maintain its functionality in light of other changes to the code/operating systems. It will likely be replaced by a new module called ClassifyPixels but its underpinnings will use a different machine learning system.
 *We have begun to create a new pixel classifier fully embedded within CellProfiler! This will finally allow us to offer classification on Windows, Mac OS X, and Linux and access advanced machine learning algorithms in scikit-image.
-*If you are comfortable setting up source code on your computer, you can try out the new classifier yourself by using this Github Pull Request which will (hopefully) be merged into the master branch soon.
+*If you are comfortable setting up source code on your computer, you can try out the new classifier yourself by using this [https://github.com/CellProfiler/CellProfiler/pull/1774 Github Pull Request].
 *Procedure:
 **Step 1: Create a training set on a subset of pixels in a small number of images and save images showing those labels
 ***You can use any version of ilastik to train and save the labels
