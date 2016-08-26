@@ -1,5 +1,3 @@
-* Upgrade to WXPython Phoenix
-
 # Features
 
 * [parallel](https://en.wikipedia.org/wiki/Parallel_algorithm) and [out-of-core](https://en.wikipedia.org/wiki/Out-of-core_algorithm) processing and analysis
@@ -14,3 +12,7 @@
   * [Graph partition](https://en.wikipedia.org/wiki/Graph_partition)
 * [Template matching](https://en.wikipedia.org/wiki/Template_matching)
 * [Video tracking](https://en.wikipedia.org/wiki/Video_tracking)
+
+# Technical debt
+
+* upgrade [wxPython](https://wxpython.org/) to [wxPython-Phoenix](https://wiki.wxpython.org/ProjectPhoenix)
