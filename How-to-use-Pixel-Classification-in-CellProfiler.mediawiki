@@ -1,0 +1,57 @@
+Pixel classification is a method that assigns each pixel in an image into classes that you specify (e.g., background, stroma, tumor), based on textural and intensity information. This can be useful especially for image types like brightfield, histochemical stains, or other non-fluorescent images, where often traditional intensity-based thresholding methods do not perform well. The researcher teaches the classifier to recognize which pixels belong in which class by marking a small number of pixels across a few images (“the training set”), which is used to build a classifier that can then be applied to a larger batch of images (“the test set”).
+
+CellProfiler has various methods to create a training set and then to classify the test set. Historically, pixel classification was done in CellProfiler by first using the open-source software ilastik to create the training set and classifier, then instructing CellProfiler to apply that classifier to images in a pipeline. Unfortunately, maintaining the necessary connection between CellProfiler and ilastik became impossible given our team’s resources, so this workflow only functioned with a very old version of ilastik (v 0.5) that was bundled with CellProfiler v 2.1.1 - 2.3, and even then only on Windows.
+
+We are working on a pixel classifier fully embedded in CellProfiler (likely, v 2.4 onwards) that has access to a standard suite of algorithms via the open-source machine learning library scikit.learn. We welcome feedback on this as it develops!
+
+= Windows=
+* Use ilastik bundled with CellProfiler ([http://old.ilastik.org/ ilastik version 0.5]) and the ClassifyPixels Module in CellProfiler
+** This is the most tightly integrated approach between ilastik and CellProfiler (version 2.1.1 - 2.3 only)
+** Procedure
+*** Train with ilastik 0.5 in a small number of images 
+*** Export the classifier h5 file from within ilastik
+*** In CellProfiler (version 2.1.1 - 2.3 only)
+**** Load the raw images
+**** Use the ClassifyPixels module to select the classifier file, which will be used to classify all pixels in all loaded images  
+* Alternatively, use ilastik 1.1+ to train
+** ilastik 1.1+ has an improved GUI for training and is faster than the 0.5+ versions, but the ClassifyPixels module will not read the ilastik-exported classifier
+** Procedure
+*** From ilastik, export probability maps or label matrices (ilastik’s “Simple Segmentation”) as images load them into CellProfiler
+**** For probability maps
+***** In CellProfiler, load the probability maps using the Images module
+***** Assign each a name in NamesAndTypes, and use “Image Type” = Grayscale 
+**** For label matrices
+***** In CellProfiler, load the label matrices using the Images module
+***** Assign each a name in NamesAndTypes, and use “Image Type” = Objects
+*** In CellProfiler, segment objects from the probability maps using IdentifyPrimaryObjects with a manual threshold of 0.5 
+**** This threshold guarantees that only the most likely pixel class is chosen, though a lower value could be used if applied judiciously (an argmax operation would be more general, though this cannot currently be done in CP) 
+** [http://forum.cellprofiler.org/t/names-and-types-error-on-some-images-but-not-others/3416 Here’s an example] of someone who has implemented this.
+
+= Mac OS X, Linux=
+* Not applicable: ClassifyPixels in CellProfiler only works in Windows, and not in OS X or Linux.  This incompatibility (at least the short version) is due to the complex nature of building both ilastik and CellProfiler from source, both of which have a large number of dependencies (and sometimes in conflict).
+
+= CellProfiler 2.4+ (work in progress)=
+* ClassifyPixels that uses ilastik will be removed from CellProfiler, because as mentioned above it was impossible to maintain its functionality in light of other changes to the code/operating systems. It will likely be replaced by a new module called ClassifyPixels but its underpinnings will use a different machine learning system.
+*We have begun to create a new pixel classifier fully embedded within CellProfiler! This will finally allow us to offer classification on Windows, Mac OS X, and Linux and access advanced machine learning algorithms in scikit-image.
+*If you are comfortable setting up source code on your computer, you can try out the new classifier yourself by using this Github Pull Request which will (hopefully) be merged into the master branch soon.
+*Procedure:
+**Step 1: Create a training set on a subset of pixels in a small number of images and save images showing those labels
+***You can use any version of ilastik to train and save the labels
+***You can also use any other labeling software that generates “label matrices” or binary images (in the case of two-class classification, foreground/background)
+**Step 2: Train the classifier in CellProfiler
+***In CP's Classify module, choose train, choose ilastik as ground truth input and point to labels tiff file; upon running the pipeline, this will create a classifier
+**Step 3: Apply the classifier to your images using CellProfiler: 
+***Build a separate pipeline where in the ClassifyPixels module, you choose classify (instead of train) and run the module
+**Optional: identify objects guided by classified pixels 
+*The number of steps needed to create and use the classifier, as described above, is non-optimal; in the long term we plan to enable the generation of training sets within CellProfiler to ease this.
+*The speed and accuracy of the pixel-based classifier is not yet ideal.
+
+=The Super Futuristic Future=
+
+*Within any of CellProfiler’s “Identify” modules (or other modules that offer thresholding), choose “Train CellProfiler” from the menu of thresholding options. 
+*The following options will appear: (1) Train a new classifier, (2) Load classifier, (3) Export classifier.
+*If you choose (1), a window appears showing by default the first image in your image set (all channels are shown; if you want the training to ignore certain channels, adjust this in the “Channels” tab). 
+*Use the drawing tools to begin scribbling on your image to define the pixel classes of interest (e.g., foreground and background, or multiple classes such as background, nucleus, cytoplasm). The pixel classes can be named in the right-hand panel.
+*As you draw, the classifier works behind the scenes to predict pixel classes within the image. Focus your annotations on those regions with errors. Once the accuracy looks good, use the arrow/edit box to choose another image in the set and repeat this process. Be sure to choose several images from throughout your experiment, representing the diversity of images that exist.
+*When you are satisfied with the accuracy, you can run your pipeline. The trained classifier will be used to identify foreground/background in all your images.
+*You can choose “Export classifier” if you want to share it with a colleague or load into another module or pipeline.
