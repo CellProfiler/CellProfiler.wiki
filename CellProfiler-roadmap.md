@@ -4,7 +4,7 @@
 * process and analyze three-dimensional volumes
 * Python 3.5 compatibility
 
-## Modules
+# Modules
 
 * [Image segmentation](https://en.wikipedia.org/wiki/Image_segmentation)
   * [Active contour model](https://en.wikipedia.org/wiki/Active_contour_model)
