@@ -1,13 +1,10 @@
 * Tiling/large format tissue images
 * Upgrade to WXPython Phoenix
-* Python3 compatibility
-
-* Tiling/large format tissue images
-* Upgrade to WXPython Phoenix
 
 # Features
 
 * process and analyze single-channel three-dimensional volumes
+* Python 3.5 compatibility
 
 ## Modules
 
