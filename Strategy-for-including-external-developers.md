@@ -1,5 +1,3 @@
-# Strategy for including external developers
-
 -   Host in-person developer's conferences/hackathons periodically to help guide outside developers and incorporate their feedback into the local team's plans. Invite cp-dev and cpa-dev mailing lists and people from key sites like ETH, EMBL, UToronto, etc. Locations: often at the Broad Institute (Cambridge, MA, USA), but definitely hold some in Europe. Frequency: perhaps every 6 months
 -   **Proposed plans for enabling external developers to contribute to the CellProfiler project**
     -   Underlying philosophy: The CellProfiler project is currently largely developed at the Imaging Platform. We would like to encourage more contributions from the community while maintaining CellProfiler's high quality, and without creating a maintenance nightmare.
