@@ -20,3 +20,5 @@
 * use [stevedore](http://docs.openstack.org/developer/stevedore/) to dynamically discover and load modules
 * decouple `cellprofiler.modules` from `cellprofiler`
 * decouple `cellprofiler.gui` from `cellprofiler`
+* `numpy` compatible image and object representations
+* replace module functions with `scipy`, `skimage`, and `sklearn`
