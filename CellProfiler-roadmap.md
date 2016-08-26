@@ -1,8 +1,8 @@
-* Tiling/large format tissue images
 * Upgrade to WXPython Phoenix
 
 # Features
 
+* [parallel](https://en.wikipedia.org/wiki/Parallel_algorithm) and [out-of-core](https://en.wikipedia.org/wiki/Out-of-core_algorithm) processing and analysis
 * process and analyze three-dimensional volumes
 * Python 3.5 compatibility
 
