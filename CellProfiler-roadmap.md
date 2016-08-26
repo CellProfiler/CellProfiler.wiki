@@ -7,3 +7,4 @@
   * Level set
   * Graph cut
 * 3D
+* Python3 compatibility
