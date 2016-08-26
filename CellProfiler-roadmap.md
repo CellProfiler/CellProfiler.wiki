@@ -3,7 +3,7 @@
 * [parallel](https://en.wikipedia.org/wiki/Parallel_algorithm) and [out-of-core](https://en.wikipedia.org/wiki/Out-of-core_algorithm) processing and analysis
 * process and analyze three-dimensional volumes
 * Python 3.5 compatibility
-* distribute CellProfiler as a python wheel, provide apt and yum packages
+* distribute multi-platform packages with [Wheel](https://wheel.readthedocs.io/en/latest/)
 
 # Modules
 
