@@ -3,7 +3,6 @@
 * [parallel](https://en.wikipedia.org/wiki/Parallel_algorithm) and [out-of-core](https://en.wikipedia.org/wiki/Out-of-core_algorithm) processing and analysis
 * process and analyze three-dimensional volumes
 * Python 3.5 compatibility
-* distribute multi-platform packages with [Wheel](https://wheel.readthedocs.io/en/latest/)
 
 # Modules
 
@@ -16,6 +15,7 @@
 
 # Technical debt
 
+* distribute multi-platform packages with [Wheel](https://wheel.readthedocs.io/en/latest/)
 * upgrade [wxPython](https://wxpython.org/) to [wxPython-Phoenix](https://wiki.wxpython.org/ProjectPhoenix)
 * replace `cellprofiler.analysis` and `cellprofiler.analysis_worker` with [Celery](http://www.celeryproject.org/)
 * use [stevedore](http://docs.openstack.org/developer/stevedore/) to dynamically discover and load modules
