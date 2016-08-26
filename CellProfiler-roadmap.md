@@ -21,7 +21,7 @@
 * use [stevedore](http://docs.openstack.org/developer/stevedore/) to dynamically discover and load modules
 * decouple `cellprofiler.modules` from `cellprofiler`
 * decouple `cellprofiler.gui` from `cellprofiler`
-* replace `cellprofiler.image.Image` and `cellprofiler.object.Objects` with `numpy` arrays
+* replace `cellprofiler.image.Image` and `cellprofiler.object.Objects` with NumPy arrays
 * replace `centrosome` with `scipy`, `skimage`, and `sklearn`
 * replace [Bio-Formats](https://loci.wisc.edu/software/bio-formats) with [imageio](https://imageio.github.io/)
 * use [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentation
