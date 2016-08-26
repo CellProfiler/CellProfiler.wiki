@@ -3,7 +3,7 @@
 
 # Features
 
-* process and analyze single-channel three-dimensional volumes
+* process and analyze three-dimensional volumes
 * Python 3.5 compatibility
 
 ## Modules
