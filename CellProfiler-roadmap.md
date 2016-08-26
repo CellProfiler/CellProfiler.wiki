@@ -18,3 +18,5 @@
 * upgrade [wxPython](https://wxpython.org/) to [wxPython-Phoenix](https://wiki.wxpython.org/ProjectPhoenix)
 * replace `cellprofiler.analysis` and `cellprofiler.analysis_worker` with [Celery](http://www.celeryproject.org/)
 * module management with [stevedore](http://docs.openstack.org/developer/stevedore/)
+* decouple `cellprofiler.modules` from `cellprofiler`
+* decouple `cellprofiler.gui` from `cellprofiler`
