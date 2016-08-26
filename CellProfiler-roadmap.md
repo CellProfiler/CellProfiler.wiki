@@ -12,7 +12,6 @@
   * [Graph partition](https://en.wikipedia.org/wiki/Graph_partition)
 * [Image stitching](https://en.wikipedia.org/wiki/Image_stitching)
 * [Template matching](https://en.wikipedia.org/wiki/Template_matching)
-* [Video tracking](https://en.wikipedia.org/wiki/Video_tracking)
 
 # Technical debt
 
