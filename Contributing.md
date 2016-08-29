@@ -68,9 +68,9 @@ to rename them and use them as a skeleton for your own code.
 ### <a name="structure">Module Structure and Data Storage/Retrieval</a>
 -------------------------------------------
 
-This section will familiarize you with the [class
-details](Module_Structure_and_Data_Storage/Retrieval "wikilink") of
-key data structures in CellProfiler.
+This section will familiarize you with the class
+details of key data structures in CellProfiler:
+[[Module-structure-and-data-storage-retrieval]].
 
 ### <a name="error">Error Handling</a>
 --------------
