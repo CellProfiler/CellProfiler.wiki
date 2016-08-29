@@ -1,6 +1,6 @@
 ### Introduction
 
-We have provided a module template which illustrates the basic structure that is described below: [imagetemplate.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/plugins/imagetemplate.py)
+We have provided module templates which illustrate the basic structure that is described below: [imagetemplate.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/plugins/imagetemplate.py) and [measurementtemplate.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/plugins/measurementtemplate.py). See also the page [[Contributing]] for some guidelines.
 
 CellProfiler splits internal data into two broad categories:
 
