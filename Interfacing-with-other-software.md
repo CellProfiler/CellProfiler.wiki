@@ -1,5 +1,9 @@
 This page contains instructions on how to interface other software with CellProfiler and CellProfiler Analyst. Many other interfaces are described on [CellProfiler's main website](http://cellprofiler.org/interfaces.shtml).
 
+ImageJ
+=====
+See our [[ImageJ|ImageJ-2.0-scripting]] page.
+
 OMERO
 =====
 See our [[OMERO|OMERO: Accessing images from CellProfiler]] page.
