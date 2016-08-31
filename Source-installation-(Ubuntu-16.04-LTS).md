@@ -48,6 +48,11 @@ Then start the compile:
 ```
 $ pip install --editable .
 ```
+Alternatively, you can avoid changing permissions of `/usr/local` and just install it into your home directory under `~/.local/bin` and `~/.local/lib/python2.7/site-packages` using
+```
+$ pip install --editable --user .
+```
+
 
 Finally revoke the write permissions on the /usr/local sub-directories again:
 ```
