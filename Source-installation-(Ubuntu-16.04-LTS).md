@@ -22,55 +22,44 @@ $ sudo apt-get install \
     python-zmq
 ```
 
-Now checkout the CellProfiler sources where the install should reside. This example will check out to /opt:
+Checkout the CellProfiler sources:
+
 ```
-$ sudo git clone https://github.com/CellProfiler/CellProfiler.git /opt/CellProfiler
-$ cd /opt/CellProfiler/
+$ git clone https://github.com/CellProfiler/CellProfiler.git
+$ cd CellProfiler
 ```
 
 Its possible to use a specific branch or tag of CellProfiler. The latest stable version is in branch 'stable', or specific versions can be found in tags. I.e. to use the latest stable, use:
+
 ```
 $ git checkout stable
 ```
+
 or to use version 2.2.0, use:
+
 ```
 $ git checkout tags/2.2.0
 ```
 
-Finally when you have checked out the version you want, you are ready to start the compile / install of python dependencies. This will install python packages and a CellProfiler start script to sub-directories of /usr/local/. To avoid installing with sudo, the easiest solution is to temporarily allow write access to the required install directories using:
+Finally when you have checked out the version you want, you are ready to start the compile / install of python dependencies. 
+
 ```
-sudo chmod -R o+w \
-    /usr/local/lib/python2.7/dist-packages \
-    /usr/local/bin
+$ sudo pip install --editable .
 ```
 
-Then start the compile:
-```
-$ pip install --editable .
-```
-Alternatively, you can avoid changing permissions of `/usr/local` and just install it into your home directory under `~/.local/bin` and `~/.local/lib/python2.7/site-packages` using
+Alternatively, you can install CellProfiler into your home directory:
+
 ```
 $ pip install --user --editable . 
 ```
 
+Finally,
 
-Finally revoke the write permissions on the /usr/local sub-directories again:
-```
-sudo chmod -R o-w \
-    /usr/local/lib/python2.7/dist-packages \
-    /usr/local/bin
-```
-
-You can then run CP, which has been installed in /opt/CellProfiler, as a normal user. Since version 2.2.0, you can use the installed shell script `cellprofiler` from /usr/local/bin:
 ```
 $ cellprofiler
 ```
 
-Older versions used to start via python manually:
-```
-$ cd /opt/CellProfiler
-$ python CellProfiler.py
-```
+will run CellProfiler.
 
 ### Issues and Workarounds
 
@@ -80,11 +69,8 @@ pip uninstall prokaryote
 pip install prokaryote
 ```
 
-### Uninstalling CellProfiler and dependencies
+### Uninstalling CellProfiler
 
-To uninstall CellProfiler, delete the source directory at /opt/CellProfiler. Then delete the executable script from /usr/local/bin/cellprofiler. Optionally, you can also remove the python dependency packages at /usr/lib/python2.7/dist-packages, but *beware* that python dependency packages might be used by other python tools as well! The full instructions are:
 ```
-rm -fr /opt/CellProfiler
-rm -fr /usr/local/bin/cellprofiler
-rm -fr /usr/lib/python2.7/dist-packages/*
+pip uninstall cellprofiler
 ```
