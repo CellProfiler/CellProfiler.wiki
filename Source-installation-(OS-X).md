@@ -90,6 +90,18 @@ sudo -H pip install --upgrade cython
 sudo -H pip install --upgrade matplotlib
 ...
 ```
+
+#### Errors relating to an old version of Homebrew
+If you have an old version of Homebrew installed already, you may need to uninstall it prior to this command:
+```sh
+$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
+Otherwise, when you run "brew tap homebrew/python" you may get an error like this: 
+```sh
+/usr/local/bin/brew: line 28: /usr/local/Library/brew.rb: Permission denied
+```
+
 #### If you get 'brew' errors, this may help:
 http://apple.stackexchange.com/questions/153790/how-to-fix-brew-after-osx-upgrade-to-yosemite
 
