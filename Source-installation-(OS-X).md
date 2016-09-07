@@ -1,3 +1,10 @@
+# Table of Contents
+1. [Installation](#installation)
+1. [Usage](#usage)
+1. [Common problems](#common_problems)
+
+
+
 ## Installation
 
 Install [pip](http://pip.readthedocs.org/en/stable/), a package manager for software written in Python:
