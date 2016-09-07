@@ -68,7 +68,7 @@ $ python setup.py test
 $ python setup.py py2app
 ```
 
-## Common problems
+## Common_problems
 
 ### CellProfiler crashes and returns:
 
