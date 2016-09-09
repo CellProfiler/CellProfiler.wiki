@@ -1,3 +1,7 @@
+We recently hired a second software engineer to join the team! Our focus in the near term is on simplifying the code base with an eye towards long-term sustainability and improving CellProfiler's speed. Meanwhile, the [CellProfiler forum](http://forum.cellprofiler.org/) is lively, and the project will soon have 30 contributors, working on 100+ forks. And, CellProfiler will be cited in [4,000](https://scholar.google.com/scholar?q=%22www+cellprofiler+org%22+OR+CellProfiler+OR+%22cellprofiler%22&hl=en&as_sdt=0,22) scientific papers by the end of 2016. 
+
+Here is what we are planning next:
+
 # Features
 
 * process and analyze three-dimensional volumes (Co-funded by the Allen Institute for Cell Science and the NIH)
