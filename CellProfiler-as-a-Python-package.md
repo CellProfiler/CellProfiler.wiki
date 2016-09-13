@@ -2,6 +2,8 @@ In addition to running CellProfiler’s graphical-or-command-line interface, Cel
 
 A public (and stable) interface is forthcoming — [feedback](https://github.com/CellProfiler/CellProfiler/issues) is encouraged.
 
+# Opening a CellProfiler pipeline
+
 ```Python
 import cellprofiler.pipeline
 
