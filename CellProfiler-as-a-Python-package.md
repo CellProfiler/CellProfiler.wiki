@@ -4,7 +4,9 @@ A public (and stable) interface is forthcoming — [feedback](https://github.com
 
 # Quick start
 
-## Open a CellProfiler pipeline
+## CellProfiler pipelines
+
+### Open a pipeline
 
 ```Python
 import cellprofiler.pipeline
@@ -14,8 +16,10 @@ pipeline = cellprofiler.pipeline.Pipeline()
 pipeline.load("example.cppipe")
 ```
 
-## Run a CellProfiler pipeline
+### Run a pipeline
 
 ```Python
 measurements = pipeline.run()
 ```
+
+### CellProfiler modules
