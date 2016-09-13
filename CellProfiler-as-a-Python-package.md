@@ -21,17 +21,3 @@ pipeline.load("example.cppipe")
 ```Python
 measurements = pipeline.run()
 ```
-
-### CellProfiler modules
-
-#### Insert a module
-
-```Python
-import cellprofiler.modules.smooth
-
-module = cellprofiler.modules.smooth.Smooth()
-
-module.image_name = "example"
-
-module.filtered_image_name = "filtered"
-```
