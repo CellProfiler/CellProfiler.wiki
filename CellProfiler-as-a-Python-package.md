@@ -11,3 +11,15 @@ pipeline = cellprofiler.pipeline.Pipeline()
 
 pipeline.load("example.cppipe")
 ```
+
+# Running a CellProfiler pipeline
+
+```Python
+import cellprofiler.pipeline
+
+pipeline = cellprofiler.pipeline.Pipeline()
+
+pipeline.load("example.cppipe")
+
+measurements = pipeline.run()
+```
