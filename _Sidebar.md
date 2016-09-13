@@ -19,6 +19,7 @@
 - [[Ubuntu 14.04 LTS|Source-Installation-(Ubuntu-14.04-LTS)]]
 
 ### Interfacing 
+- [[CellProfiler as a Python package|CellProfiler-as-a-Python-package]]
 - [[Interfacing with other software|Interfacing-with-other-software]]
 - [[ImageJ-2.0 scripting|ImageJ-2.0-scripting]]
 - [[OMERO: Accessing images from CellProfiler|OMERO:-Accessing-images-from-CellProfiler]]
