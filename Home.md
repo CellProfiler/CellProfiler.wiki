@@ -18,7 +18,7 @@ Developer resources
 
 ### <a name="source">Source code</a>
 
-The source code for the CellProfiler project is hosted in Git repositories administered by GitHub. The code can be checked out from these locations:
+The source code for the CellProfiler project is hosted in Git repositories administered by GitHub. The code can be checked out from these locations (specific instructions for each OS are found on separate wiki pages, listed to the right):
 
 -   CellProfiler: <https://github.com/CellProfiler/CellProfiler/>
 -   CellProfiler Analyst: <https://github.com/CellProfiler/CellProfiler-Analyst/>
