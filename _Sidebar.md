@@ -10,8 +10,8 @@
 - [[Short notes|CellProfiler-release-notes]]
 - [[Detailed notes|CellProfiler-release-notes:-detailed]]
 
-### Source installation
-- [[OS X and macOS|Source-installation-(OS-X-and-macOS)]]
+### Installation
+- [[macOS and OS X|Source-installation-(OS-X-and-macOS)]]
 - [[Windows|Source-installation-(PC)]]
 - [[Linux|Source-installation-(Linux)]]
 - [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
