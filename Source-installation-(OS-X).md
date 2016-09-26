@@ -7,42 +7,52 @@
 
 ### Homebrew
 
-Install [Homebrew](http://brew.sh), a package manager for OS X:
+Install [Homebrew](http://brew.sh):
 
 ```sh
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-### Python
+#### MySQL
 
-Use Homebrew to install Python and CellProfiler’s dependencies:
+Install MySQL:
+
+```sh
+$ brew install mysql
+```
+
+#### Python
+
+Install Python:
 
 ```sh
 $ brew install python
-
-$ brew tap homebrew/python
-
-$ brew install matplotlib mysql numpy pillow scipy wxpython
 ```
 
-Use pip to install or upgrade CellProfiler’s Python dependencies: 
+#### wxPython
+
+Install wxPython:
 
 ```sh
-$ pip install --upgrade cython matplotlib numpy pillow pip scipy wheel
+$ brew install wxpython
 ```
 
-Finally, use pip to install CellProfiler:
+### pip
+
+#### NumPy
+
+```sh
+$ pip install numpy
+```
+
+### CellProfiler
+
+Install CellProfiler:
 
 ```sh
 $ git clone https://github.com/CellProfiler/CellProfiler.git $HOME/CellProfiler
 
 $ pip install --editable $HOME/CellProfiler
-```
-
-If you already have it installed, and want to go a git pull, be sure to clean your directory after pulling:
-
-```
-git clean -d -f -x
 ```
 
 ## Usage
