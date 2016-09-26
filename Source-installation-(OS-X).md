@@ -1,4 +1,5 @@
 # Table of Contents
+
 1. [Installation](#installation)
 1. [Usage](#usage)
 1. [Common problems](#common_problems)
@@ -57,53 +58,29 @@ $ pip install --editable $HOME/CellProfiler
 
 ## Usage
 
-### Run CellProfiler
-_First, change to the directory in which CellProfiler resides, then:_
+### Running CellProfiler
+
 ```sh
 $ cellprofiler
 ```
 
-### Check out an alternate branch
-_First, choose the branch you want by looking for the branchname associated with a pull request, then:_
-```sh
-$ git checkout branchname
-```
-
-### Switch back to the master branch
-```sh
-$ git checkout master
-```
-
-### Check which branch you are using
-```sh
-$ git branch
-```
-
-### Run CellProfiler’s test suite
+### Running CellProfiler’s test suite:
 
 ```sh
+$ cd $HOME/CellProfiler
+
 $ python setup.py test
 ```
 
-### Create a CellProfiler package (i.e. CellProfiler.app)
+### Packaging CellProfiler:
 
 ```sh
+$ cd $HOME/CellProfiler
+
 $ python setup.py py2app
 ```
 
-## Common_problems
-
-### CellProfiler crashes and returns:
-
-```sh
-ImportError: cannot import name _thread
-```
-
-Apple bundles an outdated version of [six](https://pypi.python.org/pypi/six). Fix the issue by removing the obsolete version:
-
-```sh
-$ sudo rm -fr /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/six.*
-```
+## Common problems
 
 #### Errors on installing multiple packages simultaneously
 Try installing them sequentially!
@@ -114,16 +91,7 @@ sudo -H pip install --upgrade matplotlib
 ...
 ```
 
-#### Errors relating to an old version of Homebrew
-If you have an old version of Homebrew installed already, you may need to uninstall it prior to this command:
-```sh
-$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-```
 
-Otherwise, when you run "brew tap homebrew/python" you may get an error like this: 
-```sh
-/usr/local/bin/brew: line 28: /usr/local/Library/brew.rb: Permission denied
-```
 
 #### If you get 'brew' errors, this may help:
 http://apple.stackexchange.com/questions/153790/how-to-fix-brew-after-osx-upgrade-to-yosemite
@@ -134,21 +102,3 @@ If you get this when running the "sudo -H pip install --upgrade ...":
 xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance
 ```
 Try solution here: http://stackoverflow.com/questions/17980759/xcode-select-active-developer-directory-error
-
-#### pyobjc error
-If you get 
-```
-Command "python setup.py egg_info" failed with error code -9 in /private/tmp/pip-build-7EAnkB/pyobjc-framework-AddressBook
-```
-Upon running 
-```
-sudo -H pip install --upgrade pyobjc
-``` 
-then try installing pyobj-core first with 
-```
-sudo -H pip install --upgrade pyobjc-core
-```
-followed by 
-```
-sudo -H pip install --upgrade pyobjc
-```
