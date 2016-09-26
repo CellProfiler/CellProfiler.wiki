@@ -3,17 +3,9 @@
 1. [Usage](#usage)
 1. [Common problems](#common_problems)
 
-
-
 ## Installation
 
-Install [pip](http://pip.readthedocs.org/en/stable/), a package manager for software written in Python:
-
-```sh
-$ curl -O https://bootstrap.pypa.io/get-pip.py
-
-$ sudo -H python get-pip.py
-```
+### Homebrew
 
 Install [Homebrew](http://brew.sh), a package manager for OS X:
 
@@ -21,9 +13,13 @@ Install [Homebrew](http://brew.sh), a package manager for OS X:
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-Use Homebrew to install CellProfiler’s dependencies:
+### Python
+
+Use Homebrew to install Python and CellProfiler’s dependencies:
 
 ```sh
+$ brew install python
+
 $ brew tap homebrew/python
 
 $ brew install matplotlib mysql numpy pillow scipy wxpython
@@ -32,7 +28,7 @@ $ brew install matplotlib mysql numpy pillow scipy wxpython
 Use pip to install or upgrade CellProfiler’s Python dependencies: 
 
 ```sh
-$ sudo -H pip install --upgrade cython matplotlib numpy pillow pip pyobjc scipy wheel
+$ pip install --upgrade cython matplotlib numpy pillow pip scipy wheel
 ```
 
 Finally, use pip to install CellProfiler:
@@ -40,10 +36,11 @@ Finally, use pip to install CellProfiler:
 ```sh
 $ git clone https://github.com/CellProfiler/CellProfiler.git $HOME/CellProfiler
 
-$ pip install --editable $HOME/CellProfiler --user
+$ pip install --editable $HOME/CellProfiler
 ```
 
-If you already have it installed, and want to go a git pull, be sure to clean your directory after pulling
+If you already have it installed, and want to go a git pull, be sure to clean your directory after pulling:
+
 ```
 git clean -d -f -x
 ```
