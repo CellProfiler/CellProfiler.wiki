@@ -2,7 +2,6 @@
 
 1. [Installation](#installation)
 1. [Usage](#usage)
-1. [Common problems](#common_problems)
 
 ## Installation
 
