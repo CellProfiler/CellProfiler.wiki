@@ -10,7 +10,7 @@
 - [[Short notes|CellProfiler-release-notes]]
 - [[Detailed notes|CellProfiler-release-notes:-detailed]]
 
-### Source installations
+### Source installation
 - [[OS X and macOS|Source-installation-(OS-X-and-macOS)]]
 - [[Windows|Source-installation-(PC)]]
 - [[Linux|Source-installation-(Linux)]]
