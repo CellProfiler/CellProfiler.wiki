@@ -11,12 +11,16 @@
 - [[Detailed notes|CellProfiler-release-notes:-detailed]]
 
 ### Installation
+
+- [[Linux|Source-installation-(Linux)]]
 - [[macOS and OS X|Source-installation-(OS-X-and-macOS)]]
 - [[Windows|Source-installation-(PC)]]
-- [[Linux|Source-installation-(Linux)]]
-- [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
-- [[Ubuntu 15.10|Source-installation-(Ubuntu-15.10)]]
+
+#### Ubuntu
+
 - [[Ubuntu 14.04 LTS|Source-Installation-(Ubuntu-14.04-LTS)]]
+- [[Ubuntu 15.10|Source-installation-(Ubuntu-15.10)]]
+- [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
 
 ### Interfacing 
 - [[CellProfiler as a Python package|CellProfiler-as-a-Python-package]]
