@@ -11,7 +11,7 @@
 - [[Detailed notes|CellProfiler-release-notes:-detailed]]
 
 ### Source installations
-- [[OSX|Source-installation-(OS-X)]]
+- [[OS X and macOS|Source-installation-(OS-X-and-macOS)]]
 - [[Windows|Source-installation-(PC)]]
 - [[Linux|Source-installation-(Linux)]]
 - [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
