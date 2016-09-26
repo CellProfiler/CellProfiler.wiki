@@ -51,9 +51,25 @@ git clean -d -f -x
 ## Usage
 
 ### Run CellProfiler
-
+_First, change to the directory in which CellProfiler resides, then:_
 ```sh
-$ python -m CellProfiler
+$ cellprofiler
+```
+
+### Check out an alternate branch
+_First, choose the branch you want by looking for the branchname associated with a pull request, then:_
+```sh
+$ git checkout branchname
+```
+
+### Switch back to the master branch
+```sh
+$ git checkout master
+```
+
+### Check which branch you are using
+```sh
+$ git branch
 ```
 
 ### Run CellProfiler’s test suite
