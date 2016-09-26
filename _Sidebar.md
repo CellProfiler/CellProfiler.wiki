@@ -14,13 +14,10 @@
 
 - [[Linux|Source-installation-(Linux)]]
 - [[macOS and OS X|Source-installation-(OS-X-and-macOS)]]
-- [[Windows|Source-installation-(PC)]]
-
-#### Ubuntu
-
 - [[Ubuntu 14.04 LTS|Source-Installation-(Ubuntu-14.04-LTS)]]
 - [[Ubuntu 15.10|Source-installation-(Ubuntu-15.10)]]
 - [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
+- [[Windows|Source-installation-(PC)]]
 
 ### Interfacing 
 - [[CellProfiler as a Python package|CellProfiler-as-a-Python-package]]
