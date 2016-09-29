@@ -42,7 +42,7 @@ $ brew install wxpython
 #### NumPy
 
 ```sh
-$ pip install numpy
+$ pip install numpy scipy
 ```
 
 ### CellProfiler
