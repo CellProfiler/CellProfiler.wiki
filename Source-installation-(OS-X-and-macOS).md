@@ -13,6 +13,12 @@ Install [Homebrew](http://brew.sh):
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
+#### Java
+
+```sh
+$ brew cask install java
+```
+
 #### MySQL
 
 Install MySQL:
