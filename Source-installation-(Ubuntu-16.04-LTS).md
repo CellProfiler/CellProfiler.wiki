@@ -48,11 +48,17 @@ Finally when you have checked out the version you want, you are ready to start t
 $ sudo pip install --editable .
 ```
 
-Alternatively, you can install CellProfiler into your home directory:
+Alternatively, you can install CellProfiler into your home directory (preferred):
 
 ```
 $ pip install --user --editable . 
 ```
+
+If you get an error `ImportError: No module named Cython.Build` run
+
+```
+pip install --upgrade cython
+``` 
 
 Finally,
 
