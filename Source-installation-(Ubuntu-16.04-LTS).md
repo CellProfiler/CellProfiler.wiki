@@ -17,6 +17,7 @@ $ sudo apt-get install \
     python-matplotlib  \
     python-mysqldb     \
     python-scipy       \
+    python-numpy       \
     python-vigra       \
     python-wxgtk3.0    \
     python-zmq
