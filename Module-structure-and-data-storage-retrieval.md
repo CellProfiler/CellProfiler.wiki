@@ -81,12 +81,16 @@ You can undo edits to the pipeline. You can also group a number of edits togethe
 
 You can receive notifications when something happens to your pipeline. To do this, write a callback function like this:
 
-`   def callback(pipeline, event):`
-`       ....`
+```python
+def callback(pipeline, event):
+    ...
+```
 
 Register as an event listener with the pipeline:
 
-`   pipeline.add_listener(callback)`
+```python
+pipeline.add_listener(callback)
+```
 
 At this point, the callback function will receive notifications when the pipeline is edited and when exceptions happen when the pipeline is run.
 
@@ -130,33 +134,39 @@ Modules can handle some complex setting situations as a pipeline is loaded. A mo
 
 Modules change over time. Developers add settings and this changes how the modules are loaded and saved in a pipeline. You can be a good citizen and make a module capable of loading settings saved with older versions using *variable\_revision\_number* and *upgrade\_settings*. Each module has a variable\_revision\_number and this number is saved in the pipeline. The number correlates with how the settings were saved. If you change *settings*, you should increase the variable\_revision\_number in your module and you should change or override *upgrade\_settings* to account for the changes. For instance, here is *settings* for a hypothetical module:
 
-`   variable_revision_number = 1`
-`   def create_settings(self):`
-`       self.wants_something = cps.Binary('Do you want something?')`
-`   def settings(self):`
-`       return [ self.wants_something ]`
+```python
+variable_revision_number = 1
+def create_settings(self):
+    self.wants_something = cps.Binary('Do you want something?')
+def settings(self):
+    return [ self.wants_something ]
+```
 
 And perhaps we decide that, instead, we want *This*, *That* or *The other*, instead of a simple yes/no choice in a later version. The code might look like this:
 
-`   variable_revision_number = 2`
-`   def create_settings(self):`
-`       self.what_do_i_want = cps.Choice('What do you want?', ['This', 'That', 'The other'])`
-`   def settings(self):`
-`       return [self.what_do_i_want]`
+```python
+variable_revision_number = 2
+def create_settings(self):
+    self.what_do_i_want = cps.Choice('What do you want?', ['This', 'That', 'The other'])
+def settings(self):
+    return [self.what_do_i_want]
+```
 
 Now what happens when we load the old version? Binary gets saved as either "Yes" or "No", but, when we load, Choice is none of those. Your module will show an error and your pipeline is broken. But say that the owner of the module knows that version 1's "No" is version 2's "This" and version 1 "Yes" is "That" in version 2. We can use *upgrade\_settings* to fix it.
 
-`   def upgrade_settings(self, setting_values, variable_revision_number, module_name, from_matlab):`
-`       if variable_revision_number === 1:`
-`            # The first slot in the setting values was "wants_something"`
-`            # and has changed, so we have to rewrite the settings.`
-`            #`
-`            if setting_values[0] === cps.NO:`
-`                setting_values = [ "This" ]`
-`            else:`
-`                setting_values = [ "That" ]`
-`            variable_revision_number = 2`
-`        return setting_values, variable_revision_number, from_matlab`
+```python
+def upgrade_settings(self, setting_values, variable_revision_number, module_name, from_matlab):
+    if variable_revision_number === 1:
+         # The first slot in the setting values was "wants_something"
+         # and has changed, so we have to rewrite the settings.
+         #
+         if setting_values[0] === cps.NO:
+             setting_values = [ "This" ]
+         else:
+             setting_values = [ "That" ]
+         variable_revision_number = 2
+     return setting_values, variable_revision_number, from_matlab
+```
 
 The module will now load the old version, read the old setting value and translate to the new format.
 
@@ -194,29 +204,33 @@ CellProfiler uses the [matplotlib](http://matplotlib.org/) library for display. 
 
 Informational displays have some advantages. The user interface is live during calculation because the "run" method is executed in a worker thread while the user interface runs in the main thread. Informational displays are slightly harder to code, but can be accomplished with a little planning. First, you have to implement the *is\_interactive* method as follows:
 
-`   class MyModule(cellprofiler.modules.CPModule):`
-`       ...`
-`       def is_interactive(self):`
-`           return False`
+```python
+class MyModule(cellprofiler.modules.CPModule):
+    ...
+    def is_interactive(self):
+        return False
+```
 
 This tells CellProfiler that your module's *run* method can be executed in the worker thread. Next, you can optionally store intermediate results in the workspace during run. Many modules (for example, [MeasureImageQuality](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/measureimagequality.py)) collect a table of results for display. These are stored in the workspace's *display\_data*. Here's an example:
 
-`   ...`
-`   def run(self, workspace):`
-`       # Initialize the statistics with a header`
-`       workspace.display_data.statistics = [("Measurement", "Value")]`
-`       ...`
-`       workspace.display_data.labels = labels`
-`       for measurement_name, value in ...:`
-`           workspace.display_data.statistics.append((measurement_name, value))`
+```python
+def run(self, workspace):
+    # Initialize the statistics with a header
+    workspace.display_data.statistics = [("Measurement", "Value")]
+    ...
+    workspace.display_data.labels = labels
+    for measurement_name, value in ...:
+        workspace.display_data.statistics.append((measurement_name, value))
+```
 
 You implement the display separately. CellProfiler makes it easy to create a montage of images, tables and other displays in a window that's reserved for your module (see the documentation for [CPFigure]( https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/gui/cpfigure.py) for a full list). CellProfiler lays out your display in a grid where each grid cell is a subplot. You choose which grid cell displays which plot using x and y coordinates. Here's an example with an image and a table laid out side-by-side:
 
-`   ...`
-`   def display(self, workspace):`
-`       f = workspace.create_or_find_figure(subplots = (1,2))`
-`       f.subplot_imshow_labels(0, 0, workspace.display_data.labels)`
-`       f.subplot_table(0, 1, workspace.display_data.statistics)`
+```python
+def display(self, workspace):
+    f = workspace.create_or_find_figure(subplots = (1,2))
+    f.subplot_imshow_labels(0, 0, workspace.display_data.labels)
+    f.subplot_table(0, 1, workspace.display_data.statistics)
+```
 
 ### <a name="setting">*settings*<a/>
 
@@ -226,16 +240,18 @@ You can see a full list of settings in [settings.py](https://github.com/CellProf
 
 Settings are initialized inside your module's create\_settings method. Here's a simple example:
 
-`   import cellprofiler.settings as cps`
-`   ....`
-`   class MyModule(CPModule):`
-`       def create_settings(self):`
-`           self.my_parameter = cps.Text(`
-`               "Enter a value:", "Default",`
-`               doc = """This setting controls the ....""")`
+```python
+import cellprofiler.settings as cps
+...
+class MyModule(CPModule):
+    def create_settings(self):
+        self.my_parameter = cps.Text(
+            "Enter a value:", "Default",
+            doc = """This setting controls the ....""")
 
-`       def run(self, workspace):`
-`           my_value = self.my_parameter.value`
+    def run(self, workspace):
+        my_value = self.my_parameter.value
+```
 
 The first parameter in cps.Text is the prompt text. The second is the initial value for the setting. "doc" is the documentation for the setting.
 
@@ -247,21 +263,22 @@ CellProfiler has settings that handle a number of different kinds of inputs such
 
 Simple settings are designed to capture values similar to Python's built-in Boolean, string and numeric types. You can use these in comparisons in your code as if they were built-ins, but you have to use the *.value* attribute during numeric operations. Here's an example:
 
-`   ...`
-`       def create_settings(self):`
-`           self.wants_automatic_threshold = cps.Binary(`
-`               "Calculate threshold automatically?", True)`
-`           self.manual_threshold = cps.Float("Enter threshold:", .5)`
-`   ...`
-`       def run(self, workspace):`
-`           if self.wants_automatic_threshold:`
-`               t = self.calculate_threshold(workspace)`
-`               adjustment = self.calculate_adjustment(workspace)`
-`           else:`
-`               t = self.manual_threshold`
-`               adjustment = self.manual_threshold.value * 1.5`
-`           mask = image_pixels > t`
-`           adjusted_image = image_pixels * adjustment`
+```python
+...
+def create_settings(self):
+    self.wants_automatic_threshold = cps.Binary("Calculate threshold automatically?", True)
+    self.manual_threshold = cps.Float("Enter threshold:", .5)
+...
+def run(self, workspace):
+    if self.wants_automatic_threshold:
+        t = self.calculate_threshold(workspace)
+        adjustment = self.calculate_adjustment(workspace)
+    else:
+        t = self.manual_threshold
+        adjustment = self.manual_threshold.value * 1.5
+    mask = image_pixels > t
+    adjusted_image = image_pixels * adjustment
+```
 
 The different types of simple settings are:
 
@@ -278,23 +295,24 @@ You might want to do something if the user presses a button, e.g., add another i
 
 -   ''DoSomething: '' Displays a button that does something when the user presses it. Below is example code that displays a message box when the button is pressed:
 
-`   ...`
-`       def create_settings(self):`
-`           self.my_value = cps.Text("Enter something", "Default")`
-`           self.hello_world = cps.DoSomething(`
-`               "Press me, please", self.hello_world_pressed)`
-`   ...`
-`       def settings(self):`
-`           # Leave out hello_world... there's no value to save or load`
-`           return [self.my_value]`
-`   ... `
-`       def visible_settings(self):`
-`           # Include it here though because we want it to be displayed`
-`           return [self.my_value, self.hello_world]`
-`   ...`
-`       def hello_world_pressed(self):`
-`           import wx`
-`           wx.MessageBox("You entered " + self.my_value.value, "Hello, world")`
+```python
+...
+def create_settings(self):
+    self.my_value = cps.Text("Enter something", "Default")
+    self.hello_world = cps.DoSomething("Press me, please", self.hello_world_pressed)
+    ...
+def settings(self):
+    # Leave out hello_world... there's no value to save or load
+    return [self.my_value]
+... 
+def visible_settings(self):
+    # Include it here though because we want it to be displayed
+    return [self.my_value, self.hello_world]
+...
+def hello_world_pressed(self):
+    import wx
+    wx.MessageBox("You entered " + self.my_value.value, "Hello, world")
+```
 
 The second argument to *DoSomething* is the function to run when the button is pressed.
 
@@ -327,69 +345,71 @@ Modules get their data from images, objects and/or measurements. CellProfiler ha
 
 -   *Provider settings:*These supply a name for an image or object that the module creates. The most widely used providers are the *ImageNameProvider* and *ObjectNameProvider* which provide names for the images and objects created by a module. These names will appear in the choice boxes of the appropriate subscribers. Here's an example of a module that supplies an image of all zeros to subsequent modules:
 
-`   import numpy as np`
-`   import cellprofiler.cpimage as cpi`
-`   import cellprofiler.settings as cps`
-`   `
-`   class ZeroImage(CPModule):`
-`       ...`
-`       def create_settings(self):`
-`           self.image_name = cps.ImageNameProvider("Image name:", "Zeros")`
-`       ...`
-`       def run(self, workspace):`
-`           workspace.image_set.add(self.image_name.value, np.zeros((100,100)))`
+```python
+import numpy as np
+import cellprofiler.cpimage as cpi
+import cellprofiler.settings as cps
+
+class ZeroImage(CPModule):
+    ...
+    def create_settings(self):
+        self.image_name = cps.ImageNameProvider("Image name:", "Zeros")
+    ...
+    def run(self, workspace):
+        workspace.image_set.add(self.image_name.value, np.zeros((100,100)))
+```
 
 -   *Subscriber settings:* These look for matching provider settings in prior modules. The most widely used subscribers are the *ImageNameSubscriber* and *ObjectNameSubscriber* which subscribe to names of images and objects created by a prior module. Here's an example of how to retrieve an image inside your module:
 
-`   import cellprofiler.settings as cps`
-`   class FindImageMaximum(CPModule):`
-`       ...`
-`       def create_settings(self):`
-`           self.image_name = cps.ImageNameSubscriber("Image name:")`
-`       ...`
-`       def run(self, workspace):`
-`           my_image = workspace.image_set.get_image(self.image_name.value)`
-`           my_pixels = my_image.pixel_data`
-`           maximum = my_pixels.max()`
-`           ...`
+```python
+import cellprofiler.settings as cps
+class FindImageMaximum(CPModule):
+    ...
+    def create_settings(self):
+        self.image_name = cps.ImageNameSubscriber("Image name:")
+    ...
+    def run(self, workspace):
+        my_image = workspace.image_set.get_image(self.image_name.value)
+        my_pixels = my_image.pixel_data
+        maximum = my_pixels.max()
+        ...
+```
 
 -   *Measurement setting:* Supplies a measurement name to your module. You might want to feed the measurement results of one module into another; [CalculateMath](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/calculatemath.py) is an obvious example of a module that does this, but you might have more subtle reasons for using measurements such as adjusting a calculation based on some arbitrary measurement made on an object.
 
   
 Measurements are made on images and objects. You have to supply an object name or the keyword, "Image", to the Measurement setting to tell it where to look for measurements. This is done using the *object\_fn* argument to Measurements. Here's a comprehensive example:
 
-`   import cellprofiler.settings as cps`
-`   import cellprofiler.measurements as cpmeas`
-`   ...`
-`   class UseMeasurement(CPModule):`
-`       ...`
-`       def create_settings(self):`
-`           self.wants_image_measurement = cps.Binary(`
-`               "Use an image measurement?", True)`
-`           # We need an object if the user doesn't want an image measurement`
-`           self.object_name = cps.ObjectNameSubscriber(`
-`               "Object name:")`
-`           #`
-`           # Python lets you define functions wherever you want`
-`           # and they get to use the stuff that's lying around`
-`           # inside your function. This lets you write your code`
-`           # right next to where it's used. That makes reading the`
-`           # code simpler.`
-`           #`
-`           def object_fn():`
-`               if self.wants_image_measurement:`
-`                   return cpmeas.IMAGE`
-`               else:`
-`                   return self.object_name.value`
-`           self.measurement = cps.Measurement(`
-`               "Measurement:", object_fn)`
-`      ...`
-`      def run(self, workspace):`
-`          object_name = (cpmeas.IMAGE if self.wants_image_measurement `
-`                         else self.object_name.value)`
-`          value = workspace.measurements.get_current_measurement(`
-`              object_name, self.measurement.value)`
-`          ...`
+```python
+import cellprofiler.settings as cps
+import cellprofiler.measurements as cpmeas
+...
+class UseMeasurement(CPModule):
+    ...
+    def create_settings(self):
+        self.wants_image_measurement = cps.Binary("Use an image measurement?", True)
+        # We need an object if the user doesn't want an image measurement
+        self.object_name = cps.ObjectNameSubscriber("Object name:")
+        #
+        # Python lets you define functions wherever you want
+        # and they get to use the stuff that's lying around
+        # inside your function. This lets you write your code
+        # right next to where it's used. That makes reading the
+        # code simpler.
+        #
+        def object_fn():
+            if self.wants_image_measurement:
+                return cpmeas.IMAGE
+            else:
+                return self.object_name.value
+
+        self.measurement = cps.Measurement("Measurement:", object_fn)
+   ...
+   def run(self, workspace):
+       object_name = (cpmeas.IMAGE if self.wants_image_measurement else self.object_name.value)
+       value = workspace.measurements.get_current_measurement(object_name, self.measurement.value)
+       ...
+```
 
 ### <a name="work">workspace</a>
 
@@ -415,11 +435,15 @@ Segmentation (and other operations) group collections of pixel positions into *o
 
 Each image set's workspace has an object set. This object set is a dictionary that links the name for an object to its representation. You can find the classes for *ObjectSet* and *Objects* [here]( https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/objects.py). You can get objects by name like this:
 
-`   my_objects = workspace.object_set.get_objects("my_objects")`
+```python
+my_objects = workspace.object_set.get_objects("my_objects")
+```
 
 or you can put new ones that you make into the workspace like this:
 
-`   workspace.object_set.add_objects(my_objects, "my_objects")`
+```python
+workspace.object_set.add_objects(my_objects, "my_objects")
+```
 
 You might want to look at how objects are added in a fairly simple module like [FilterObjects](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/filterobjects.py).
 
@@ -427,8 +451,10 @@ You might want to look at how objects are added in a fairly simple module like [
 
 You get an instance of *cellprofiler.objects.Objects* when you call *get\_objects*, not the labels matrix. Most often, you'll only want the labels matrix which is accessible through the "segmented" property. For instance, you might set all pixels in an image that are outside of a labeled object like this:
 
-`   my_objects = workspace.object_set.get_objects("my_objects")`
-`   pixels[my_objects.segmented === 0] = 0`
+```python
+my_objects = workspace.object_set.get_objects("my_objects")
+pixels[my_objects.segmented === 0] = 0
+```
 
 "segmented" represents the final segmentation of your image; typically, there are parts of your image that should be ignored based on the segmentation, for instance, objects partially outside of the field of view. Your segmented objects and the objects to be ignored are accessible through the "unedited\_segmented" property which is a labels matrix with both unfiltered and filtered objects labeled. CellProfiler uses this to allow the unfiltered objects to compete for pixels in a secondary segmentation with the filtered objects; otherwise, the unfiltered objects would extend to cover the space taken up by the filtered objects.
 
@@ -453,34 +479,42 @@ The main purpose of *Image* is to hold onto one image array. This array can eith
 
 Here's a typical example of how an image might be used to generate a derived image:
 
-`   import numpy as np`
-`   import cellprofiler.cpimage as cpi`
-`   pixel_data = img.pixel_data                           # The image intensity data (assumed to be 2d)`
-`   mask = img.mask                                       # The image's ROI, if any`
-`   std_img = np.zeros(pixel_data.shape)                  # Set don't-care pixels to 0`
-`   if np.any(mask):                                      # Make sure there is some ROI`
-`       mean = np.mean(pixel_data[mask])                  # Figure out how many STD each pixel is`
-`       std = np.std(pixel_data[mask])                    # from the mean. [mask] only considers`
-`       std_img[mask] = (pixel_data[mask] - mean) / std   # pixels in the ROI`
-`   std_image = cpi.Image(pixel_data, parent_image = img) # The parent's mask becomes the new image's mask`
+```python
+import numpy as np
+import cellprofiler.cpimage as cpi
+pixel_data = img.pixel_data                           # The image intensity data (assumed to be 2d)
+mask = img.mask                                       # The image's ROI, if any
+std_img = np.zeros(pixel_data.shape)                  # Set don't-care pixels to 0
+if np.any(mask):                                      # Make sure there is some ROI
+    mean = np.mean(pixel_data[mask])                  # Figure out how many STD each pixel is
+    std = np.std(pixel_data[mask])                    # from the mean. [mask] only considers
+    std_img[mask] = (pixel_data[mask] - mean) / std   # pixels in the ROI
+std_image = cpi.Image(pixel_data, parent_image = img) # The parent's mask becomes the new image's mask
+```
 
 #### <a name="imset">ImageSet</a>
 
 CellProfiler keeps your images in an *ImageSet* as it executes your pipeline. You can fetch an image from the image set like this:
 
-`   image_name = self.orig_image_name.value       # my module's image name subscriber`
-`   image = image_set.get_image(image_name)       # I get the image from the image set`
+```python
+image_name = self.orig_image_name.value       # my module's image name subscriber
+image = image_set.get_image(image_name)       # I get the image from the image set
+```
 
 Some algorithms need grayscale, binary or color images; for instance, a morphological skeletonization algorithm operates on binary images. You can get a grayscale image by supplying the must\_be\_grayscale keyword - the image set will combine channels for a color image and it will convert true and false to 1 and 0 for a binary image:
 
-`   grayscale_image = image_set.get_image(image_name, must_be_grayscale = True)`
+```python
+grayscale_image = image_set.get_image(image_name, must_be_grayscale = True)
+```
 
 Similarly, you can supply the must\_be\_color or must\_be\_binary keywords. These guarantee that an image has 3 color channels or that it is a two-dimensional boolean array; *ImageSet* will raise an exception if the image you retrieve is not the correct type.
 
 You can put an image into the image set like this:
 
-`   image_name = self.output_image_name.value     # my module's image name provider`
-`   image_set.add(image_name, image)              # I add an image to the image set`
+```python
+image_name = self.output_image_name.value     # my module's image name provider
+image_set.add(image_name, image)              # I add an image to the image set
+```
 
 Each image set has a dictionary of metadata keys and values: ImageSet.keys. You can use this dictionary to find the image sets that match your metadata values. For instance, one module might load images that have "Plate" and "Well" metadata and another module might load per-plate illumination correction images that only have "Plate" metadata. You can match the illumination correction images with the corresponding regular images by matching the "Plate" metadata values (you may want to use the LoadData module instead, which lets you explicitly specify which images should be loaded for each image set).
 
@@ -488,12 +522,14 @@ Each image set has a dictionary of metadata keys and values: ImageSet.keys. You 
 
 Behind the scenes, *ImageSet* uses *ImageProvider*s. These are promises of images - for images that are loaded from disk or are calculated from aggregates, the ImageProvider doesn't actually have an image until the first time that someone asks for the image. You can use an *ImageProvider* to efficiently supply the same image to every image set in a group:
 
-`   def prepare_group(self, pipeline, image_set_list, grouping, image_numbers):`
-`       ...`
-`       for image_number in image_numbers:`
-`           image_set_index = image_number - 1 # a legacy of CellProfiler's Matlab roots is 1-based indexed image_numbers`
-`           image_set = image_set_list.get_image_set(image_set_index)`
-`           image_set.providers.append(my_provider)`
+```python
+def prepare_group(self, pipeline, image_set_list, grouping, image_numbers):
+    ...
+    for image_number in image_numbers:
+        image_set_index = image_number - 1 # a legacy of CellProfiler's Matlab roots is 1-based indexed image_numbers
+        image_set = image_set_list.get_image_set(image_set_index)
+        image_set.providers.append(my_provider)
+```
 
 Typically, you'll use the *VanillaImageProvider* if you use one at all. This is just a plain-vanilla image provider that holds an already-created image. You can look at [loadimages.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/loadimages.py) and [makeprojection.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/makeprojection.py) for more complex examples.
 
@@ -511,36 +547,42 @@ CellProfiler saves measurements made on images and objects in the *Measurements*
 
 Most modules only save measurements. You can use the *add\_image\_measurement* method to record an image-wide measurement made on the current image set. For instance:
 
-`   import numpy as np`
-`   image_name = self.image_name.value`
-`   image = workspace.image_set.get_image(image_name)`
-`   standard_deviation = np.std(image.pixel_data)`
-`   measurement_name = "Statistics_StandardDeviation_" + image_name`
-`   workspace.measurements.add_image_measurement(measurement_name, standard_deviation)`
+```python
+import numpy as np
+image_name = self.image_name.value
+image = workspace.image_set.get_image(image_name)
+standard_deviation = np.std(image.pixel_data)
+measurement_name = "Statistics_StandardDeviation_" + image_name
+workspace.measurements.add_image_measurement(measurement_name, standard_deviation)
+```
 
 You can use the *add\_measurement* method to record object measurements for the current image set. You should store object measurements in a one-dimensional numpy array with one element per object. For instance:
 
-`   from cellprofiler.cpmath.cpmorphology import centers_of_labels`
-`   objects_name = self.objects_name.value`
-`   objects = workspace.object_set.get_objects(objects_name)`
-`   labels = objects.segmented`
-`   i,j = np.mgrid[labels.shape[0], labels.shape[1]]`
-`   i_center, j_center = centers_of_labels(labels)`
-`   assert isinstance(i_center, np.array)              # make sure that we're storing an array`
-`   assert tuple(i_center.shape) === (np.max(labels),)  # make sure it's 1-d and has measurement per label`
-`   measurement_name = "Location_Center_Y"`
-`   workspace.measurements.add_measurement(objects_name, measurement_name, i_center)`
+```python
+from cellprofiler.cpmath.cpmorphology import centers_of_labels
+objects_name = self.objects_name.value
+objects = workspace.object_set.get_objects(objects_name)
+labels = objects.segmented
+i,j = np.mgrid[labels.shape[0], labels.shape[1]]
+i_center, j_center = centers_of_labels(labels)
+assert isinstance(i_center, np.array)              # make sure that we're storing an array
+assert tuple(i_center.shape) === (np.max(labels),)  # make sure it's 1-d and has measurement per label
+measurement_name = "Location_Center_Y"
+workspace.measurements.add_measurement(objects_name, measurement_name, i_center)
+```
 
 Some modules use measurements made by prior modules. You can get the image and object measurements for the current image set using *get\_current\_image\_measurement* and *get\_current\_measurement*. For example:
 
-`   objects_name = self.objects_name.value`
-`   speckles_name = self.speckles_name.value`
-`   # Get the total # of speckles in the image (a single number)`
-`   total_speckles = workspace.measurements.get_current_image_measurement("Count_"+speckles_name)`
-`   scount = "Children_" + speckles_name + "_Count"`
-`   # Get the numpy array of speckle counts for each object`
-`   speckles_per_object = workspace.measurements.get_current_measurement(objects_name, scount)`
-`   fraction_of_speckles = speckles_per_object.astype(float) / float(total_speckles)`
+```python
+objects_name = self.objects_name.value
+speckles_name = self.speckles_name.value
+# Get the total # of speckles in the image (a single number)
+total_speckles = workspace.measurements.get_current_image_measurement("Count_"+speckles_name)
+scount = "Children_" + speckles_name + "_Count"
+# Get the numpy array of speckle counts for each object
+speckles_per_object = workspace.measurements.get_current_measurement(objects_name, scount)
+fraction_of_speckles = speckles_per_object.astype(float) / float(total_speckles)
+```
 
 #### <a name="hierarchy">Hierarchy of feature names</a>
 
