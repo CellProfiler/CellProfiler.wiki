@@ -7,6 +7,7 @@ Here is what we are planning next:
 * process and analyze three-dimensional volumes (Co-funded by the Allen Institute for Cell Science and the NIH)
 * [parallel](https://en.wikipedia.org/wiki/Parallel_algorithm) and [out-of-core](https://en.wikipedia.org/wiki/Out-of-core_algorithm) processing and analysis
 * Python 3.5 compatibility
+* simpler and more stable integration with other open-source bioimaging software projects, like ilastik, ImageJ, and OMERO
 
 # Modules
 
