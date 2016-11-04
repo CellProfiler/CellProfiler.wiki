@@ -32,12 +32,9 @@ Deprecated versions:
 
 We perform regular builds of our source code for both CellProfiler and CellProfiler Analyst. They are not as heavily vetted as our releases, but are available [here](TrunkBuild "wikilink").
 
-### <a name="mail">Mailing Lists</a>
+### <a name="mail">Mailing Lists/Discussion</a>
 
-In December 2015, we discontinued the use of the CP-dev mailing list. Please post and questions or comments to the CellProfiler forum.
-
-- For CellProfiler developers: [CP-Dev](http://forum.cellprofiler.org/c/CP-dev)
-- For CellProfiler Analyst developers: [CPA-Dev](http://forum.cellprofiler.org/c/cpa-dev)
+In December 2015, we discontinued the use of the CP-dev mailing list. Please post and questions or comments to the CellProfiler forum or to Github.
 
 ### <a name="release">Release notes</a>
 
