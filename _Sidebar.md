@@ -26,7 +26,7 @@
 - [[Adapting CellProfiler to a LIMS environment]]
 
 ### Contributing and filing issues
-- [[Contributing]]
+- [[Orientation to CellProfiler code]]
 - [[Module structure and data storage retrieval]]
 - [[How to file new issues]]
 
