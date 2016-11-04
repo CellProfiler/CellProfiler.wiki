@@ -1,10 +1,7 @@
 ## CellProfiler Wiki
 
 [[Home]]
-
-### Project overview
-- [[Project history|Project-history]]
-- [[Roadmap|CellProfiler-roadmap]]
+[[Roadmap|CellProfiler-roadmap]]
 
 ### CellProfiler release notes
 - [[Short notes|CellProfiler-release-notes]]
