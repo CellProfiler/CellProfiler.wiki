@@ -26,7 +26,7 @@ The source code for the CellProfiler project is hosted in Git repositories admin
 Deprecated versions:
 
 -   CellProfiler 1.0 (MATLAB, no longer under development): <https://github.com/CellProfiler/CellProfiler1.0>
--   CellProfiler Analyst 1.0 (Java 1.6, no longer under development): <https://svn.broadinstitute.org/CellProfiler/trunk/oldCPA/>
+-   CellProfiler Analyst 1.0 (Java 1.6, no longer under development); formerly located at https://svn.broadinstitute.org/CellProfiler/trunk/oldCPA/
 
 ### <a name="nightly">Nightly Builds</a>
 
