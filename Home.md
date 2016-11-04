@@ -44,7 +44,7 @@ Release note [summaries](https://github.com/CellProfiler/CellProfiler/wiki/CellP
 
 Most users should use the [CellProfiler forum](http://forum.cellprofiler.org) to ask for help and report issues. We monitor the forum and may be able to help you find a workaround for the problem. If you have discovered a new bug, we will take care of filing a bug report on your behalf and include all necessary technical information.
 
-The [issue tracker](https://github.com/CellProfiler/CellProfiler/issues) on Github is primarily for developer of CellProfiler and related software. For non-developers, please post questions with attachments on our [Forum](http://forum.cellprofiler.org/). Please attach sufficient information to reproduce the bug. For many bugs, it is appropriate to attach a CellProfiler pipeline and an image. Please visit the [FAQ page](http://forum.cellprofiler.org/faq) on our Forum for more information. 
+The [issue tracker](https://github.com/CellProfiler/CellProfiler/issues) on Github is primarily for developer of CellProfiler and related software. For non-developers, please post questions with attachments on our [Forum](http://forum.cellprofiler.org/). Please attach sufficient information to reproduce the bug. For many bugs, it is appropriate to attach a CellProfiler pipeline and an image. Please see the [Posting Tips](http://forum.cellprofiler.org/t/before-posting-tips/2805) on our Forum for more information. 
 
 ### <a name="road">Roadmap</a>
 
