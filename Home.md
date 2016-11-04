@@ -30,7 +30,7 @@ Deprecated versions:
 
 ### <a name="trunk">Trunk Builds</a>
 
-We perform regular builds of our source code for both CellProfiler and CellProfiler Analyst. They are not as heavily vetted as our releases, but are available [here](TrunkBuild "wikilink").
+We perform regular builds of our source code for both CellProfiler and CellProfiler Analyst. They are not as heavily vetted as our releases, but are available [here](http://cellprofiler.org/releases/).
 
 ### <a name="mail">Mailing Lists/Discussion</a>
 
