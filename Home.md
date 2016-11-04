@@ -34,7 +34,7 @@ We perform regular builds of our source code for both CellProfiler and CellProfi
 
 ### <a name="mail">Mailing Lists/Discussion</a>
 
-In December 2015, we discontinued the use of the CP-dev mailing list. Please post and questions or comments to the CellProfiler forum or to Github.
+In December 2015, we discontinued the use of the CP-dev mailing list. Please post and questions or comments to the [CellProfiler forum](http://forum.cellprofiler.org/) or to [Github](https://github.com/CellProfiler/CellProfiler/issues).
 
 ### <a name="release">Release notes</a>
 
