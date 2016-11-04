@@ -6,7 +6,7 @@ Release versions (including past versions) are available at [www.cellprofiler.or
 
 # Table of Contents
 1. [Source code](#source)
-1. [Trunk Builds](#trunk)
+1. [Nightly Builds](#nightly)
 1. [Mailing Lists](#mail)
 1. [Release notes](#release)
 1. [Bugs and Feature Requests](#bug)
@@ -28,7 +28,7 @@ Deprecated versions:
 -   CellProfiler 1.0 (MATLAB, no longer under development): <https://github.com/CellProfiler/CellProfiler1.0>
 -   CellProfiler Analyst 1.0 (Java 1.6, no longer under development): <https://svn.broadinstitute.org/CellProfiler/trunk/oldCPA/>
 
-### <a name="trunk">Trunk Builds</a>
+### <a name="nightly">Nightly Builds</a>
 
 We perform regular builds of our source code for both CellProfiler and CellProfiler Analyst. They are not as heavily vetted as our releases, but are available [here](http://cellprofiler.org/releases/).
 
