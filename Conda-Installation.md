@@ -13,6 +13,11 @@ Install the following:
 * [Microsoft Visual C++ Compiler for Python 2.7](http://aka.ms/vcpython27)
     *  A compiler and set of system headers necessary for producing binary wheels for Python 2.7 packages. Conda is cross-platform in part through the use of [Python wheels](https://packaging.python.org/installing/#source-distributions-vs-wheels).
 
+## Mac Only
+Install the following:
+* [Xcode](https://itunes.apple.com/us/app/xcode/id497799835)
+    * Developer tools for Mac that contains compilers necessary to run CellProfiler from source.
+
 # Environment Files
 Environment files describe a coding environment in YAML. Here is an example of an environment that is for running the CellProfiler master branch:
 
@@ -52,9 +57,9 @@ From a command line, `cd` to the directory that contains the environment file. T
 
 Verify the creation of the environment with `conda info --envs`.
 
-Activate this environment with the command `activate cellprofiler`.
+Activate this environment with the command `activate cellprofiler` in Windows and `source activate cellprofiler` in Mac.
 
-Exit the environment with `deactivate`.
+Exit the environment with `deactivate` in Windows and `source deactivate` in Mac.
 
 Once inside the environment, run CellProfiler with `python CellProfiler.py`. The *.py* file will be in a directory `./src/<NAME-OF-EGG>`. The root of the directory is the folder that contains the environment file. The `<NAME-OF-EGG>` is the text defined by `#egg=XXXXX` within the environment file.
 
