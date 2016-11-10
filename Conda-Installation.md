@@ -1,5 +1,5 @@
 # Introduction to Conda
-[Conda](http://conda.pydata.org/docs/) is a package manager that can simplify and self-document the installation of python software from source. Conda also manages programming environments in a manner similar to [virtualenv](https://virtualenv.pypa.io/en/stable/). These environments organize a collection of packages for a particular programming purpose, e.g. running CellProfiler from source, and isolates them from other Conda environments. This isolation prevents conflict between packages with the same name, which is common when working with different versions of the same package. For instance, environments can be created for the branches of CellProfiler, so these branches of CellProfiler will run independently of each other just like how git keeps the code branches separated for writing code.
+[Conda](http://conda.pydata.org/docs/) is a package manager that can simplify and self-document the installation of python software from source. Conda also manages programming environments in a manner similar to [virtualenv](https://virtualenv.pypa.io/en/stable/). These environments organize a collection of packages for a particular programming purpose, e.g. running CellProfiler from source, and isolates them from other Conda environments. This isolation prevents conflict between packages with the same name, which is common when working with different versions of the same package. For instance, environments can be created for the branches of CellProfiler, so these branches of CellProfiler will run independently of each other just like how git keeps the code branches separated for writing conflict-free code.
 
 # Installation
 ## Windows
@@ -15,13 +15,12 @@ Install the following:
 # Environment Files
 These files describe a coding environment in YAML. Here is an example of an environment that is for running the CellProfiler master branch:
 
-    # run: conda env create -f environment.yml
     name: cellprofiler
     # in order of priority: lowest (top) to highest (bottom)
     channels:
       - bioconda
-      - cyclus # java-jdk for windows
-      - conda-forge # libxml2 for windows
+      - cyclus
+      - conda-forge
     dependencies:
       - python=2.7
       - matplotlib
@@ -45,3 +44,8 @@ These files describe a coding environment in YAML. Here is an example of an envi
         - prokaryote
         - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@master#egg=cellprofiler"
 
+Save the above text in a text file with a name such as *environment.yml*. From a command line, `cd` to the directory that contains the environment file. Then, create the environment with this command, `conda env create -f environment.yml`. Verify the creation of the environment with `conda info --envs`.
+
+Activate this environment with the command `activate cellprofiler`. Exit the environment with `deactivate`.
+
+Once inside the environment, run CellProfiler with `python CellProfiler.py`
