@@ -19,6 +19,7 @@ Environment files describe a coding environment in YAML. Here is an example of a
     name: cellprofiler-master
     # in order of priority: lowest (top) to highest (bottom)
     channels:
+      - goodman
       - bioconda
       - cyclus
       - conda-forge
@@ -26,6 +27,7 @@ Environment files describe a coding environment in YAML. Here is an example of a
       - python=2.7
       - matplotlib
       - wxpython
+      - mysql-python
       - lxml
       - libxml2
       - libxslt
