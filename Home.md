@@ -1,20 +1,6 @@
-**Table of Contents**       *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
 This wiki orients developers to CellProfiler-related resources, the structure of CellProfiler’s code, the details of how modules function, the proper use of settings and their display in the user interface, and how image and object measurements are processed and stored.
 
-Release versions (including past versions) are available at [www.cellprofiler.org](http://www.cellprofiler.org).
-
-# Table of Contents
-1. [Source code](#source)
-1. [Nightly Builds](#nightly)
-1. [Mailing Lists](#mail)
-1. [Release notes](#release)
-1. [Bugs and Feature Requests](#bug)
-1. [Roadmap](#road)
-1. [In a LIMS/cluster environment](#LIMS)
-
-Developer resources
--------------------
+Release versions of CellProfiler (including past versions) are available at [www.cellprofiler.org](http://www.cellprofiler.org).
 
 ### <a name="source">Source code</a>
 
@@ -32,23 +18,13 @@ Deprecated versions:
 
 We perform regular builds of our source code for both CellProfiler and CellProfiler Analyst. They are not as heavily vetted as our releases, but are available [here](http://cellprofiler.org/releases/).
 
-### <a name="mail">Mailing Lists/Discussion</a>
+### <a name="mail">Mailing Lists/Discussion/Bugs/Feature Requests</a>
 
-In December 2015, we discontinued the use of the CP-dev mailing list. Please post and questions or comments to the [CellProfiler forum](http://forum.cellprofiler.org/) or to [Github](https://github.com/CellProfiler/CellProfiler/issues).
-
-### <a name="release">Release notes</a>
-
-Release note [summaries](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes) and [detailed descriptions](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed) are available for each version of CellProfiler.
-
-### <a name="bug">Bugs and Feature Requests</a>
+Please post and questions or comments to the [CellProfiler forum](http://forum.cellprofiler.org/) or to [Github](https://github.com/CellProfiler/CellProfiler/issues); you can sign up for email notifications within.
 
 Most users should use the [CellProfiler forum](http://forum.cellprofiler.org) to ask for help and report issues. We monitor the forum and may be able to help you find a workaround for the problem. If you have discovered a new bug, we will take care of filing a bug report on your behalf and include all necessary technical information.
 
 The [issue tracker](https://github.com/CellProfiler/CellProfiler/issues) on Github is primarily for developer of CellProfiler and related software. For non-developers, please post questions with attachments on our [Forum](http://forum.cellprofiler.org/). Please attach sufficient information to reproduce the bug. For many bugs, it is appropriate to attach a CellProfiler pipeline and an image. Please see the [Posting Tips](http://forum.cellprofiler.org/t/before-posting-tips/2805) on our Forum for more information. 
-
-### <a name="road">Roadmap</a>
-
-The developer community contributes to a [Roadmap](https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-roadmap) for future development of CellProfiler.
 
 ### <a name="LIMS">In a LIMS/cluster environment</a>
 
