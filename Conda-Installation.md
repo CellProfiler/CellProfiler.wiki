@@ -19,7 +19,7 @@ Install the following:
     * Developer tools for Mac that contains compilers necessary for producing binary wheels for Python 2.7 packages.
 
 # Environment Files
-Environment files describe a coding environment in YAML. Here is an example of an environment that is for running the CellProfiler master branch:
+Environment files describe a coding environment in YAML. Here is an example of an environment file for running the CellProfiler master branch:
 
     name: cellprofiler-master
     # in order of priority: lowest (top) to highest (bottom)
@@ -51,15 +51,15 @@ Environment files describe a coding environment in YAML. Here is an example of a
         - prokaryote
         - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@master#egg=cellprofiler-master"
 
-Save the above text in a text file with a name such as *environment.yml*.
+1. Save the above text in a text file with a name such as *environment.yml*.
 
-From a command line, `cd` to the directory that contains the environment file. Then, create the environment with this command, `conda env create -f environment.yml`.
+1. From a command line, `cd` to the directory that contains the environment file. Then, create the environment with this command, `conda env create -f environment.yml`.
 
-Verify the creation of the environment with `conda info --envs`.
+1. Verify the creation of the environment with `conda info --envs`.
 
-Activate this environment with the command `activate cellprofiler` in Windows and `source activate cellprofiler` in Mac.
+1. Activate this environment with the command `activate cellprofiler` in Windows and `source activate cellprofiler` in Mac.
 
-Exit the environment with `deactivate` in Windows and `source deactivate` in Mac.
+1. Exit the environment with `deactivate` in Windows and `source deactivate` in Mac.
 
 Once inside the environment, run CellProfiler with `python CellProfiler.py` in Windows and `pythonw CellProfiler.py` in Mac. The *.py* file will be in a directory `./src/<NAME-OF-EGG>`. The root of the directory is the folder that contains the environment file. The `<NAME-OF-EGG>` is the text defined by `#egg=XXXXX` within the environment file.
 
