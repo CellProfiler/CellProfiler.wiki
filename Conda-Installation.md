@@ -16,7 +16,7 @@ Install the following:
 ## Mac Only
 Install the following:
 * [Xcode](https://itunes.apple.com/us/app/xcode/id497799835)
-    * Developer tools for Mac that contains compilers necessary to run CellProfiler from source.
+    * Developer tools for Mac that contains compilers necessary for producing binary wheels for Python 2.7 packages.
 
 # Environment Files
 Environment files describe a coding environment in YAML. Here is an example of an environment that is for running the CellProfiler master branch:
