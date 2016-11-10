@@ -57,7 +57,7 @@ Exit the environment with `deactivate`.
 Once inside the environment, run CellProfiler with `python CellProfiler.py`
 
 ## Using a different branch of CellProfiler
-Additional branches of CellProfiler can be built in new environments by updating the *--editable=git* line at the bottom of the example environment file. For example, to run the beta version of CellProfiler:
+Additional branches of CellProfiler can be built in new environments by updating the *name: XXXXX* **and** *--editable=git* line at the bottom of the example environment file. For example, to run the beta version of CellProfiler change the git line as follows:
 
     - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@beta#egg=cellprofiler-beta"
 
