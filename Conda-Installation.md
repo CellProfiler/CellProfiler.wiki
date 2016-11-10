@@ -30,7 +30,6 @@ Environment files describe a coding environment in YAML. Here is an example of a
       - libxml2
       - libxslt
       - cython
-      - mysql-python
       - numpy
       - scipy
       - pyzmq
@@ -40,6 +39,7 @@ Environment files describe a coding environment in YAML. Here is an example of a
       - javabridge
       - pip
       - pip:
+        - mysql-python
         - python-bioformats
         - centrosome
         - prokaryote
