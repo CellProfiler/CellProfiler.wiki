@@ -13,9 +13,9 @@ Install the following:
     * The minimum set of tools needed to use the Conda package manager. It includes Conda in the installation.
 
 # Environment Files
-These files describe a coding environment in YAML. Here is an example of an environment that is for running the CellProfiler master branch:
+Environment files describe a coding environment in YAML. Here is an example of an environment that is for running the CellProfiler master branch:
 
-    name: cellprofiler
+    name: cellprofiler-master
     # in order of priority: lowest (top) to highest (bottom)
     channels:
       - bioconda
@@ -42,10 +42,25 @@ These files describe a coding environment in YAML. Here is an example of an envi
         - python-bioformats
         - centrosome
         - prokaryote
-        - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@master#egg=cellprofiler"
+        - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@master#egg=cellprofiler-master"
 
-Save the above text in a text file with a name such as *environment.yml*. From a command line, `cd` to the directory that contains the environment file. Then, create the environment with this command, `conda env create -f environment.yml`. Verify the creation of the environment with `conda info --envs`.
+Save the above text in a text file with a name such as *environment.yml*.
 
-Activate this environment with the command `activate cellprofiler`. Exit the environment with `deactivate`.
+From a command line, `cd` to the directory that contains the environment file. Then, create the environment with this command, `conda env create -f environment.yml`.
+
+Verify the creation of the environment with `conda info --envs`.
+
+Activate this environment with the command `activate cellprofiler`.
+
+Exit the environment with `deactivate`.
 
 Once inside the environment, run CellProfiler with `python CellProfiler.py`
+
+## Using a different branch of CellProfiler
+Additional branches of CellProfiler can be built in new environments by updating the *--editable=git* line at the bottom of the example environment file. For example, to run the beta version of CellProfiler:
+
+    - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@beta#egg=cellprofiler-beta"
+
+Another example for running a feature branch:
+
+    - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@features/pixel_classifier#egg=cellprofiler-features-pixel_classifier"
