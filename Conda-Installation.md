@@ -55,10 +55,10 @@ Activate this environment with the command `activate cellprofiler`.
 
 Exit the environment with `deactivate`.
 
-Once inside the environment, run CellProfiler with `python CellProfiler.py`
+Once inside the environment, run CellProfiler with `python CellProfiler.py`. The *.py* file will be in a directory `./src/<NAME-OF-EGG>`. The root of the directory is the folder that contains the environment file. The `<NAME-OF-EGG>` is the text defined by `#egg=XXXXX` within the environment file.
 
 ## Using a different branch of CellProfiler
-Additional branches of CellProfiler can be built in new environments by updating the *name: XXXXX* **and** *--editable=git* line at the bottom of the example environment file. For example, to run the beta version of CellProfiler change the git line as follows:
+Additional branches of CellProfiler can be built in new environments by updating the `name: XXXXX` **and** `--editable=git` line at the bottom of the example environment file. For example, to run the beta version of CellProfiler change the git line as follows:
 
     - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@beta#egg=cellprofiler-beta"
 
