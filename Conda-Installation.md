@@ -6,7 +6,7 @@ Install the following:
 * [Git](https://git-scm.com/download)
     * The magic behind [GitHub](https://github.com/open-source), which hosts many open-source projects including CellProfiler.
 * [Miniconda](http://conda.pydata.org/miniconda.html)
-    * The minimum set of tools needed to use the Conda package manager. It includes Conda in the installation.
+    * The minimum set of tools needed to use the Conda package manager. It includes Python and Conda in the installation. CellProfiler is currently written in Python 2.7, so install this version of Miniconda.
 
 ## Windows Only
 Install the following:
