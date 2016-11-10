@@ -10,7 +10,7 @@
 
 ### Installation
 
-- [[Conda-Installation]]
+- [[Conda|Conda-Installation]]
 - [[Linux|Source-installation-(Linux)]]
 - [[macOS and OS X|Source-installation-(OS-X-and-macOS)]]
 - [[Ubuntu 9.10|Source-installation-(Ubuntu-9.10)]]
