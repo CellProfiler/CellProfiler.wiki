@@ -1,11 +1,3 @@
-Note about Windows 64 Installation
-----------------------------------
-
-We've developed an unconventional method for installing the dependencies needed for the Windows 64 version that seems to be reliable and that has far fewer steps than the traditional method. You're welcome to try it: [Experimental-64-bit-Windows-developer-install](https://github.com/CellProfiler/CellProfiler/wiki/Experimental-64-bit-developer-install) Afterwards, you will need to install the javabridge and python-bioformats packages:
-
-`   pip install javabridge`
-`   pip install python-bioformats`
-
 Accessing CellProfiler 2.0 Source Code
 --------------------------------------
 
