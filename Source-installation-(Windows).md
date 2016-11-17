@@ -4,7 +4,7 @@ Accessing CellProfiler 2.0 Source Code
 -   To obtain the source code from our GitHub repository, you will need to install Git: [instructions](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 -   For those adverse to command lines, we recommend using [GitHub for Windows](http://windows.github.com/) (GFW)
 -   After installing GFW, to clone the CellProfiler GitHub repo, do the following:
-    -   Browse to the CellProfiler GitHub[page](https://github.com/CellProfiler/CellProfiler)
+    -   Browse to the [CellProfiler GitHub page](https://github.com/CellProfiler/CellProfiler)
     -   Drag the URL for the repository from your browser onto GFW.
     -   It should prompt for the location of the cloned repo. By default, it will place the repository under C:\\Users\\&lt;username&gt;\\Documents\\GitHub (in Windows 7/Vista). If you want to place it elsewhere, you can move the cloned folder to a location of your choosing. If you select "Open this repo" in GFW (click on the small right arrow), it will ask for the new location which you can specify with "Find It".
 
