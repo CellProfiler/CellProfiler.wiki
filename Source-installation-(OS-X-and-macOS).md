@@ -60,6 +60,11 @@ $ git clone https://github.com/CellProfiler/CellProfiler.git $HOME/CellProfiler
 
 $ pip install --editable $HOME/CellProfiler
 ```
+(Note, if you get the `NameError: name 'sys_platform' is not defined` error at this point, you can try 
+```
+$ pip uninstall distribute
+$ pip install setuptools
+```
 
 ## Usage
 
