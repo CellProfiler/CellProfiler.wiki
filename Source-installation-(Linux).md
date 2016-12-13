@@ -1,7 +1,9 @@
 # CentOS 6
-Unless you need the Developer's Version of CellProfiler, the easiest way to get CellProfiler running on CentOS 6 is to install the compiled version with yum. Instructions can be found here: <http://cellprofiler.org/linux.html>
-
-There are currently no instructions how to install on CentOS 6 from source.
+- Install the Java Development Kit (JDK)
+- Install Python
+- Install Cython, matplotlib, NumPy, and SciPy with pip
+- Clone the CellProfiler repository
+- Run `pip install -e .` from the CellProfiler directory
 
 # Ubuntu 16.04 LTS
 https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Ubuntu-16.04-LTS)
