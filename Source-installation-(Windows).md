@@ -1,5 +1,6 @@
 Accessing CellProfiler 2.0 Source Code
 --------------------------------------
+[*An alternative Windows installation uses miniconda.*](https://github.com/CellProfiler/CellProfiler/wiki/Conda-Installation)
 
 -   To obtain the source code from our GitHub repository, you will need to install Git: [instructions](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 -   For those adverse to command lines, we recommend using [GitHub for Windows](http://windows.github.com/) (GFW)
