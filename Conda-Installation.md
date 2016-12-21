@@ -57,7 +57,7 @@ Environment files describe a coding environment in YAML. Here is an example of a
 
 1. Verify the creation of the environment with `conda info --envs`.
 
-1. Activate this environment with the command `activate cellprofiler` in Windows and `source activate cellprofiler` in Mac, where you replace the 'cellprofiler' with whatever path is return by the previous `conda info --envs` command.
+1. Activate this environment with the command `activate cellprofiler` in Windows and `source activate cellprofiler` in Mac, where you replace the 'cellprofiler' with whatever path is returned by the previous `conda info --envs` command.
 
     1. Exit the environment with `deactivate` in Windows and `source deactivate` in Mac.
 
