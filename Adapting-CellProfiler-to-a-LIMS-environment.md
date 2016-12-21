@@ -1,5 +1,7 @@
 At the Broad Institute, we split a CellProfiler analysis into a number of small jobs which are run on separate cores in a headless mode. CellProfiler is optimized to run analyses headless on a single thread in order to get predictable concurrency with one CellProfiler instance per blade core. There are command-line switches that let you execute a partial analysis, there are switches that let you specify the inputs and outputs and there are modules whose primary target environment is a lab information system. This page describes some best practices for integrating CellProfiler into your LIMS workflow.
 
+CellProfiler can be also run in the cloud for distributing jobs among many machines. We have scripts and configuration files for running CellProfiler in distributed mode using the Amazon Web Services platform. If you are interested in this setup, visit the [Distributed-CellProfiler](https://github.com/CellProfiler/Distributed-CellProfiler) project page to get more details.
+
 #Table of Contents
 1. [Strategy choice: LoadData and/or CreateBatchFiles](#strat)
   * [LoadData](#load)
