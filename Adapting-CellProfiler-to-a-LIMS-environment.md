@@ -2,6 +2,8 @@ At the Broad Institute, we split a CellProfiler analysis into a number of small 
 
 CellProfiler can be also run in the cloud for distributing jobs among many machines. We have scripts and configuration files for running CellProfiler in distributed mode using the [Amazon Web Services](https://aws.amazon.com/) platform. If you are interested in this setup, visit the [Distributed-CellProfiler](https://github.com/CellProfiler/Distributed-CellProfiler/wiki) project page to get more details.
 
+You might wish to take a look at [this paper from Novartis] and others (http://journals.sagepub.com/doi/full/10.1177/1087057116679993) describing Jenkins-CI, "an Open-Source Continuous Integration System, as a Scientific Data and Image-Processing Platform".
+
 #Table of Contents
 1. [Strategy choice: LoadData and/or CreateBatchFiles](#strat)
   * [LoadData](#load)
