@@ -90,6 +90,7 @@ rm -fr /usr/lib/python2.7/dist-packages/*
 
 ```
 mkdir ~/tmp && cd ~/tmp
+sudo apt-get install unzip
 wget http://d1zymp9ayga15t.cloudfront.net/content/Examplezips/ExampleHumanImages.zip && unzip ExampleHumanImages.zip
 find $PWD/ExampleHumanImages -name "*.tif"  > filelist.txt 
 cellprofiler -r -c -p  ExampleHumanImages/ExampleHuman.cppipe --file-list=$PWD/filelist.txt -o .
