@@ -20,6 +20,7 @@ Install the following:
 ## Linux (e.g. Ubuntu) Only
 Nothing:
 * git and everything else you need is part of the base distro.
+
 # Environment Files
 Environment files describe a coding environment in YAML. Here is an example of an environment file for running the CellProfiler master branch:
 ```
