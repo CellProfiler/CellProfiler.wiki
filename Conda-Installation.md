@@ -1,13 +1,12 @@
 # Introduction to Conda
-[Conda](http://conda.pydata.org/docs/) is a package manager that can simplify and self-document the installation of python software from source. Conda also manages programming environments in a manner similar to [virtualenv](https://virtualenv.pypa.io/en/stable/). These environments organize a collection of packages for a particular programming purpose, e.g. running CellProfiler from source, and isolates them from other Conda environments. This isolation prevents conflict between packages with the same name, which is common when working with different versions of the same package. For instance, environments can be created for the branches of CellProfiler, so these branches of CellProfiler will run independently of each other just like how git keeps the code branches separated for writing code.
+[Conda](http://conda.pydata.org/docs/) is a package manager that can simplify and self-document the installation of python software from source. Conda also manages programming environments in a manner similar to [virtualenv](https://virtualenv.pypa.io/en/stable/) or [pyenv](https://github.com/yyuu/pyenv). These environments organize a collection of packages for a particular programming purpose, e.g. running CellProfiler from source, and isolates them from other Conda environments. This isolation prevents conflict between packages with the same name, which is common when working with different versions of the same package. For instance, environments can be created for the branches of CellProfiler, so these branches of CellProfiler will run independently of each other just like how git keeps the code branches separated for writing code.
 
 # Installation
 Install the following:
 * [Git](https://git-scm.com/download)
     * The magic behind [GitHub](https://github.com/open-source), which hosts many open-source projects including CellProfiler.
 * [Miniconda](http://conda.pydata.org/miniconda.html)
-    * The minimum set of tools needed to use the Conda package manager. It includes Python and Conda in the installation. CellProfiler is currently written in Python 2.7, so install this version of Miniconda.
-
+    * The minimum set of tools needed to use the Conda package manager. It includes Python and Conda in the installation.
 ## Windows Only
 Install the following:
 * [Microsoft Visual C++ Compiler for Python 2.7](http://aka.ms/vcpython27)
@@ -18,6 +17,9 @@ Install the following:
 * [Xcode](https://itunes.apple.com/us/app/xcode/id497799835)
     * Developer tools for Mac that contains compilers necessary for producing binary wheels for Python 2.7 packages.
 
+## Linux (e.g. Ubuntu) Only
+Nothing:
+* git and everything else you need is part of the base distro.
 # Environment Files
 Environment files describe a coding environment in YAML. Here is an example of an environment file for running the CellProfiler master branch:
 
@@ -49,7 +51,7 @@ Environment files describe a coding environment in YAML. Here is an example of a
         - python-bioformats
         - centrosome
         - prokaryote
-        - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@master#egg=cellprofiler-master"
+        - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@master#egg=cellprofiler-nightly"
 
 1. Save the above text in a text file with a name such as *environment.yml*.
 
