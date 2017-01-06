@@ -22,37 +22,40 @@ Nothing:
 * git and everything else you need is part of the base distro.
 # Environment Files
 Environment files describe a coding environment in YAML. Here is an example of an environment file for running the CellProfiler master branch:
-
-    name: cellprofiler-master
-    # in order of priority: lowest (top) to highest (bottom)
-    channels:
-      - goodman
-      - bioconda
-      - cyclus
-      - conda-forge
-    dependencies:
-      - python=2.7
-      - matplotlib
-      - wxpython
-      - mysql-python
-      - lxml
-      - libxml2
-      - libxslt
-      - cython
-      - numpy
-      - scipy
-      - pyzmq
-      - h5py
-      - java-jdk
-      - pillow
-      - javabridge
-      - pip
-      - pip:
-        - python-bioformats
-        - centrosome
-        - prokaryote
-        - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@master#egg=cellprofiler-nightly"
-
+```
+name: cellprofiler-master
+# in order of priority: lowest (top) to highest (bottom)
+channels:
+  - goodman # mysql-python for mac
+  - bioconda
+  - cyclus # java-jdk for windows
+  - conda-forge # libxml2 for windows
+dependencies:
+  - python=2
+  - jupyter
+  - ipywidgets
+  - matplotlib
+  - wxpython
+  - lxml
+  - libxml2
+  - libxslt
+  - cython
+  - mysql-python
+  - mahotas
+  - numpy
+  - scipy
+  - pyzmq
+  - h5py
+  - java-jdk
+  - pillow
+  - javabridge
+  - pip
+  - pip:
+    - python-bioformats
+    - centrosome
+    - prokaryote
+        - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@master#egg=cellprofiler-master"
+```
 1. Save the above text in a text file with a name such as *environment.yml*.
 
 1. From a command line, `cd` to the directory that contains the environment file. Then, create the environment with this command, `conda env create -f environment.yml`.
