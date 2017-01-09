@@ -55,7 +55,7 @@ dependencies:
     - python-bioformats
     - centrosome
     - prokaryote
-        - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@master#egg=cellprofiler-master"
+    - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@master#egg=cellprofiler-master"
 ```
 1. Save the above text in a text file with a name such as *environment.yml*.
 
