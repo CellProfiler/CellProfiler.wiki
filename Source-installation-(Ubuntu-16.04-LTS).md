@@ -45,13 +45,13 @@ $ git checkout 2.2.0
 Finally when you have checked out the version you want, you are ready to start the compile / install of python dependencies. 
 
 ```
-$ sudo pip install --editable .
+$ sudo pip install --editable . --process-dependency-links
 ```
 
 Alternatively, you can install CellProfiler into your home directory (preferred):
 
 ```
-$ pip install --user --editable . 
+$ pip install --user --editable . --process-dependency-links
 ```
 
 If you get an error `ImportError: No module named Cython.Build` run
