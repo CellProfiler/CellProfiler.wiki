@@ -46,7 +46,7 @@ sudo chmod -R o+w \
 
 Then start the compile:
 ```
-$ pip install --editable .
+$ pip install --editable . --process-dependency-links
 ```
 
 Finally revoke the write permissions on the /usr/local sub-directories again:
