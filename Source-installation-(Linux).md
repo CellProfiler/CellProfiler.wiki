@@ -3,7 +3,7 @@
 - Install Python
 - Install Cython, matplotlib, NumPy, and SciPy with pip
 - Clone the CellProfiler repository
-- Run `pip install -e .` from the CellProfiler directory
+- Run `pip install -e . --process-dependency-links` from the CellProfiler directory
 
 # Ubuntu 16.04 LTS
 https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Ubuntu-16.04-LTS)
