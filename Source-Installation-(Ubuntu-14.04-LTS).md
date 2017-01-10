@@ -27,7 +27,7 @@ sudo pip install dask
 sudo pip install --upgrade six
 sudo git clone https://github.com/CellProfiler/CellProfiler.git /opt/CellProfiler
 cd /opt/CellProfiler/
-sudo pip install --editable .
+sudo pip install --editable . --process-dependency-links
 sudo pip uninstall prokaryote
 sudo pip install prokaryote
 sudo pip install javabridge
@@ -62,7 +62,7 @@ sudo -H pip install --upgrade scikit-image
 sudo git clone https://github.com/CellProfiler/CellProfiler.git /opt/CellProfiler
 cd /opt/CellProfiler
 sudo git checkout stable
-sudo pip install -e .
+sudo pip install -e . --process-dependency-links
 ```
 
 ### Running CellProfiler
