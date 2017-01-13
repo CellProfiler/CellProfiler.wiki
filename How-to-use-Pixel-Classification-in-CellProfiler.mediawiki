@@ -30,10 +30,9 @@ In future work, we aim to restore a connection between ilastik and CellProfiler;
 = Mac OS X, Linux=
 * Not applicable: ClassifyPixels in CellProfiler only works in Windows, and not in OS X or Linux.  This incompatibility (at least the short version) is due to the complex nature of building both ilastik and CellProfiler from source, both of which have a large number of dependencies (and sometimes in conflict).
 
-= CellProfiler 2.4+ (work in progress)=
-* ClassifyPixels that uses ilastik will be removed from CellProfiler, because as mentioned above it was impossible to maintain its functionality in light of other changes to the code/operating systems. It will likely be replaced by a new module called ClassifyPixels but its underpinnings will use a different machine learning system.
-*We have begun to create a new pixel classifier fully embedded within CellProfiler! This will finally allow us to offer classification on Windows, Mac OS X, and Linux and access advanced machine learning algorithms in scikit-image.
-*If you are comfortable setting up source code on your computer, you can try out the new classifier yourself by using this [https://github.com/CellProfiler/CellProfiler/pull/1774 Github Pull Request].
+= Abandoned work =
+*We created a prototype new pixel classifier fully embedded within CellProfiler which would allow classification on Windows, Mac OS X, and Linux and access advanced machine learning algorithms in scikit-image.
+*If you are comfortable setting up source code on your computer, you can try it out by using this [https://github.com/CellProfiler/CellProfiler/pull/1774 Github Pull Request].
 *Procedure:
 **Step 1: Create a training set on a subset of pixels in a small number of images and save images showing those labels
 ***You can use any version of ilastik to train and save the labels
@@ -43,11 +42,10 @@ In future work, we aim to restore a connection between ilastik and CellProfiler;
 **Step 3: Apply the classifier to your images using CellProfiler: 
 ***Build a separate pipeline where in the ClassifyPixels module, you choose classify (instead of train) and run the module
 **Optional: identify objects guided by classified pixels 
-*The number of steps needed to create and use the classifier, as described above, is non-optimal; in the long term we plan to enable the generation of training sets within CellProfiler to ease this.
+*The number of steps needed to create and use the classifier, as described above, is non-optimal.
 *The speed and accuracy of the pixel-based classifier is not yet ideal.
 
-=The Super Futuristic Future=
-
+=Would be neat=
 *Within any of CellProfiler’s “Identify” modules (or other modules that offer thresholding), choose “Train CellProfiler” from the menu of thresholding options. 
 *The following options will appear: (1) Train a new classifier, (2) Load classifier, (3) Export classifier.
 *If you choose (1), a window appears showing by default the first image in your image set (all channels are shown; if you want the training to ignore certain channels, adjust this in the “Channels” tab). 
