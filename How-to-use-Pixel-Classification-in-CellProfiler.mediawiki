@@ -2,7 +2,7 @@ Pixel classification is a method that assigns each pixel in an image into classe
 
 CellProfiler has various methods to create a training set and then to classify the test set. Historically, pixel classification was done in CellProfiler by first using the open-source software ilastik to create the training set and classifier, then instructing CellProfiler to apply that classifier to images in a pipeline. Unfortunately, maintaining the necessary connection between CellProfiler and ilastik became impossible given our team’s resources, so this workflow only functioned with a very old version of ilastik (v 0.5) that was bundled with CellProfiler v 2.1.1 - 2.3, and even then only on Windows.
 
-We are working on a pixel classifier fully embedded in CellProfiler (likely, v 2.4 onwards) that has access to a standard suite of algorithms via the open-source machine learning library scikit.learn. We welcome feedback on this as it develops!
+In future work, we aim to restore a connection between ilastik and CellProfiler; you can follow progress here:  https://github.com/CellProfiler/CellProfiler/issues/2393
 
 = Windows=
 * Use ilastik bundled with CellProfiler ([http://old.ilastik.org/ ilastik version 0.5]) and the ClassifyPixels Module in CellProfiler
