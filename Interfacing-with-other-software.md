@@ -8,6 +8,10 @@ OMERO
 =====
 See our [[OMERO|OMERO: Accessing images from CellProfiler]] page.
 
+ilastik
+=====
+See our [[ilastik|How-to-use-Pixel-Classification-in-CellProfiler]] page.
+
 Knime
 =====
 
