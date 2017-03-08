@@ -78,3 +78,14 @@ Additional branches of CellProfiler can be built in new environments by updating
 Another example for running a feature branch:
 
     - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@features/pixel_classifier#egg=cellprofiler-features-pixel_classifier"
+
+## Issues
+* If you receive errors like this when creating your environment
+
+`fatal: unable to connect to github.com:`
+
+this may be because you are behind a firewall and cloning via git:// is blocked.  This is described [on Stack Overflow here](http://stackoverflow.com/questions/16298986/unable-to-connect-to-github-com-for-cloning).  You can try changing to cloning via https:// which worked for me, with
+
+`git config --global url."https://".insteadOf git://`
+
+then re-trying environment creation.
