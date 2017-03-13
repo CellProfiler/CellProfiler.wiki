@@ -27,3 +27,7 @@ brew install --upgrade openssl
 brew unlink openssl && brew link --overwrite openssl --force
 ln -s /usr/local/Cellar/openssl/{VERSION}/include/openssl /usr/local/include/openssl
 ```
+
+## WX Python
+
+1) http://stackoverflow.com/a/27436070
