@@ -5,8 +5,9 @@ Accessing CellProfiler 2.0 Source Code
 -   To obtain the source code from our GitHub repository, you will need to install Git: [instructions](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 -   For those adverse to command lines, we recommend using [GitHub for Windows](http://windows.github.com/) (GFW)
 -   After installing GFW, to clone the CellProfiler GitHub repo, do the following:
+    -   Sign in to your GitHub account on GFW and on the website
     -   Browse to the [CellProfiler GitHub page](https://github.com/CellProfiler/CellProfiler)
-    -   Drag the URL for the repository from your browser onto GFW.
+    -   On the webpage, click Clone or download -> Open in Desktop
     -   It should prompt for the location of the cloned repo. By default, it will place the repository under C:\\Users\\&lt;username&gt;\\Documents\\GitHub (in Windows 7/Vista). If you want to place it elsewhere, you can move the cloned folder to a location of your choosing. If you select "Open this repo" in GFW (click on the small right arrow), it will ask for the new location which you can specify with "Find It".
 
 Downloading CellProfiler's libraries and dependencies
@@ -16,7 +17,7 @@ Downloading CellProfiler's libraries and dependencies
     -   If using Windows do NOT use Python XY, as it only installs as 32 bit.
     -   When installing, it's a good idea to enable the "Add python to path" option
 -   You need a Microsoft Compiler installed. 
-    -   We have successfully used the free-of-charge [Microsoft Windows SDK](http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11310) for Windows Server 2008 and .NET Framework 3.5. Using Visual Studio 2008 Professional might work as well.
+    -   We have successfully used the free-of-charge [Microsoft Windows SDK](http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11310) for Windows Server 2008 and .NET Framework 3.5 or Windows 7 and .NET Framework 4. Using Visual Studio 2008 Professional might work as well.
     -   When selecting options to install, make sure that "Windows Headers and Libraries" and "Visual C++ Compilers" under "Developer Tools" are checked.
     -   If the SDK installation fails with an error [5100](https://support.microsoft.com/en-us/kb/2717426), that means your computer has a newer version of the Visual C++ 2010 Redistributable installed. The solution is to uninstall any existing Visual C++ 2010 redistributables (both x86 as well as x64) from “Control Panel” > “Programs and Features”. 
     -   Once installed, set the system environment variables DISTUTILS\_USE\_SDK and MSSdk to 1 (see [here](http://docs.python.org/distutils/apiref.html#module-distutils.msvccompiler) for details). If they are not present, create them.
@@ -25,7 +26,7 @@ Downloading CellProfiler's libraries and dependencies
 
 -   Install pip. Note that if you installed Python version 2.7.9 and up, pip is already installed with Python.
 -   Most packages can be install online via pip. However, some cannot (yet). For each of the packages listed below, pip install them offline by:
-    -   Obtain the packages from this [site](http://www.lfd.uci.edu/~gohlke/pythonlibs/)
+    -   Download the packages from this [site](http://www.lfd.uci.edu/~gohlke/pythonlibs/)
     -   Open the Windows SDK Command Prompt (under Start Menu &gt; All Programs &gt; Microsoft Windows SDK)
     -   cd to where you've downloaded the .whl package
     -   Type `pip install <package-name>.whl`
