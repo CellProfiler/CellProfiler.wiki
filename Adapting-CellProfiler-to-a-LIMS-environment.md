@@ -4,7 +4,7 @@ CellProfiler can be also run in the cloud for distributing jobs among many machi
 
 You might wish to take a look at [this paper led by Novartis](http://journals.sagepub.com/doi/full/10.1177/1087057116679993) describing Jenkins-CI, "an Open-Source Continuous Integration System, as a Scientific Data and Image-Processing Platform".
 
-#Table of Contents
+# Table of Contents
 1. [Strategy choice: LoadData and/or CreateBatchFiles](#strat)
   * [LoadData](#load)
   * [Input modules and --file-list (new in CP 2.1.2)](#in)
