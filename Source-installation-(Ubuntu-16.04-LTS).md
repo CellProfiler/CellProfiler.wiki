@@ -4,6 +4,7 @@ This procedure has been confirmed to work on a clean install of Ubuntu 16.04. Fi
 $ sudo apt-get update
 $ sudo apt-get upgrade
 $ sudo apt-get install \
+    build-essential    \
     cython             \
     git                \
     libmysqlclient-dev \
