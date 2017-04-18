@@ -5,6 +5,7 @@
 Install the following:
 * [Git](https://git-scm.com/download)
     * The magic behind [GitHub](https://github.com/open-source), which hosts many open-source projects including CellProfiler.
+    * If using a Mac, you may need to change security preferences: System Preferences > Security & Privacy > Allow apps downloaded from: > download anyway.
 * [Miniconda](http://conda.pydata.org/miniconda.html)
     * The minimum set of tools needed to use the Conda package manager. It includes Python and Conda in the installation.
 ## Windows Only
