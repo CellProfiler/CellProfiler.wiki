@@ -8,6 +8,7 @@ Install the following:
     * If using a Mac, you may need to change security preferences: System Preferences > Security & Privacy > Allow apps downloaded from: > download anyway.
 * [Miniconda](http://conda.pydata.org/miniconda.html)
     * The minimum set of tools needed to use the Conda package manager. It includes Python and Conda in the installation.
+    * For Mac and Linux users the installation involves executing a bash script from the command line.
 ## Windows Only
 Install the following:
 * [Microsoft Visual C++ Compiler for Python 2.7](http://aka.ms/vcpython27)
