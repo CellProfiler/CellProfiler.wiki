@@ -28,38 +28,51 @@ Nothing:
 # Environment Files
 Environment files describe a coding environment in YAML. Here is an example of an environment file for running the CellProfiler master branch:
 ```
-name: cellprofiler-master
+# run: conda env create -f environment.yml
+# run: conda env update -f environment.yml
+# run: conda env remove -n cellprofiler
+name: cellprofiler
 # in order of priority: lowest (top) to highest (bottom)
 channels:
+  - anaconda
   - goodman # mysql-python for mac
   - bioconda
   - cyclus # java-jdk for windows
   - conda-forge # libxml2 for windows
+  - noaa-orr-erd
 dependencies:
-  - python=2
-  - jupyter
+  - appdirs
+  - cython
+  - h5py
   - ipywidgets
-  - matplotlib
-  - wxpython
-  - lxml
+  - javabridge
+  - java-jdk
+  - jupyter
+  - libtiff
   - libxml2
   - libxslt
-  - cython
-  - mysql-python
-  - mahotas
-  - numpy
-  - scipy
-  - pyzmq
-  - h5py
-  - java-jdk
+  - lxml
+  - packaging
   - pillow
-  - javabridge
   - pip
+  - python=2
+  - pyzmq
+  - mahotas
+  - matplotlib
+  - mysql-python
+  - numpy
+  - raven
+  - scikit-image
+  - scikit-learn
+  - scipy
+  - tifffile
+  - wxpython=3.0.2.0
   - pip:
-    - python-bioformats
+    - cellh5
     - centrosome
+    - inflect
     - prokaryote
-    - "--editable=git+https://github.com/scikit-image/scikit-image.git@master#egg=scikit-image-0.13.0dev"
+    - python-bioformats
 ```
 1. Save the above text in a text file with a name such as *environment.yml*.
 
