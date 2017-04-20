@@ -60,7 +60,6 @@ dependencies:
     - centrosome
     - prokaryote
     - "--editable=git+https://github.com/scikit-image/scikit-image.git@master#egg=scikit-image-0.13.0dev"
-    - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@master#egg=cellprofiler-master"
 ```
 1. Save the above text in a text file with a name such as *environment.yml*.
 
@@ -72,7 +71,9 @@ dependencies:
 
     1. Exit the environment with `deactivate` in Windows and `source deactivate` in Mac.
 
-1. Once inside the environment, run CellProfiler with `python CellProfiler.py` in Windows and `pythonw CellProfiler.py` in Mac. The *.py* file will be in a directory `./src/<NAME-OF-EGG>`. The root of the directory is the folder that contains the environment file. The `<NAME-OF-EGG>` is the text defined by `#egg=XXXXX` within the environment file.
+1. Download or clone [CellProfiler](https://github.com/CellProfiler/CellProfiler) from Github.
+
+1. Once inside the environment and the root folder of CellProfiler, run CellProfiler with `python CellProfiler.py` in Windows and `pythonw CellProfiler.py` in Mac. The *.py* file will be in a directory `./src/<NAME-OF-EGG>`. The root of the directory is the folder that contains the environment file. The `<NAME-OF-EGG>` is the text defined by `#egg=XXXXX` within the environment file.
 
 ## Using a different branch of CellProfiler
 Additional branches of CellProfiler can be built in new environments by updating the `name: XXXXX` line at the top **and** `--editable=git` line at the bottom of the example environment file. For example, to run the beta version of CellProfiler change the git line as follows:
