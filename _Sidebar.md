@@ -4,8 +4,6 @@
 
 [[Roadmap|CellProfiler-roadmap]]
 
-[[Issues|Issues]]
-
 ### CellProfiler release notes
 - [[Short notes|CellProfiler-release-notes]]
 - [[Detailed notes|CellProfiler-release-notes:-detailed]]
@@ -32,7 +30,7 @@
 ### Contributing and filing issues
 - [[Orientation to CellProfiler code]]
 - [[Module structure and data storage retrieval]]
-- [[How to file new issues]]
+- [[Issues|Issues]]
 
 ### Modules Conversations
 - [[How to use Pixel Classification in CellProfiler]]
