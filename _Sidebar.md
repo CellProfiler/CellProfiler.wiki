@@ -4,6 +4,8 @@
 
 [[Roadmap|CellProfiler-roadmap]]
 
+[[Issues|Issues]]
+
 ### CellProfiler release notes
 - [[Short notes|CellProfiler-release-notes]]
 - [[Detailed notes|CellProfiler-release-notes:-detailed]]
