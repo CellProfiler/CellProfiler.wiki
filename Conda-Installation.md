@@ -9,6 +9,7 @@ Install the following:
 * [Miniconda](http://conda.pydata.org/miniconda.html)
     * The minimum set of tools needed to use the Conda package manager. It includes Python and Conda in the installation.
     * For Mac and Linux users the installation involves executing a bash script from the command line.
+* [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 ## Windows Only
 Install the following:
 * [Microsoft Visual C++ Compiler for Python 2.7](http://aka.ms/vcpython27)
