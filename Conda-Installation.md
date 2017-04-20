@@ -92,3 +92,5 @@ this may be because you are behind a firewall and cloning via git:// is blocked.
 `git config --global url."https://".insteadOf git://`
 
 then re-trying environment creation.
+
+* If the first attempt to create the conda environment fails, the next attempt may report that the environment already exists. If this is the case use `conda env update -f environment.yml`
