@@ -69,8 +69,6 @@ dependencies:
 
 1. Activate this environment with the command `activate cellprofiler` in Windows and `source activate cellprofiler` in Mac, where you replace the 'cellprofiler' with whatever path is returned by the previous `conda info --envs` command.
 
-    1. Exit the environment with `deactivate` in Windows and `source deactivate` in Mac.
-
 1. Download or clone [CellProfiler](https://github.com/CellProfiler/CellProfiler) from Github.
 
 1. Once inside the environment and the root folder of CellProfiler, run CellProfiler with `python CellProfiler.py` in Windows and `pythonw CellProfiler.py` in Mac. The *.py* file will be in a directory `./src/<NAME-OF-EGG>`. The root of the directory is the folder that contains the environment file. The `<NAME-OF-EGG>` is the text defined by `#egg=XXXXX` within the environment file.
@@ -98,3 +96,5 @@ then re-trying environment creation.
 * If the first attempt to create the conda environment fails, the next attempt may report that the environment already exists. If this is the case use
 
 `conda env update -f environment.yml`
+
+* Exit the environment with `deactivate` in Windows and `source deactivate` in Mac.
