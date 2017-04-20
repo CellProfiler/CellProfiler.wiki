@@ -19,6 +19,7 @@ Install the following:
 Install the following:
 * [Xcode](https://itunes.apple.com/us/app/xcode/id497799835)
     * Developer tools for Mac that contains compilers necessary for producing binary wheels for Python 2.7 packages.
+    * After installing, open Xcode to agree to the license agreement.
 
 ## Linux (e.g. Ubuntu) Only
 Nothing:
@@ -93,4 +94,6 @@ this may be because you are behind a firewall and cloning via git:// is blocked.
 
 then re-trying environment creation.
 
-* If the first attempt to create the conda environment fails, the next attempt may report that the environment already exists. If this is the case use `conda env update -f environment.yml`
+* If the first attempt to create the conda environment fails, the next attempt may report that the environment already exists. If this is the case use
+
+`conda env update -f environment.yml`
