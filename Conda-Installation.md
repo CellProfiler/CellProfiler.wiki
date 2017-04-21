@@ -39,7 +39,6 @@ channels:
   - bioconda
   - cyclus # java-jdk for windows
   - conda-forge # libxml2 for windows
-  - noaa-orr-erd
 dependencies:
   - appdirs
   - cython
@@ -66,7 +65,7 @@ dependencies:
   - scikit-learn
   - scipy
   - tifffile
-  - wxpython=3.0.2.0
+  - wxpython
   - pip:
     - cellh5
     - centrosome
@@ -75,6 +74,8 @@ dependencies:
     - python-bioformats
 ```
 1. Save the above text in a text file with a name such as *environment.yml*.
+
+    1. Mac users will need to use `wxpython=3.0.2.0` from the `noaa-orr-erd` channel
 
 1. From a command line, `cd` to the directory that contains the environment file. Then, create the environment with this command, `conda env create -f environment.yml`.
 
