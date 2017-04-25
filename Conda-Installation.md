@@ -75,7 +75,7 @@ dependencies:
 ```
 1. Save the above text in a text file with a name such as *environment.yml*.
 
-    1. Mac users will need to use `wxpython=3.0.2.0` from the `noaa-orr-erd` channel
+    1. Mac and Linux users will need to use `wxpython=3.0.2.0` from the `bjornfjohansson` channel
 
 1. From a command line, `cd` to the directory that contains the environment file. Then, create the environment with this command, `conda env create -f environment.yml`.
 
