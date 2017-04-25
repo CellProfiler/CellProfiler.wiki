@@ -9,6 +9,7 @@ Install the following:
 * [Miniconda](http://conda.pydata.org/miniconda.html)
     * The minimum set of tools needed to use the Conda package manager. It includes Python and Conda in the installation.
     * For Mac and Linux users the installation involves executing a bash script from the command line.
+    * Windows note: install Miniconda for the local user only. Otherwise, using conda will require *Administrator Privileges*, which on Windows will prevent drag-and-drop functionality in the gui as a security precaution.
 * [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 ## Windows Only
 Install the following:
