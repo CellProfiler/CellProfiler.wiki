@@ -75,3 +75,7 @@ After installation of the Python and the associated packages, double-clicking *C
 CellProfiler determines the location of the JRE in one of two ways:
 
 -   Environment variable - CellProfiler first looks for the environment variable, JAVA\_HOME (see [How to Manage Environment Variables in Windows SP](http://support.microsoft.com/kb/310519), [Environment Variables in Windows XP](http://vlaurie.com/computers2/Articles/environment.htm) and [Environment Variables in Windows Vista and Windows 7](http://vlaurie.com/computers2/Articles/environment-variables-windows-vista-7.htm) for more information). JAVA\_HOME, if present, should hold the name of the folder containing your Java installation.
+
+### A note about the Windows Command Prompt
+
+Do not install or run CellProfiler from a Command Prompt using *administrator privileges*. Otherwise, the drag and drop functionality of the gui will not be available due to a default security behavior within Windows.  
