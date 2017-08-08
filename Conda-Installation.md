@@ -1,6 +1,8 @@
 # Introduction to Conda
 [Conda](http://conda.pydata.org/docs/) is a package manager that can simplify and self-document the installation of python software from source. Conda also manages programming environments in a manner similar to [virtualenv](https://virtualenv.pypa.io/en/stable/) or [pyenv](https://github.com/yyuu/pyenv). These environments organize a collection of packages for a particular programming purpose, e.g. running CellProfiler from source, and isolates them from other Conda environments. This isolation prevents conflict between packages with the same name, which is common when working with different versions of the same package. For instance, environments can be created for the branches of CellProfiler, so these branches of CellProfiler will run independently of each other just like how git keeps the code branches separated for writing code.
 
+CellProfiler currently runs on Python 2.7, so please to be sure to use Conda for Python 2, not Python 3.
+
 # Installation
 Install the following:
 * [Git](https://git-scm.com/download)
