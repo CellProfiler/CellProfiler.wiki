@@ -64,9 +64,11 @@ dependencies:
   - mysql-python
   - numpy
   - raven
+  - requests
   - scikit-image
   - scikit-learn
   - scipy
+  - sphinx
   - tifffile
   - wxpython
   - pip:
