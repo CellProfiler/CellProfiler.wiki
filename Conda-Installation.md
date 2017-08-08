@@ -117,3 +117,5 @@ then re-trying environment creation.
 * Exit the environment with `deactivate` in Windows and `source deactivate` in Mac.
 
 * If wxpython is causing trouble in Windows, wxpython can be installed directly into the conda env using [Christoph Gohlke's Windows wheels](http://www.lfd.uci.edu/~gohlke/pythonlibs/)
+
+* In at least one instance `centrosome` would not install from within the environment file; running `pip install centrosome` then running the environment creation again solved the issue.
