@@ -46,7 +46,6 @@ Downloading CellProfiler's libraries and dependencies
     11. [python-bioformats](http://www.lfd.uci.edu/~gohlke/pythonlibs/#bioformats): Our connector to the OME Bio-Formats Java library.
     12. [centrosome](https://pypi.python.org/pypi/centrosome)
     13. [prokaryote](https://pypi.python.org/pypi/prokaryote)
-    14. [Cellh5](http://www.lfd.uci.edu/~gohlke/pythonlibs/#cellcognition): Use Cellh5
     15. [inflect](http://www.lfd.uci.edu/~gohlke/pythonlibs/#misc)
 
 </br>
