@@ -15,7 +15,7 @@ Install the following:
 * [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 ## Windows Only
 Install the following:
-* [Microsoft Visual C++ Compiler for Python 2.7](http://aka.ms/vcpython27)
+* [Microsoft Visual C++ Compiler for Python 2.7](https://www.microsoft.com/en-us/download/details.aspx)
     *  A compiler and set of system headers necessary for producing binary wheels for Python 2.7 packages. Conda is cross-platform in part through the use of [Python wheels](https://packaging.python.org/installing/#source-distributions-vs-wheels).
 
 ## Mac Only
