@@ -2,13 +2,13 @@ Pixel classification is a method that assigns each pixel in an image into classe
 
 =CellProfiler 3.0 and beyond=
 
-Our current recommendation is to download ilastik (here)[http://ilastik.org/] and create a pixel classification or autocontext project following the workflows outlined there.  Once your classifier is trained to your satisfaction, you can export your probability map images as TIFs as described below.  
+Our current recommendation is to download ilastik from http://ilastik.org and create a pixel classification or autocontext project following the workflows outlined there.  Once your classifier is trained to your satisfaction, you can export your probability map images as TIFs as described below.  
 
-In future work, we aim to restore a direct connection between ilastik and CellProfiler that would make the intermediate export of the probability maps obsolete; you can follow progress here:  https://github.com/CellProfiler/CellProfiler-plugins/pull/13 
+In future work, we aim to restore a direct connection between ilastik and CellProfiler that would make the intermediate export of the probability maps obsolete; you can follow progress here:  http://github.com/CellProfiler/CellProfiler-plugins/pull/13 
 
 
 ==Procedure==
-* In ilastik, assign and train classes; it is best to train across a wide variety of images and pixels.  For more guidance, see our blog post at https://blog.cellprofiler.org/2017/01/19/cellprofiler-ilastik-superpowered-segmentation/
+* In ilastik, assign and train classes; it is best to train across a wide variety of images and pixels.  For more guidance, see our blog post at http://blog.cellprofiler.org/2017/01/19/cellprofiler-ilastik-superpowered-segmentation/
 * From ilastik, export probability maps  
 ** In the "Prediction export" under "Choose Export Image Settings", you must check all 3 boxes under "Transformations"
 *** Set "Convert to Data Type" to "Unsigned 16-bit"
