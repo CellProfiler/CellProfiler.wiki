@@ -1,4 +1,6 @@
-ImageJ 2.0 comes with several scripting languages that can be used to more fully take advantage of ImageJ's capabilities. This page documents how to use the Beanshell scripting language to write RunImageJ scripts for ImageJ 2.0.
+ImageJ 2.0 comes with several scripting languages that can be used to more fully take advantage of ImageJ's capabilities. This page documents how to use the Beanshell scripting language to write RunImageJ scripts for ImageJ 2.0.  
+
+**Note that this functionality is only fully supported up to CP 2.1.1; use of it later is at your own risk.  We hope to re-engineer this functionality for CP 3.0 and beyond- you can follow the efforts to do so [here](https://github.com/CellProfiler/CellProfiler/issues/2394)**
 
 # Table of Contents
 1. [Setting up to use Beanshell](#bean)
