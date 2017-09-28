@@ -1,10 +1,30 @@
 Pixel classification is a method that assigns each pixel in an image into classes that you specify (e.g., background, stroma, tumor), based on textural and intensity information. This can be useful especially for image types like brightfield, histochemical stains, or other non-fluorescent images, where often traditional intensity-based thresholding methods do not perform well. The researcher teaches the classifier to recognize which pixels belong in which class by marking a small number of pixels across a few images (“the training set”), which is used to build a classifier that can then be applied to a larger batch of images (“the test set”).
 
-CellProfiler has various methods to create a training set and then to classify the test set. Historically, pixel classification was done in CellProfiler by first using the open-source software ilastik to create the training set and classifier, then instructing CellProfiler to apply that classifier to images in a pipeline. Unfortunately, maintaining the necessary connection between CellProfiler and ilastik became impossible given our team’s resources, so this workflow only functioned with a very old version of ilastik (v 0.5) that was bundled with CellProfiler v 2.1.1 - 2.3, and even then only on Windows.
+=CellProfiler 3.0 and beyond=
 
-In future work, we aim to restore a connection between ilastik and CellProfiler; you can follow progress here:  https://github.com/CellProfiler/CellProfiler/issues/2393
+Our current recommendation is to download ilastik (here)[http://ilastik.org/] and create a pixel classification or autocontext project following the workflows outlined there.  Once your classifier is trained to your satisfaction, you can export your probability map images as TIFs as described below.  
 
-= Windows=
+In future work, we aim to restore a direct connection between ilastik and CellProfiler that would make the intermediate export of the probability maps obsolete; you can follow progress here:  https://github.com/CellProfiler/CellProfiler-plugins/pull/13 
+
+
+==Procedure==
+* In ilastik, assign and train classes; it is best to train across a wide variety of images and pixels.  For more guidance, see our blog post at https://blog.cellprofiler.org/2017/01/19/cellprofiler-ilastik-superpowered-segmentation/
+* From ilastik, export probability maps  
+** In the "Prediction export" under "Choose Export Image Settings", you must check all 3 boxes under "Transformations"
+*** Set "Convert to Data Type" to "Unsigned 16-bit"
+*** Set "Renormalize [min,max]" to "from: 0.00,1.00 to: 0, 65535"
+*** Set "Transpose to Axis Order" to "cyx"
+** Also in the "Choose Export Image Settings" module, set the Output File Info "Format" to "tif sequence"
+* In CellProfiler, load the probability maps (and original image(s) if desired) using the Images module
+** Assign each a name in NamesAndTypes, and use “Image Type” = Grayscale 
+* In CellProfiler, segment objects from the probability maps using IdentifyPrimaryObjects 
+** Particularly if you only have two classes, rather than allowing CP to choose a threshold you one option is to set a manual threshold of 0.5.  This threshold guarantees that only the most likely pixel class is chosen, though a lower value could be used if applied judiciously (an argmax operation would be more general, though this cannot currently be done in CP) 
+
+=CellProfiler 2.3 and earlier=
+
+Historically, pixel classification was done in CellProfiler by first using the open-source software ilastik to create the training set and classifier, then instructing CellProfiler to apply that classifier to images in a pipeline. Unfortunately, maintaining the necessary connection between CellProfiler and ilastik became impossible given our team’s resources, so this workflow only functioned with a very old version of ilastik (v 0.5) that was bundled with CellProfiler v 2.1.1 - 2.3, and even then only on Windows.
+
+==Windows==
 * Use ilastik bundled with CellProfiler ([http://old.ilastik.org/ ilastik version 0.5]) and the ClassifyPixels Module in CellProfiler
 ** This is the most tightly integrated approach between ilastik and CellProfiler (version 2.1.1 - 2.3 only)
 ** Procedure
@@ -13,24 +33,11 @@ In future work, we aim to restore a connection between ilastik and CellProfiler;
 *** In CellProfiler (version 2.1.1 - 2.3 only)
 **** Load the raw images
 **** Use the ClassifyPixels module to select the classifier file, which will be used to classify all pixels in all loaded images  
-* Alternatively, use ilastik 1.1+ to train
-** ilastik 1.1+ has an improved GUI for training and is faster than the 0.5+ versions, but the ClassifyPixels module will not read the ilastik-exported classifier
-** Procedure
-*** From ilastik, export probability maps or label matrices (ilastik’s “Simple Segmentation”) as images load them into CellProfiler
-**** For probability maps
-***** In CellProfiler, load the probability maps using the Images module
-***** Assign each a name in NamesAndTypes, and use “Image Type” = Grayscale 
-**** For label matrices
-***** In CellProfiler, load the label matrices using the Images module
-***** Assign each a name in NamesAndTypes, and use “Image Type” = Objects
-*** In CellProfiler, segment objects from the probability maps using IdentifyPrimaryObjects with a manual threshold of 0.5 
-**** This threshold guarantees that only the most likely pixel class is chosen, though a lower value could be used if applied judiciously (an argmax operation would be more general, though this cannot currently be done in CP) 
-** [http://forum.cellprofiler.org/t/names-and-types-error-on-some-images-but-not-others/3416 Here’s an example] of someone who has implemented this.
 
-= Mac OS X, Linux=
+== Mac OS X, Linux==
 * Not applicable: ClassifyPixels in CellProfiler only works in Windows, and not in OS X or Linux.  This incompatibility (at least the short version) is due to the complex nature of building both ilastik and CellProfiler from source, both of which have a large number of dependencies (and sometimes in conflict).
 
-= Abandoned work =
+== Abandoned work ==
 *We created a prototype new pixel classifier fully embedded within CellProfiler which would allow classification on Windows, Mac OS X, and Linux and access advanced machine learning algorithms in scikit-image.
 *If you are comfortable setting up source code on your computer, you can try it out by using this [https://github.com/CellProfiler/CellProfiler/pull/1774 Github Pull Request].
 *Procedure:
@@ -44,12 +51,3 @@ In future work, we aim to restore a connection between ilastik and CellProfiler;
 **Optional: identify objects guided by classified pixels 
 *The number of steps needed to create and use the classifier, as described above, is non-optimal.
 *The speed and accuracy of the pixel-based classifier is not yet ideal.
-
-=Would be neat=
-*Within any of CellProfiler’s “Identify” modules (or other modules that offer thresholding), choose “Train CellProfiler” from the menu of thresholding options. 
-*The following options will appear: (1) Train a new classifier, (2) Load classifier, (3) Export classifier.
-*If you choose (1), a window appears showing by default the first image in your image set (all channels are shown; if you want the training to ignore certain channels, adjust this in the “Channels” tab). 
-*Use the drawing tools to begin scribbling on your image to define the pixel classes of interest (e.g., foreground and background, or multiple classes such as background, nucleus, cytoplasm). The pixel classes can be named in the right-hand panel.
-*As you draw, the classifier works behind the scenes to predict pixel classes within the image. Focus your annotations on those regions with errors. Once the accuracy looks good, use the arrow/edit box to choose another image in the set and repeat this process. Be sure to choose several images from throughout your experiment, representing the diversity of images that exist.
-*When you are satisfied with the accuracy, you can run your pipeline. The trained classifier will be used to identify foreground/background in all your images.
-*You can choose “Export classifier” if you want to share it with a colleague or load into another module or pipeline.
