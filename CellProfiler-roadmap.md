@@ -1,25 +1,15 @@
-We recently hired a second software engineer to join the team! Our focus in the near term is on simplifying the code base with an eye towards long-term sustainability and improving CellProfiler's speed. Meanwhile, the [CellProfiler forum](http://forum.cellprofiler.org/) is lively, and the project will soon have 30 contributors, working on 100+ forks. And, CellProfiler will be cited in [4,000](https://scholar.google.com/scholar?q=%22www+cellprofiler+org%22+OR+CellProfiler+OR+%22cellprofiler%22&hl=en&as_sdt=0,22) scientific papers by the end of 2016. 
+We released CellProfiler 3.0! 
 
-Here is what we are planning next:
+It may take us awhile to recover from this pretty substantial overhaul, whose glorious details are described in a [blog post](https://blog.cellprofiler.org/2017/10/16/cellprofiler-3-0-release-faster-better-and-3d/). Meanwhile, CellProfiler is cited in well over [5,000](https://scholar.google.com/scholar?q=%22www+cellprofiler+org%22+OR+CellProfiler+OR+%22cellprofiler%22&hl=en&as_sdt=0,22) scientific papers! 
 
-# Features
+Here is a sampling of what might be up next:
 
-* process and analyze three-dimensional volumes (Co-funded by the Allen Institute for Cell Science and the NIH)
-* [parallel](https://en.wikipedia.org/wiki/Parallel_algorithm) and [out-of-core](https://en.wikipedia.org/wiki/Out-of-core_algorithm) processing and analysis
-* Python 3.5 compatibility
+### Features
 * simpler and more stable integration with other open-source bioimaging software projects, like ilastik, ImageJ, and OMERO
-* Creating/training deep learning models for biological applications, and making them accessible to biologists.
+* Creating/training deep learning models for biological applications, and creating/improving biologist interfaces to them
+* Continuing to add 3D support to various modules
 
-# Modules
-
-* [Image segmentation](https://en.wikipedia.org/wiki/Image_segmentation)
-  * [Active contour model](https://en.wikipedia.org/wiki/Active_contour_model)
-  * [Level set method](https://en.wikipedia.org/wiki/Level_set_method)
-  * [Graph partition](https://en.wikipedia.org/wiki/Graph_partition)
-* [Image stitching](https://en.wikipedia.org/wiki/Image_stitching)
-* [Template matching](https://en.wikipedia.org/wiki/Template_matching)
-
-# Technical debt
+### Paying down technical debt
 
 * distribute multi-platform packages with [Wheel](https://wheel.readthedocs.io/en/latest/)
 * upgrade [wxPython](https://wxpython.org/) to [wxPython-Phoenix](https://wiki.wxpython.org/ProjectPhoenix)
