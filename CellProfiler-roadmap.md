@@ -6,17 +6,15 @@ Here is a sampling of what might be up next:
 
 ### Features
 * Upgrade to Python 3.6.3 
-* Continuing to add 3D support to various modules
+* Continuing to add 3D support to various CellProfiler modules
+* dynamically discover and load CellProfiler modules
+* multi-platform packages with [Wheel](https://wheel.readthedocs.io/en/latest/)
 
 ### Paying down technical debt
 
-* distribute multi-platform packages with [Wheel](https://wheel.readthedocs.io/en/latest/)
 * upgrade [wxPython](https://wxpython.org/) to [wxPython-Phoenix](https://wiki.wxpython.org/ProjectPhoenix)
 * replace `cellprofiler.analysis` and `cellprofiler.analysis_worker` with [Celery](http://www.celeryproject.org/)
-* use [stevedore](http://docs.openstack.org/developer/stevedore/) to dynamically discover and load modules
-* decouple `cellprofiler.modules` from `cellprofiler`
 * decouple `cellprofiler.gui` from `cellprofiler`
-* replace `cellprofiler.image.Image` and `cellprofiler.object.Objects` with NumPy arrays
 * replace `centrosome` with `scipy`, `skimage`, and `sklearn`
 * replace [Bio-Formats](https://loci.wisc.edu/software/bio-formats) with [imageio](https://imageio.github.io/)
 * use [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentation
