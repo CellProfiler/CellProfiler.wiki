@@ -5,8 +5,8 @@ It may take us awhile to recover from this pretty substantial overhaul, whose gl
 We’re also working on new applications and libraries:
 
 * Cytominer, an R package for mining perturbations.
-* Keras-ResNet, a Python package for extracting convolutional features.
-* Keras-RCNN, a Python package that provides state-of-the-art image segmentation and object detection models.
+* Keras-ResNet, state-of-the-art convolutional feature extraction.
+* Keras-RCNN, state-of-the-art image segmentation and object detection models.
 * Skopy, a fast and simple alternative to CellProfiler.
 
 Here is a sampling of what might be up next:
@@ -26,4 +26,3 @@ Here is a sampling of what might be up next:
 * replace `centrosome` with `scipy`, `skimage`, and `sklearn`
 * replace [Bio-Formats](https://loci.wisc.edu/software/bio-formats) with [imageio](https://imageio.github.io/)
 * use [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentation
-
