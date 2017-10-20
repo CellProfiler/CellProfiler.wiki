@@ -2,6 +2,13 @@ We released CellProfiler 3.0!
 
 It may take us awhile to recover from this pretty substantial overhaul, whose glorious details are described in a [blog post](https://blog.cellprofiler.org/2017/10/16/cellprofiler-3-0-release-faster-better-and-3d/). Meanwhile, CellProfiler is cited in well over [5,000](https://scholar.google.com/scholar?q=%22www+cellprofiler+org%22+OR+CellProfiler+OR+%22cellprofiler%22&hl=en&as_sdt=0,22) scientific papers! 
 
+We’re also working on new applications and libraries:
+
+* Cytominer, an R package for mining perturbations.
+* Keras-ResNet, a Python package for extracting convolutional features.
+* Keras-RCNN, a Python package that provides state-of-the-art image segmentation and object detection models.
+* Skopy, a fast and simple alternative to CellProfiler.
+
 Here is a sampling of what might be up next:
 
 ### Features
@@ -19,3 +26,4 @@ Here is a sampling of what might be up next:
 * replace `centrosome` with `scipy`, `skimage`, and `sklearn`
 * replace [Bio-Formats](https://loci.wisc.edu/software/bio-formats) with [imageio](https://imageio.github.io/)
 * use [Sphinx](http://www.sphinx-doc.org/en/stable/) for documentation
+
