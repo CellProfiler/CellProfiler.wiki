@@ -5,8 +5,7 @@ It may take us awhile to recover from this pretty substantial overhaul, whose gl
 Here is a sampling of what might be up next:
 
 ### Features
-* simpler and more stable integration with other open-source bioimaging software projects, like ilastik, ImageJ, and OMERO
-* Creating/training deep learning models for biological applications, and creating/improving biologist interfaces to them
+* Upgrade to Python 3.6.3 
 * Continuing to add 3D support to various modules
 
 ### Paying down technical debt
