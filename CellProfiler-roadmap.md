@@ -5,7 +5,8 @@ It may take us awhile to recover from this pretty substantial overhaul, whose gl
 Here is a sampling of what might be up next:
 
 ### Features
-* Upgrade to Python 3.6.3 
+
+* Python 3 compatibility
 * Continuing to add 3D support to various CellProfiler modules
 * dynamically discover and load CellProfiler modules
 * multi-platform packages with [Wheel](https://wheel.readthedocs.io/en/latest/)
