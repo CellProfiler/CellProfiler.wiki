@@ -36,18 +36,11 @@ Environment files describe a coding environment in YAML. Here is an example of a
 # run: conda env remove -n cellprofiler
 name: cellprofiler
 # in order of priority: lowest (top) to highest (bottom)
-channels:
-  - anaconda
-  - goodman # mysql-python for mac
-  - bioconda
-  - cyclus # java-jdk for windows
-  - conda-forge # libxml2 for windows
 dependencies:
   - appdirs
   - cython
   - h5py
   - ipywidgets
-  - javabridge
   - java-jdk
   - jupyter
   - libtiff
@@ -58,9 +51,9 @@ dependencies:
   - pillow
   - pip
   - python=2
-  - pyzmq
+  - pyzmq=15.3.0
   - mahotas
-  - matplotlib
+  - matplotlib!=2.1.0,>2.0.0
   - mysql-python
   - numpy
   - raven
@@ -75,8 +68,10 @@ dependencies:
     - cellh5
     - centrosome
     - inflect
-    - prokaryote
-    - python-bioformats
+    - prokaryote==2.3.1
+    - javabridge==1.0.15
+    - python-bioformats==1.3.1
+    - git+https://github.com/CellProfiler/CellProfiler.git@master
 ```
 1. Save the above text in a text file with a name such as *environment.yml*.
 
@@ -88,18 +83,16 @@ dependencies:
 
 1. Activate this environment with the command `activate cellprofiler` in Windows and `source activate cellprofiler` in Mac, where you replace the 'cellprofiler' with whatever path is returned by the previous `conda info --envs` command.
 
-1. Download or clone [CellProfiler](https://github.com/CellProfiler/CellProfiler) from Github.
-
-1. Once inside the environment and the root folder of CellProfiler, run CellProfiler with `python CellProfiler.py` in Windows and `pythonw CellProfiler.py` in Mac. The *.py* file will be in a directory `./src/<NAME-OF-EGG>`. The root of the directory is the folder that contains the environment file. The `<NAME-OF-EGG>` is the text defined by `#egg=XXXXX` within the environment file.
+1. Once inside the environment, run CellProfiler with `cellprofiler` in Windows and Linux, and `pythonw cellprofiler` in Mac. 
 
 ## Using a different branch of CellProfiler
-Additional branches of CellProfiler can be built in new environments by updating the `name: XXXXX` line at the top **and** `--editable=git` line at the bottom of the example environment file. For example, to run the beta version of CellProfiler change the git line as follows:
+Additional branches of CellProfiler can be built in new environments by updating the `name: XXXXX` line at the top **and** `git` line at the bottom of the example environment file. For example, to run the beta version of CellProfiler (where the branch name is `beta` rather than `master`) change the git line as follows:
 
-    - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@beta#egg=cellprofiler-beta"
+    - "git+https://github.com/CellProfiler/CellProfiler.git@beta#egg=cellprofiler-beta"
 
 Another example for running a feature branch:
 
-    - "--editable=git+https://github.com/CellProfiler/CellProfiler.git@features/pixel_classifier#egg=cellprofiler-features-pixel_classifier"
+    - "git+https://github.com/CellProfiler/CellProfiler.git@features/pixel_classifier#egg=cellprofiler-features-pixel_classifier"
 
 ## Issues
 * If you receive errors like this when creating your environment
