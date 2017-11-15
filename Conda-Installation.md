@@ -36,6 +36,12 @@ Environment files describe a coding environment in YAML. Here is an example of a
 # run: conda env remove -n cellprofiler
 name: cellprofiler
 # in order of priority: lowest (top) to highest (bottom)
+channels:
+  - anaconda
+  - goodman # mysql-python for mac
+  - bioconda
+  - cyclus # java-jdk for windows
+  - conda-forge # libxml2 for windows
 dependencies:
   - appdirs
   - cython
