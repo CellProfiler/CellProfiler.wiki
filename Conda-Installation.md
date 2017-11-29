@@ -74,7 +74,7 @@ dependencies:
     - cellh5
     - centrosome
     - inflect
-    - prokaryote==2.3.1
+    - prokaryote==2.3.2
     - javabridge==1.0.15
     - python-bioformats==1.3.1
     - git+https://github.com/CellProfiler/CellProfiler.git@master
@@ -120,3 +120,7 @@ then re-trying environment creation.
 * If wxpython is causing trouble in Windows, wxpython can be installed directly into the conda env using [Christoph Gohlke's Windows wheels](http://www.lfd.uci.edu/~gohlke/pythonlibs/)
 
 * In at least one instance `centrosome` would not install from within the environment file; running `pip install centrosome` then running the environment creation again solved the issue.
+
+* One user has reported the following issue 
+    > despite uninstalling and re-installing the packages it was still using the cached versions which I think had been built with a different version of python(?)
+Re-installing with pip and the --no-cache flag on the troublesome packages in the conda environment seems to have fixed it.
