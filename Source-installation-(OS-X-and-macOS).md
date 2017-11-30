@@ -48,7 +48,7 @@ $ brew install wxpython
 #### NumPy
 
 ```sh
-$ pip install cython matplotlib numpy scipy
+$ pip2 install cython matplotlib numpy scipy
 ```
 
 ### CellProfiler
@@ -58,12 +58,12 @@ Install CellProfiler:
 ```sh
 $ git clone https://github.com/CellProfiler/CellProfiler.git $HOME/CellProfiler
 
-$ pip install --editable $HOME/CellProfiler
+$ pip2 install --editable $HOME/CellProfiler
 ```
 (Note, if you get the `NameError: name 'sys_platform' is not defined` error at this point, you can try 
 ```
-$ pip uninstall distribute
-$ pip install setuptools
+$ pip2 uninstall distribute
+$ pip2 install setuptools
 ```
 
 ## Usage
