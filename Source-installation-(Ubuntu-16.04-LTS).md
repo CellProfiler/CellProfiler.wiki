@@ -77,6 +77,20 @@ pip uninstall prokaryote
 pip install prokaryote
 ```
 
+If you get this error:
+```
+...
+File "/tmp/easy_install-YiEaoP/javabridge-1.0.15/setup.py", line 137, in ext_modules
+  ]
+File "/usr/lib/python2.7/posixpath.py", line 122, in dirname
+  i = p.rfind('/') + 1
+AttributeError: 'NoneType' object has no attribute 'rfind'
+```
+Be sure to use java 8:
+```
+sudo update-alternatives --config java
+```
+
 ### Uninstalling CellProfiler
 
 ```
