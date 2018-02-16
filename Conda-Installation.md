@@ -66,7 +66,7 @@ dependencies:
   - numpy
   - raven
   - requests
-  - scikit-image
+  - scikit-image>=0.13
   - scikit-learn
   - scipy
   - sphinx
