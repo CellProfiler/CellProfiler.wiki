@@ -26,6 +26,7 @@
 - [[ImageJ-2.0 scripting|ImageJ-2.0-scripting]]
 - [[OMERO: Accessing images from CellProfiler|OMERO:-Accessing-images-from-CellProfiler]]
 - [[Adapting CellProfiler to a LIMS environment]]
+- [[s3]]
 
 ### Contributing and filing issues
 - [[Orientation to CellProfiler code]]
