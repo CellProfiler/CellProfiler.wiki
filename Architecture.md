@@ -28,7 +28,7 @@ We continue using wxWidgets but upgrade from wxPython 2 to wxPython 3.
 
 #### Option 2c.
 
-We use Qt and their official Qt Python package
+We use Qt and the official Qt Python package
 
 #### Option 2d.
 
