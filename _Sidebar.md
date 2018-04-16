@@ -37,4 +37,4 @@
 - [[How to use Pixel Classification in CellProfiler]]
 
 ### Roadmap
-- [[Architecture]]
+- [[(Re)Architecture]]
