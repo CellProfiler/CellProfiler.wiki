@@ -2,11 +2,7 @@
 
 ## Overview
 
-CellProfiler is refactored into a standalone Python package.
-
-A multi-platform command-line interface wraps the Python package.
-
-A graphical interface wraps the Python package _or_ command-line interface.
+CellProfiler is refactored into a standalone Python package. A multi-platform command-line interface wraps the Python package. A graphical interface wraps the Python package _or_ command-line interface.
 
 ### Graphical Interface
 
