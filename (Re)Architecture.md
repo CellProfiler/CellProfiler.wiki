@@ -20,7 +20,7 @@ We have one application. It uses a cross-platform (macOS, POSIX, and Windows) wi
 
 #### Option 2a.
 
-An Electron (or similar) application that wraps the command-line interface. It’s written in JavaScript 
+An Electron (or similar) application that wraps the command-line interface. It’s written in JavaScript.
 
 #### Option 2b.
 
@@ -28,8 +28,8 @@ We continue using wxWidgets but upgrade from wxPython 2 to wxPython 3.
 
 #### Option 2c.
 
-We use Qt and the official Qt Python package
+We use Qt and the official Qt Python package.
 
 #### Option 2d.
 
-We use GTK+ and Python GTK+ 3
+We use GTK+ and Python GTK+ 3.
