@@ -61,6 +61,18 @@ If you get an error `ImportError: No module named Cython.Build` run
 pip install --upgrade cython
 ``` 
 
+When using pip with `--user`, it will install CellProfiler and its dependencies in the platform-specific user install directory. It is possible to get the install directory from Python itself using the site module. This may be something like `$HOME/.local`, so the packages may be installed in `$HOME/.local/bin`.
+
+```
+$ python -m site --user-base
+```
+
+Add this directory to your PATH environment variable to start pip-installed packages:
+
+```
+$ export PATH="$HOME/.local/bin:$PATH"
+```
+
 Finally,
 
 ```
