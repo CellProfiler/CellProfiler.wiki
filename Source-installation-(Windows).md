@@ -15,7 +15,7 @@ Downloading CellProfiler's libraries and dependencies
 -   Download and install packages for **[Python 2.7](http://www.python.org/download/)** on your machine (find the latest version less than 3.0, as 3.0+ is not yet supported).
     -   If using Windows do NOT use Python XY, as it only installs as 32 bit.
     -   When installing, it's a good idea to enable the "Add python to path" option
--   Download the [Microsoft Visual C++ 2008 Redistributable Package] (https://www.microsoft.com/en-us/download/details.aspx?id=15336) and its [64-bit SP1] (https://www.microsoft.com/en-us/download/details.aspx?id=26368) 
+-   Download the [Microsoft Visual C++ 2008 Redistributable Package](https://www.microsoft.com/en-us/download/details.aspx?id=15336) and its [64-bit SP1](https://www.microsoft.com/en-us/download/details.aspx?id=26368) 
 -   Install [Microsoft .NET Framework 3.5 SP1](https://www.microsoft.com/download/details.aspx?id=25150)
 -   Install the [Microsoft Visual C++ Compiler for Python 2.7](https://www.microsoft.com/en-us/download/confirmation.aspx?id=44266)
 -   Install the [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
