@@ -1,4 +1,4 @@
-Running CellProfiler from Source on Windows
+Running CellProfiler from Source on Windows (as of v3.1.5)
 --------------------------------------
 [*Note: an alternative Windows installation is available using miniconda.*](https://github.com/CellProfiler/CellProfiler/wiki/Conda-Installation)
 -   To obtain the source code from our GitHub repository, you will need to install Git: [instructions](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
@@ -35,9 +35,9 @@ Downloading CellProfiler's libraries and dependencies
         -   run `git fetch origin pull/138/head:numpy`
         -   run `git checkout numpy`
         -   retry the `pip install -e .` command
--   After installing the above, cd into the directory where you cloned CellProfiler and run `pip install -e .
+-   After installing the above, cd into the directory where you cloned CellProfiler and run `pip install -e .`
 
 Starting CellProfiler
 ---------------------
 
--   At this point, run `cellprofiler` from the command line
+-   At this point, CellProfiler is installed!  You may now run CellProfiler by typing `cellprofiler` from the command line
