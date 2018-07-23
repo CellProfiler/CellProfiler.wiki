@@ -28,10 +28,11 @@ Downloading CellProfiler's libraries and dependencies
     1.  [NumPy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy): A Python extension which provides convenient and fast N-dimensional array manipulation. **Important note:** You will need to download the NumPy MKL version of the package for compatibility with Scipy.
     2.  [SciPy](https://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy)
     3.  [wxPython](http://www.lfd.uci.edu/~gohlke/pythonlibs/#wxpython): Provides bindings to the wxWidgets cross-platform toolkit. **You will need to install both wxPython and wxPython-common** 
-    4. [mysqlclient](https://github.com/PyMySQL/mysqlclient-python)
+    4. [mysqlclient](https://www.lfd.uci.edu/~gohlke/pythonlibs/#mysqlclient)
 -   Clone [Javabridge](https://github.com/LeeKamentsky/python-javabridge) ala the instructions for cloning CellProfiler.
     - cd into the javabridge directory and run `pip install -e .`
-    - if you run into an error about numpy not being located:
+    - If you run into an error that cython can't be fetched, run `pip install cython` and then try `pip install -e .` again.
+    - If you run into an error about numpy not being located:
         -   run `git fetch origin pull/138/head:numpy`
         -   run `git checkout numpy`
         -   retry the `pip install -e .` command
