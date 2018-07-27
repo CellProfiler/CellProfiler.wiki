@@ -32,7 +32,7 @@ $ brew install mysql
 Install Python:
 
 ```sh
-$ brew install python
+$ brew install python@2
 ```
 
 #### wxPython
