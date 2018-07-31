@@ -37,7 +37,7 @@ Environment files describe a coding environment in YAML. Here is an example of a
 # run: conda env update -f environment.yml
 # run: conda env remove -n cellprofiler
 name: cellprofiler
-# in order of priority: lowest (top) to highest (bottom)
+# in order of priority: highest (top) to lowest (bottom)
 channels:
   - anaconda
   - goodman # mysql-python for mac
@@ -83,9 +83,15 @@ dependencies:
 ```
 1. Save the above text in a text file with a name such as *environment.yml*.
 
-    1. Mac and Linux users will need to use `wxpython=3.0.2.0` from the `bjornfjohansson` channel
+    1. Mac and Linux users will need to use `wxpython=3.0.2.0` from the `bjornfjohansson` channel. This can be achieved by adding `bjornfjohansson` to the top (lowest priority) of the channels list and replacing `wxpython` with `wxpython==3.0.2.0`.
 
 1. From a command line, `cd` to the directory that contains the environment file. Then, create the environment with this command, `conda env create -f environment.yml`.
+
+    1. If packages cannot be resolved, adding `conda-forge` to the bottom (lowest priority) of the channel list might make the packages available to conda.
+
+    1. If the installation of `javabridge` fails with `AttributeError: 'NoneType' object has no attribute 'rfind'`, activate the conda environment (see below) to set `JAVA_HOME` and run `conda env update -f environment.yml` to complete the package installation.
+
+    1. If the installation of `mysqlclient` fails with `EnvironmentError: mysql_config not found`, make sure that mysql_config is installed: https://stackoverflow.com/questions/5178292/pip-install-mysql-python-fails-with-environmenterror-mysql-config-not-found. Then complete the installation with `conda env update -f environment.yml`.
 
 1. Verify the creation of the environment with `conda info --envs`.
 
