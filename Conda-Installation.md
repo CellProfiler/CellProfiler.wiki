@@ -46,10 +46,12 @@ channels:
   - conda-forge # libxml2 for windows
 dependencies:
   - appdirs
+  - boto3
   - cython
   - h5py
   - ipywidgets
   - java-jdk
+  - joblib
   - jupyter
   - libtiff
   - libxml2
@@ -62,7 +64,7 @@ dependencies:
   - pyzmq=15.3.0
   - mahotas
   - matplotlib!=2.1.0,>2.0.0
-  - mysql-python
+  - mysqlclient
   - numpy
   - raven
   - requests
@@ -76,9 +78,9 @@ dependencies:
     - cellh5
     - centrosome
     - inflect
-    - prokaryote==2.3.2
+    - prokaryote==2.4.0
     - javabridge==1.0.15
-    - python-bioformats==1.3.1
+    - python-bioformats==1.4.0
     - git+https://github.com/CellProfiler/CellProfiler.git@master
 ```
 1. Save the above text in a text file with a name such as *environment.yml*.
