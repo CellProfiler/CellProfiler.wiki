@@ -44,6 +44,7 @@ channels:
   - bioconda
   - cyclus # java-jdk for windows
   - conda-forge # libxml2 for windows
+  - BjornFJohansson # wxpython for linux
 dependencies:
   - appdirs
   - boto3
@@ -73,7 +74,7 @@ dependencies:
   - scipy
   - sphinx
   - tifffile
-  - wxpython
+  - wxpython=3.0.2.0
   - pip:
     - cellh5
     - centrosome
