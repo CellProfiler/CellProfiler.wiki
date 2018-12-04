@@ -47,7 +47,7 @@ $ git checkout 2.2.0
 Finally when you have checked out the version you want, you are ready to start the compile / install of python dependencies. 
 
 ```
-$ sudo pip install --editable .
+$ sudo pip install .
 ```
 
 Alternatively, you can install CellProfiler into your home directory (preferred):
