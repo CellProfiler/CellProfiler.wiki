@@ -19,6 +19,7 @@ $ sudo apt-get install \
     python-mysqldb     \
     python-scipy       \
     python-numpy       \
+    python-pytest      \
     python-vigra       \
     python-wxgtk3.0    \
     python-zmq
