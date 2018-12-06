@@ -29,13 +29,7 @@ Downloading CellProfiler's libraries and dependencies
     2.  [SciPy](https://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy)
     3.  [wxPython](http://www.lfd.uci.edu/~gohlke/pythonlibs/#wxpython): Provides bindings to the wxWidgets cross-platform toolkit. **You will need to install both wxPython and wxPython-common** 
     4. [mysqlclient](https://www.lfd.uci.edu/~gohlke/pythonlibs/#mysqlclient)
--   Clone [Javabridge](https://github.com/LeeKamentsky/python-javabridge) ala the instructions for cloning CellProfiler.
-    - cd into the javabridge directory and run `pip install -e .`
-    - If you run into an error that cython can't be fetched, run `pip install cython` and then try `pip install -e .` again.
-    - If you run into an error about numpy not being located:
-        -   run `git fetch origin pull/138/head:numpy`
-        -   run `git checkout numpy`
-        -   retry the `pip install -e .` command
+    5. [javabridge](https://www.lfd.uci.edu/~gohlke/pythonlibs/#javabridge)
 -   After installing the above, cd into the directory where you cloned CellProfiler and run `pip install -e .`
 
 Starting CellProfiler
