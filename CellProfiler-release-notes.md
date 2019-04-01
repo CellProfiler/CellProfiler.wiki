@@ -94,7 +94,7 @@ We have released a new version of CellProfiler. This release includes numerous s
 
 Highlights:
 
--   Worm toolbox - New modules in CellProfiler representing prepublication work in our group, analyzing images of C. elegans
+-   Worm toolbox - New modules in CellProfiler representing prepublication work in our group, analyzing images of _C. elegans_
     -   UntangleWorms - a module to train a model of worm shape and apply that model to images of worms that cross, resulting in segmentation of individual worms in clumps
     -   IdentifyDeadWorms - a module to classify worms as alive or dead based on shape
     -   StraightenWorms - a module that presents a gallery of straightened worms using the output of UntangleWorms. The module makes intensity measurements localized to longitudinal or transverse sections of the worm.
@@ -105,7 +105,7 @@ Highlights:
 <a name="10415">Version 10415 released on 2010-08-20</a>
 ====================================
 
-A new version of CellProfiler has been released. The new version provides better image handling (stability, transparancy, multi-channel TIFFs, grouping of movie frames, and loading by order). A new module for unmixing colors can be useful for histologically stained images. Granularity measurements can now be made for each object. It is now possible to call ImageJ on both Windows and Mac. There is a new metadata editor. Finally, a new splines background calculation has been added to CorrectIllumination\_Calculate.
+A new version of CellProfiler has been released. The new version provides better image handling (stability, transparency, multi-channel TIFFs, grouping of movie frames, and loading by order). A new module for unmixing colors can be useful for histologically stained images. Granularity measurements can now be made for each object. It is now possible to call ImageJ on both Windows and Mac. There is a new metadata editor. Finally, a new splines background calculation has been added to CorrectIllumination\_Calculate.
 
 Details:
 
@@ -149,7 +149,7 @@ Thank you to everyone that sent us feedback and bug reports!
 -   Orientation screen on startup
 -   Bug fixes
 -   Complete rewrite in python.
--   Many new features: See [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]])
+-   Many new features (see [[here|https://github.com/CellProfiler/CellProfiler/wiki/CellProfiler-release-notes:-detailed]]).
 -   Limitations: The 32-bit Windows release may run out of memory when run on large images, pipelines that use many images simultaneously or pipelines that open many module display windows. We've taken steps to plug memory leaks and reduce the amount of memory that module display windows take up. However, if memory issues still occur, Windows users should use the ConserveMemory module to delete intermediate images, should only keep the windows that they need open and should consider resizing very large images before processing with their pipeline. Alternately, users with 64-bit machines may use our new 64-bit beta Windows release (r9777) which will help with some of the memory issues.
 
 <a name="9717">Version 9717 released on 2010-04-02</a>
