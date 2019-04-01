@@ -1,16 +1,18 @@
 We advise Conda installation for Windows environments. If you are installing CellProfiler on OS X or Linux and are not already an Anaconda/Miniconda user, please first refer to the pages for your operating system for instructions on installing CellProfiler using pip.
 
 # Introduction to Conda
+
 [Conda](http://conda.pydata.org/docs/) is a package manager that can simplify and self-document the installation of python software from source. Conda also manages programming environments in a manner similar to [virtualenv](https://virtualenv.pypa.io/en/stable/) or [pyenv](https://github.com/yyuu/pyenv). These environments organize a collection of packages for a particular programming purpose, e.g. running CellProfiler from source, and isolates them from other Conda environments. This isolation prevents conflict between packages with the same name, which is common when working with different versions of the same package. For instance, environments can be created for the branches of CellProfiler, so these branches of CellProfiler will run independently of each other just like how git keeps the code branches separated for writing code.
 
 CellProfiler currently runs on Python 2.7, so please to be sure to use Conda for Python 2, not Python 3.
 
 # Installation
+
 Install the following:
 * [Git](https://git-scm.com/download)
     * The magic behind [GitHub](https://github.com/open-source), which hosts many open-source projects including CellProfiler.
     * If using a Mac, you may need to change security preferences: System Preferences > Security & Privacy > Allow apps downloaded from: > download anyway.
-* [Miniconda](http://conda.pydata.org/miniconda.html)
+* [Miniconda](https://docs.conda.io/en/latest/miniconda.html)
     * The minimum set of tools needed to use the Conda package manager. It includes Python and Conda in the installation.
     * For Mac and Linux users the installation involves executing a bash script from the command line.
     * Windows note: install Miniconda for "Just me", the local user only. Otherwise, using conda will require *Administrator Privileges*, which on Windows will prevent drag-and-drop functionality in the gui; this is a Windows default security precaution related to the command prompt.
