@@ -5,6 +5,9 @@
 - Clone the CellProfiler repository
 - Run `pip install -e .` from the CellProfiler directory
 
+# Ubuntu 18.04 LTS
+https://github.com/CellProfiler/CellProfiler/wiki/Source-Installation-(Ubuntu-18.04-LTS)
+
 # Ubuntu 16.04 LTS
 https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Ubuntu-16.04-LTS)
 
