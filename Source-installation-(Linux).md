@@ -1,6 +1,6 @@
 # General Linux Installation (preferred)
 
-To simplify CellProfiler installation on Linux, the generic, standardized installation instructions are based on Conda. Please follow the instructions for [Conda-Installation](../Conda-Installation) of CellProfiler. This should be **preferred** over the distribution-specific instructions below because it achieves a uniform environment that is easier to maintain, keep up to date and debug in case of problems.
+To simplify CellProfiler installation on Linux, the generic, standardized installation instructions are based on Conda. Please follow the instructions for [Conda-Installation](Conda-Installation) of CellProfiler. This should be **preferred** over the distribution-specific instructions below because it achieves a uniform environment that is easier to maintain, keep up to date and debug in case of problems.
 
 # CellProfiler for Batch processing
 
