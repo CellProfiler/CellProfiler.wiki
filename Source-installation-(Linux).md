@@ -1,33 +1,34 @@
-# CentOS 6
+# General Linux Installation (preferred)
+
+To simplify CellProfiler installation on Linux, the generic, standardized installation instructions are based on Conda. Please follow the instructions for [Conda-Installation](../Conda-Installation) of CellProfiler. This should be **preferred** over the distribution-specific instructions below because it achieves a uniform environment that is easier to maintain, keep up to date and debug in case of problems.
+
+# CellProfiler for Batch processing
+
+There is a discussion in the forum about [using CP2.0 for batch processing](http://forum.cellprofiler.org/t/cell-profiler-on-cluster-batch-processing-problems/1914), from where much of the following section originates. A similar approach using pip/virtualenv is probably the easiest way to get many of the required python libraries.
+
+Note that with CellProfiler 2 and newer, there is no need for a separate _CPCluster_ module anymore. See the command line options for CellProfiler.py to invoke it in (headless) batch mode for cluster operation.
+
+# Distribution-Specific Installation (likely deprecated)
+
+## CentOS 6
 - Install the Java Development Kit (JDK)
 - Install Python
 - Install Cython, matplotlib, NumPy, and SciPy with pip
 - Clone the CellProfiler repository
 - Run `pip install -e .` from the CellProfiler directory
 
-# Ubuntu 18.04 LTS
-https://github.com/CellProfiler/CellProfiler/wiki/Source-Installation-(Ubuntu-18.04-LTS)
-
-# Ubuntu 16.04 LTS
+## Ubuntu 16.04 LTS
 https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Ubuntu-16.04-LTS)
 
-# Ubuntu 14.04 LTS
+## Ubuntu 14.04 LTS
 https://github.com/CellProfiler/CellProfiler/wiki/Source-Installation-(Ubuntu-14.04-LTS)
 
-# Ubuntu 9.10
+## Ubuntu 9.10
 https://github.com/CellProfiler/CellProfiler/wiki/Source-Installation-(Ubuntu-9.10)
 
+# Manual Installation (likely deprecated)
 
-# CellProfiler 2 for Batch processing
-
-There is a discussion in the forum about [using CP2.0 for batch processing](http://forum.cellprofiler.org/t/cell-profiler-on-cluster-batch-processing-problems/1914), from where much of the following section originates. A similar approach using pip/virtualenv is probably the easiest way to get many of the required python libraries.
-
-Note that with CellProfiler 2, there is no need for a separate CPCluster anymore. See the command line options for CellProfiler.py to invoke it in (headless) batch mode for cluster operation.
-
-Install all the individual libraries and dependencies
----------------------------------------------------------------
-
-CellProfiler 2 or newer requires that you install the following:
+CellProfiler 2 or newer requires that you install the following prerequisites:
 
 1.  [MatplotLib](http://matplotlib.sourceforge.net/): A Python plotting library for Numpy.
 2.  [WxPython](http://www.wxpython.org/): A wrapper for the cross-platform GUI API wxWidgets (which is written in C++) for Python
