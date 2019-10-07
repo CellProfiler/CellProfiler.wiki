@@ -1,5 +1,9 @@
 We advise Conda installation for Windows environments. If you are installing CellProfiler on OS X or Linux and are not already an Anaconda/Miniconda user, please first refer to the pages for your operating system for instructions on installing CellProfiler using pip.
 
+# Important notes
+
+As of 10/2019, CellProfiler is in a transition from Python 2 to **Python 3**. This is not yet reflected in the instructions below because Python 3 is still a moving target and not available in an official release. Please take care when following below instructions when installing a HEAD development revision, as it may reference Python 3 already.
+
 # Introduction to Conda
 
 [Conda](http://conda.pydata.org/docs/) is a package manager that can simplify and self-document the installation of python software from source. Conda also manages programming environments in a manner similar to [virtualenv](https://virtualenv.pypa.io/en/stable/) or [pyenv](https://github.com/yyuu/pyenv). These environments organize a collection of packages for a particular programming purpose, e.g. running CellProfiler from source, and isolates them from other Conda environments. This isolation prevents conflict between packages with the same name, which is common when working with different versions of the same package. For instance, environments can be created for the branches of CellProfiler, so these branches of CellProfiler will run independently of each other just like how git keeps the code branches separated for writing code.
@@ -16,7 +20,8 @@ Install the following:
     * The minimum set of tools needed to use the Conda package manager. It includes Python and Conda in the installation.
     * For Mac and Linux users the installation involves executing a bash script from the command line.
     * Windows note: install Miniconda for "Just me", the local user only. Otherwise, using conda will require *Administrator Privileges*, which on Windows will prevent drag-and-drop functionality in the gui; this is a Windows default security precaution related to the command prompt.
-* [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+* [Oracle Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) or OpenJDK.
+
 ## Windows Only
 Install the following:
 * [Microsoft Visual C++ Compiler for Python 2.7](https://www.microsoft.com/en-us/download/details.aspx?id=44266)
@@ -29,8 +34,7 @@ Install the following:
     * After installing, open Xcode to agree to the license agreement.
 
 ## Linux (e.g. Ubuntu) Only
-Nothing:
-* git and everything else you need is part of the base distro.
+Usually no additional packages are required, as git and the compilers are usually part of the base distro. It may be well advised to check that a compiler like gcc, the command git and a newer version of OpenJDK (version 8 is good) are available.
 
 # Environment Files
 Environment files describe a coding environment in YAML. Here is an example of an environment file for running the CellProfiler master branch:
