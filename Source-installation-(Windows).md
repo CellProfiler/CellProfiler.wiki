@@ -1,4 +1,4 @@
-Running CellProfiler from Source on Windows (as of v3.1.5)
+Running CellProfiler from Source on Windows (as of v4)
 --------------------------------------
 [*Note: an alternative Windows installation is available using miniconda.*](https://github.com/CellProfiler/CellProfiler/wiki/Conda-Installation)
 -   To obtain the source code from our GitHub repository, you will need to install Git: [instructions](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
@@ -12,25 +12,23 @@ Running CellProfiler from Source on Windows (as of v3.1.5)
 Downloading CellProfiler's libraries and dependencies
 -----------------------------------------------------
 
--   Download and install packages for **[Python 2.7](http://www.python.org/download/)** on your machine (find the latest version less than 3.0, as 3.0+ is not yet supported).
+-   Download and install packages for **[Python 3.7](http://www.python.org/downloads/windows)** 64-bit on your machine (older versions of CellProfiler required Python 2.7)
+    -   We recommend starting with a fresh install of Python.
+    -   At the moment CellProfiler is **not** compatible with Python 3.8.
     -   If using Windows do NOT use Python XY, as it only installs as 32 bit.
-    -   When installing, it's a good idea to enable the "Add python to path" option
+    -   When installing, it's a good idea to enable the "**Add python to path**" option
 -   Download the [Microsoft Visual C++ 2008 Redistributable Package](https://www.microsoft.com/en-us/download/details.aspx?id=15336) and its [64-bit SP1](https://www.microsoft.com/en-us/download/details.aspx?id=26368) 
 -   Install [Microsoft .NET Framework 3.5 SP1](https://www.microsoft.com/download/details.aspx?id=25150)
--   Install the [Microsoft Visual C++ Compiler for Python 2.7](https://www.microsoft.com/en-us/download/confirmation.aspx?id=44266)
+-   Install the [C++ Build Tools](https://download.microsoft.com/download/5/f/7/5f7acaeb-8363-451f-9425-68a90f98b238/visualcppbuildtools_full.exe)
+-   Install the [Java Runtime Environment](https://java.com/en/download/manual.jsp)
 -   Install the [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
--   Most packages can be install online via pip. However, some cannot (yet), and one must currently be installed from source. For each of the packages listed below, pip install them offline by:
-    -   Download the packages from this [site](http://www.lfd.uci.edu/~gohlke/pythonlibs/)
-    -   Open the Visual C++ 2008 64-bit Command Prompt (under Start Menu &gt; Microsoft Visual C++ Compiler Package for Python 2.7)
-    -   cd to where you've downloaded the .whl package
-    -   Type `pip install <package-name>.whl`
--   The packages that need to be installed **offline** are
-    1.  [NumPy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy): A Python extension which provides convenient and fast N-dimensional array manipulation. **Important note:** You will need to download the NumPy MKL version of the package for compatibility with Scipy.
-    2.  [SciPy](https://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy)
-    3.  [wxPython](http://www.lfd.uci.edu/~gohlke/pythonlibs/#wxpython): Provides bindings to the wxWidgets cross-platform toolkit. **You will need to install both wxPython and wxPython-common** 
-    4. [mysqlclient](https://www.lfd.uci.edu/~gohlke/pythonlibs/#mysqlclient)
-    5. [javabridge](https://www.lfd.uci.edu/~gohlke/pythonlibs/#javabridge)
--   After installing the above, cd into the directory where you cloned CellProfiler and run `pip install -e .`
+
+-   Open Command Prompt
+    -   cd into the directory where you cloned CellProfiler
+    -   Type `pip install cython`
+    -   Type 'pip install -e .'
+
+If you encounter any errors, please get in touch!
 
 Starting CellProfiler
 ---------------------
