@@ -26,7 +26,7 @@ Downloading CellProfiler's libraries and dependencies
 -   Open Command Prompt
     -   cd into the directory where you cloned CellProfiler
     -   Type `pip install cython`
-    -   Type 'pip install -e .'
+    -   Type `pip install -e .`
 
 If you encounter any errors, please get in touch!
 
