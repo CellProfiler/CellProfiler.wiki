@@ -50,7 +50,8 @@ channels:
   - bioconda
   - cyclus # java-jdk for windows
   - conda-forge # libxml2 for windows
-  - BjornFJohansson # wxpython for linux
+  - daf # wxpython for linux
+# - BjornFJohansson # wxpython for linux not longer available
 dependencies:
   - appdirs
   - boto3
@@ -92,7 +93,7 @@ dependencies:
 ```
 1. Save the above text in a text file with a name such as *environment.yml*.
 
-    1. Mac and Linux users will need to use `wxpython=3.0.2.0` from the `bjornfjohansson` channel. This can be achieved by adding `bjornfjohansson` to the bottom (lowest priority) of the channels list and replacing `wxpython` with `wxpython==3.0.2.0`.
+    1. Mac and Linux users will need to use `wxpython=3.0.2.0` from the `daf` channel. This can be achieved by adding `daf` to the bottom (lowest priority) of the channels list and replacing `wxpython` with `wxpython==3.0.2.0`.
 
 1. From a command line, `cd` to the directory that contains the environment file. Then, create the environment with this command, `conda env create -f environment.yml`.
 
