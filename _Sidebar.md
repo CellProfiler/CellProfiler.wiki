@@ -19,6 +19,7 @@
 - [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
 - [[Windows|Source-installation-(Windows)]]
 - [[Troubleshooting|Installation-Troubleshooting]]
+- [[Troubleshooting Java|Windows-Installation-Troubleshooting]]
 
 ### Interfacing 
 - [[CellProfiler as a Python package|CellProfiler-as-a-Python-package]]
