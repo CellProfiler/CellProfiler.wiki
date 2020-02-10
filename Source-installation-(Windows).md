@@ -25,8 +25,9 @@ Downloading CellProfiler's libraries and dependencies
 -   Ensure that JAVA_HOME and JDK_HOME environment variables point to the jdk directory
 -   Install MySQL with MySQL Connector C 6.1
 -   Download the MariaDB C/C++ connector and install it. Create a folder _mariadb_ in the following 2 directories:
-* C:\Program Files (x86)\MySQL\MySQL Connector C 6.1\include\
-* C:\Program Files (x86)\MySQL\MySQL Connector C 6.1\lib\
+    - C:\Program Files (x86)\MySQL\MySQL Connector C 6.1\include\
+    - C:\Program Files (x86)\MySQL\MySQL Connector C 6.1\lib\
+    Copy the contents of the _include_ folder from the MariaDB C/C++ connector into the 2 folders created in the previous step 
 
 -   Open Command Prompt
     -   cd into the directory where you cloned CellProfiler
