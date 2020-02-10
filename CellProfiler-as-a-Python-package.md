@@ -10,13 +10,14 @@ A public (and stable) interface is forthcoming — [feedback](https://github.com
 
 ```Python
 import cellprofiler.pipeline
-from cellprofiler.utilities.cpjvm import cp_start_vm, cp_stop_vm
-
-cp_start_vm()
 
 pipeline = cellprofiler.pipeline.Pipeline()
-pipeline.load("example.cppipe")
-measurements = pipeline.run()
 
-cp_stop_vm()
+pipeline.load("example.cppipe")
+```
+
+### Run a pipeline
+
+```Python
+measurements = pipeline.run()
 ```
