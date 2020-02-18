@@ -58,6 +58,7 @@ Install CellProfiler:
 
 ```sh
 $ git clone https://github.com/CellProfiler/CellProfiler.git $HOME/CellProfiler
+$ cd CellProfiler
 $ git checkout v3.1.9
 
 $ pip2 install --editable $HOME/CellProfiler
