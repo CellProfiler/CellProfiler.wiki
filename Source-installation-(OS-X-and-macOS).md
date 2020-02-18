@@ -1,4 +1,5 @@
 # Table of Contents
+These are installations instructions for CellProfiler 3.1.9
 
 1. [Installation](#installation)
 1. [Usage](#usage)
@@ -40,7 +41,7 @@ $ brew install python@2
 Install wxPython:
 
 ```sh
-$ brew install wxpython
+$ brew install bethac07/homebrew-core/wxpython
 ```
 
 ### pip
@@ -57,6 +58,7 @@ Install CellProfiler:
 
 ```sh
 $ git clone https://github.com/CellProfiler/CellProfiler.git $HOME/CellProfiler
+$ git checkout v3.1.9
 
 $ pip2 install --editable $HOME/CellProfiler
 ```
