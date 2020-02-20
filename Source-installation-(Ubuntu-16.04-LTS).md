@@ -38,10 +38,10 @@ Its possible to use a specific branch or tag of CellProfiler. The latest stable 
 $ git checkout stable
 ```
 
-or to use version 2.2.0, use:
+or to use version 3.1.9, use:
 
 ```
-$ git checkout v2.2.0
+$ git checkout v3.1.9
 ```
 
 Finally when you have checked out the version you want, you are ready to start the compile / install of python dependencies. 
