@@ -41,7 +41,7 @@ $ git checkout stable
 or to use version 2.2.0, use:
 
 ```
-$ git checkout 2.2.0
+$ git checkout v2.2.0
 ```
 
 Finally when you have checked out the version you want, you are ready to start the compile / install of python dependencies. 
