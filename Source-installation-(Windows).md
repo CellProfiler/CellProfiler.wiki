@@ -12,9 +12,8 @@ Running CellProfiler from Source on Windows (as of v4)
 Downloading CellProfiler's libraries and dependencies
 -----------------------------------------------------
 
--   Download and install packages for **[Python 3.7](http://www.python.org/downloads/windows)** 64-bit on your machine (older versions of CellProfiler required Python 2.7)
+-   Download and install packages for **[Python 3.8](http://www.python.org/downloads/windows)** 64-bit on your machine (older versions of CellProfiler required Python 2.7)
     -   We recommend starting with a fresh install of Python.
-    -   At the moment CellProfiler is **not** compatible with Python 3.8.
     -   If using Windows do NOT use Python XY, as it only installs as 32 bit.
     -   When installing, it's a good idea to enable the "**Add python to path**" option
 -   Download the [Microsoft Visual C++ 2008 Redistributable Package](https://www.microsoft.com/en-us/download/details.aspx?id=15336) and its [64-bit SP1](https://www.microsoft.com/en-us/download/details.aspx?id=26368) 
