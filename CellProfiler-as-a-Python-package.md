@@ -102,6 +102,11 @@ module.y_name.value = "y"
 module.sigma.value = 4
 ```
 
+#### Add `Module` to pipeline
+```python
+pipeline.add_module(module)
+```
+
 #### Run a single `Module`
 ```python
 module.run(workspace)
