@@ -2,22 +2,109 @@ In addition to running CellProfiler’s graphical-or-command-line interface, Cel
 
 A public (and stable) interface is forthcoming — [feedback](https://github.com/CellProfiler/CellProfiler/issues) is encouraged.
 
-# Quick start
+## Quick start
 
-## CellProfiler pipelines
+### CellProfiler pipelines
 
-### Open a pipeline
+#### Setup environment
 
 ```Python
-import cellprofiler.pipeline
+import cellprofiler_core.image
+import cellprofiler_core.object
+import cellprofiler_core.pipeline
+import cellprofiler_core.preferences
+import cellprofiler_core.workspace
+cellprofiler_core.preferences.set_headless()
+```
 
-pipeline = cellprofiler.pipeline.Pipeline()
+#### Open a pipeline
+```Python
+pipeline = cellprofiler_core.pipeline.Pipeline()
 
 pipeline.load("example.cppipe")
 ```
 
-### Run a pipeline
+#### Create `ImageSetList` and `ImageSet` instances
+```Python
+image_set_list = cellprofiler_core.image.ImageSetList()
+
+image_set = image_set_list.get_image_set(0)
+```
+
+#### Create `Image` instances, name and add them to the `ImageSet` instance
+```Python
+import skimage.data
+x = skimage.data.camera()
+
+image_x = cellprofiler_core.image.Image(x)
+
+image_set.add("x", image_x)
+
+skimage.io.imshow(image_set.get_image("x").pixel_data)
+```
+
+
+#### Create an `ObjectSet` instance, name and add an `Objects` instance
+```python
+object_set = cellprofiler_core.object.ObjectSet()
+
+objects  = cellprofiler_core.object.Objects()
+
+object_set.add_objects(objects, "example")
+```
+
+
+
+#### Create a `Measurements` instance
+```Python
+measurements = cellprofiler_core.measurement.Measurements()
+```
+
+#### Create a `Workspace` instance
+```Python
+workspace = cellprofiler_core.workspace.Workspace(
+    pipeline,
+    module,
+    image_set,
+    object_set,
+    measurements,
+    image_set_list,
+)
+```
+
+
+#### Run a pipeline
 
 ```Python
-measurements = pipeline.run()
+output_measurements = pipeline.run(None)
+```
+
+
+***
+
+## Working with single modules
+
+Pipelines can also be generated from scratch.
+
+#### Create a `Module` instance
+```python
+import cellprofiler.modules.gaussianfilter
+
+module = cellprofiler.modules.gaussianfilter.GaussianFilter()
+```
+
+#### Configure a `Module`
+```python
+module.x_name.value = "x"
+
+module.y_name.value = "y"
+
+module.sigma.value = 4
+```
+
+#### Run a single `Module`
+```python
+module.run(workspace)
+
+response = image_set.get_image("y")
 ```
