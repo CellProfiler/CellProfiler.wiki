@@ -26,6 +26,7 @@
 - [[Interfacing with other software|Interfacing-with-other-software]]
 - [[ImageJ-2.0 scripting|ImageJ-2.0-scripting]]
 - [[OMERO: Accessing images from CellProfiler|OMERO:-Accessing-images-from-CellProfiler]]
+- [[Getting started using CellProfiler from the command line]]
 - [[Adapting CellProfiler to a LIMS environment]]
 - [[s3]]
 
