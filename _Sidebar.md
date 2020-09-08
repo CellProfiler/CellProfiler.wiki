@@ -13,16 +13,6 @@
 - [[Ubuntu 20.04]]
 - [[Windows|Source-installation-(Windows)]]
 
-### Installation (previous CellProfiler versions)
-- [[Conda|Conda-Installation]]
-- [[Linux|Source-installation-(Linux)]]
-- [[Pipenv|Pipenv]]
-- [[Ubuntu 9.10|Source-installation-(Ubuntu-9.10)]]
-- [[Ubuntu 14.04 LTS|Source-Installation-(Ubuntu-14.04-LTS)]]
-- [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
-- [[Troubleshooting|Installation-Troubleshooting]]
-- [[Troubleshooting Java|Windows-Installation-Troubleshooting]]
-
 ### Interfacing 
 - [[CellProfiler as a Python package|CellProfiler-as-a-Python-package]]
 - [[Interfacing with other software|Interfacing-with-other-software]]
@@ -36,6 +26,16 @@
 - [[Orientation to CellProfiler code]]
 - [[Module structure and data storage retrieval]]
 - [[Issues|Issues]]
+
+### Installation (previous CellProfiler versions)
+- [[Conda|Conda-Installation]]
+- [[Linux|Source-installation-(Linux)]]
+- [[Pipenv|Pipenv]]
+- [[Ubuntu 9.10|Source-installation-(Ubuntu-9.10)]]
+- [[Ubuntu 14.04 LTS|Source-Installation-(Ubuntu-14.04-LTS)]]
+- [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
+- [[Troubleshooting|Installation-Troubleshooting]]
+- [[Troubleshooting Java|Windows-Installation-Troubleshooting]]
 
 ### Modules Conversations
 - [[How to use Pixel Classification in CellProfiler]]
