@@ -11,6 +11,7 @@
 ### Installation 
 - [[macOS and OS X|Source-installation-(OS-X-and-macOS)]]
 - [[Ubuntu 20.04]]
+- [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
 - [[Windows|Source-installation-(Windows)]]
 
 ### Interfacing 
@@ -33,7 +34,6 @@
 - [[Pipenv|Pipenv]]
 - [[Ubuntu 9.10|Source-installation-(Ubuntu-9.10)]]
 - [[Ubuntu 14.04 LTS|Source-Installation-(Ubuntu-14.04-LTS)]]
-- [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
 - [[Troubleshooting|Installation-Troubleshooting]]
 - [[Troubleshooting Java|Windows-Installation-Troubleshooting]]
 
