@@ -8,7 +8,7 @@
 - [[Short notes|CellProfiler-release-notes]]
 - [[Detailed notes|CellProfiler-release-notes:-detailed]]
 
-### Installation (current)
+### Installation 
 - [[macOS and OS X|Source-installation-(OS-X-and-macOS)]]
 - [[Ubuntu 20.04]]
 - [[Windows|Source-installation-(Windows)]]
