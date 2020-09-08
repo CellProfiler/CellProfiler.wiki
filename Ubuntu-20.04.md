@@ -3,7 +3,7 @@ The following instructions were used to build CellProfiler 4.0.0rc12 on a new AW
 ```
 sudo apt update
 sudo apt -y upgrade
-sudo apt install -y make gcc libgtk-3-dev
+sudo apt install -y make gcc build-essential libgtk-3-dev
 sudo apt-get install -y python3-pip openjdk-11-jdk-headless default-libmysqlclient-dev libnotify-dev libsdl2-dev
 export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 
