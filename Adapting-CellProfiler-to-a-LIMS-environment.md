@@ -12,7 +12,7 @@ You might wish to take a look at [this paper led by Novartis](http://journals.sa
   * [Writing your own image loading module](#write)
   * [Measurement output formats](#measure)
     * [ExportToSpreadsheet](#ex)
-    * [ExportToDatabase - online mode](#exto)
+    * [ExportToDatabase](#exto)
     * [Handling output from multiple analyses using the same pipeline](#handle)
   * [Headless operation](#head)
 2. [Future directions](#future)
@@ -52,14 +52,16 @@ CellProfiler has two modules dedicated to feature output, _ExportToSpreadsheet_ 
 
 _ExportToSpreadsheet_, despite its name, adapts well to databases. The output is a series of columnar .csv files with a header as the first line in the file giving the column's feature names. The image .csv file has an image index column and the object .csv files have image and object index columns which are suitable as primary keys if imported into a database. The object relationships .csv has two sets of image and object index columns which can be used to join two object tables. LIMS systems choose _ExportToSpreadsheet_ because its output is not tied to a particular SQL variant syntax and because it makes no assumptions about the LIMS database schema.
 
-#### <a name="exto">ExportToDatabase - online mode</a>
+#### <a name="exto">ExportToDatabase</a>
 
-_ExportToDatabase_ can connect directly to a MySQL database and store image and object measurements from multiple analysis jobs. Measurements are written to the database once per image set. _ExportToDatabase_ in online mode requires the least amount of coordination between database maintainers and researchers because it populates the database schema and tables directly. It does require that the database connection parameters, including password, be stored in the pipeline in cleartext - this may be a security concern in some situations.
+_ExportToDatabase_ can connect directly to a MySQL database and store image and object measurements from multiple analysis jobs. Measurements are written to the database once per image set. _ExportToDatabase_ in MySQL mode requires the least amount of coordination between database maintainers and researchers because it populates the database schema and tables directly. It does require that the database connection parameters, including password, be stored in the pipeline in cleartext - this may be a security concern in some situations.
+
+_ExportToDatabase_ can also write an SQLite file.
 
 #### <a name="handle">Handling output from multiple analyses using the same pipeline</a>
 
-As stated above, users can specify the LoadData .csv file on CellProfiler's command-line to run different image set lists on the same pipeline. Each analysis will produce the same output files and will reuse image indexes starting at 1. If the pipeline uses _ExportToSpreadsheet_ or _ExportToDatabase_ in offline mode, the resulting files will have overlapping image indexes and, if stored to an absolute disk location, will overwrite each other. If _ExportToDatabase_ is run in online mode, subsequent analyses will delete the schema produced by previous analyses (breaking a single analysis into separate jobs works).
-There are a couple of strategies that can alleviate these problems. Perhaps the easiest is to use _ExportToSpreadsheet_ or _ExportToDatabase_ in offline mode and to specify file locations relative to CellProfiler's default output directory. Each job can use a different default output directory and this directory can be set on the command-line using the "-o" switch. A second strategy is to use a piece of metadata such as a plate name as part of the output file name or directory in _ExportToSpreadsheet_. CellProfiler will write the data from different plates into different files.
+As stated above, users can specify the LoadData .csv file on CellProfiler's command-line to run different image set lists on the same pipeline. Each analysis will produce the same output files and will reuse image indexes starting at 1. If the pipeline uses _ExportToSpreadsheet_ or _ExportToDatabase_ in SQLite mode, the resulting files will have overlapping image indexes and, if stored to an absolute disk location, will overwrite each other. If _ExportToDatabase_ is run in MySQL mode, subsequent analyses will delete the schema produced by previous analyses (breaking a single analysis into separate jobs works).
+There are a couple of strategies that can alleviate these problems. Perhaps the easiest is to use _ExportToSpreadsheet_ or _ExportToDatabase_ in SQLite mode and to specify file locations relative to CellProfiler's default output directory. Each job can use a different default output directory and this directory can be set on the command-line using the "-o" switch. A second strategy is to use a piece of metadata such as a plate name as part of the output file name or directory in _ExportToSpreadsheet_. CellProfiler will write the data from different plates into different files.
 
 ### <a name="head">Headless operation</a>
 CellProfiler is built to run headless. It makes no UI calls in headless mode and you can run it Linux without an X server. 
