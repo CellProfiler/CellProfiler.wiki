@@ -1,3 +1,20 @@
+# 4.0.0
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt -y upgrade
+sudo apt install -y python3.8-dev python3.8-distutils python3-pip openjdk-8-jdk-headless libmysqlclient-dev libnotify-dev libsdl2-dev
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export PATH=$PATH:/home/ubuntu/.local/bin
+
+sudo apt remove -y python3-pip
+sudo python3.8 -m easy_install pip
+python3.8 -m pip install numpy
+wget https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-16.04/wxPython-4.1.0-cp38-cp38-linux_x86_64.whl
+python3.8 -m pip install wxPython-4.1.0-cp38-cp38-linux_x86_64.whl
+python3.8 -m pip install cellprofiler
+
+
+# 3.1.9 
 This procedure has been confirmed to work on a clean install of Ubuntu 16.04. First install system prerequisites for CellProfiler with apt. You will have to confirm the list of installed packages:
 
 ```
