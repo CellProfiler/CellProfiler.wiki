@@ -1,94 +1,47 @@
-# Table of Contents
-These are installations instructions for CellProfiler 3.1.9
+The instructions below list the required steps for installing the upcoming version of CellProfiler, which will run on Python 3. These instructions were tested on MacOS Catalina (version 10.15).
 
-1. [Installation](#installation)
-1. [Usage](#usage)
 
-## Installation
-
-### Homebrew
-
-Install [Homebrew](http://brew.sh):
-
+## Setting up MacOS environment
+- Install [Homebrew](http://brew.sh):
 ```sh
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
-
-#### Java
-
-```sh
+#
+- Install [OpenJDK](https://openjdk.java.net/) with 
+```sh 
 $ brew cask install java
 ```
+- Set your `JAVA_HOME` environment variable by adding it to your `.zshrc` or `.bashrc` (depending on the Shell used). 
 
-#### MySQL
+    - For example, if your Java installation is located at `/Library/Java/JavaVirtualMachines/openjdk-14.0.2.jdk/Contents/Home` then add the following to your `.zshrc`: `export JAVA_HOME="/Library/Java/JavaVirtualMachines/openjdk-14.0.2.jdk/Contents/Home"`  
 
+    - Don't forget to source your .zshrc file
+```sh
+$ source ~/.zshrc
+```
+#
+- Install Python 3 
+    - Before installing python, you'll need to have GCC installed. This can be obtained by downloading XCode. Make sure you have an updated version of XCode, which can be downloaded from the Mac App Store. 
+    - If using a fresh installation of Xcode, you'll need to run `xcode-select --install` in your terminal:
+
+```sh
+$ brew install python
+```
+# 
 Install MySQL:
-
 ```sh
 $ brew install mysql
 ```
-
-#### Python
-
-Install Python:
-
-```sh
-$ brew install python@2
-```
-
-#### wxPython
-
-Install wxPython:
-
-```sh
-$ brew install bethac07/homebrew-core/wxpython
-```
-
-### pip
-
-#### NumPy
-
-```sh
-$ pip2 install cython matplotlib numpy scipy
-```
-
-### CellProfiler
-
-Install CellProfiler:
+## Running CellProfiler from Source
+Install CellProfiler in your directory of choice (here set to `$HOME/CellProfiler`):
 
 ```sh
 $ git clone https://github.com/CellProfiler/CellProfiler.git $HOME/CellProfiler
-$ cd CellProfiler
-$ git checkout v3.1.9
-
-$ pip2 install --editable $HOME/CellProfiler
-```
-(Note, if you get the `NameError: name 'sys_platform' is not defined` error at this point, you can try 
-```
-$ pip2 uninstall distribute
-$ pip2 install setuptools
+$ cd CellProfiler 
+$ pip3 install -e . 
 ```
 
-## Usage
-
-### Running CellProfiler
-
+Run CellProfiler by typing:
 ```sh
 $ cellprofiler
-```
-
-### Running CellProfiler’s test suite:
-
-```sh
-$ cd $HOME/CellProfiler
-
-$ python setup.py test
-```
-
-### Packaging CellProfiler:
-
-```sh
-$ cd $HOME/CellProfiler
-
-$ python setup.py py2app
 ```
