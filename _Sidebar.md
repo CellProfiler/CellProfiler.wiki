@@ -8,17 +8,18 @@
 - [[Short notes|CellProfiler-release-notes]]
 - [[Detailed notes|CellProfiler-release-notes:-detailed]]
 
-### Installation
+### Installation (current)
+- [[macOS and OS X|Source-installation-(OS-X-and-macOS)]]
+- [[Ubuntu 20.04]]
+- [[Windows|Source-installation-(Windows)]]
 
+### Installation (previous CP versions)
 - [[Conda|Conda-Installation]]
 - [[Linux|Source-installation-(Linux)]]
 - [[Pipenv|Pipenv]]
-- [[macOS and OS X|Source-installation-(OS-X-and-macOS)]]
 - [[Ubuntu 9.10|Source-installation-(Ubuntu-9.10)]]
 - [[Ubuntu 14.04 LTS|Source-Installation-(Ubuntu-14.04-LTS)]]
 - [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
-- [[Ubuntu 20.04]]
-- [[Windows|Source-installation-(Windows)]]
 - [[Troubleshooting|Installation-Troubleshooting]]
 - [[Troubleshooting Java|Windows-Installation-Troubleshooting]]
 
