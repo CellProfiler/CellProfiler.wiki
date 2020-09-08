@@ -1,3 +1,6 @@
+#### _The instructions below apply to CellProfiler 3.1.9 and earlier versions. Instructions for CellProfiler 4.0 installation will be added shortly. Please check out the [image.sc](https://forum.image.sc/) forum or [submit a new GitHub issue](https://github.com/CellProfiler/CellProfiler/wiki/Issues) if you have any question._
+
+# 
 If you are installing CellProfiler on OS X or Linux and are not already an Anaconda/Miniconda user, please first refer to the pages for your operating system for instructions on installing CellProfiler using pip.
 
 # Important notes
