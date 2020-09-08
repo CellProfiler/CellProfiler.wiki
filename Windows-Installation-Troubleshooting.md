@@ -1,3 +1,6 @@
+#### _The instructions below apply to CellProfiler 3.1.9 and earlier versions. Instructions for CellProfiler 4.0 installation will be added shortly for all compatible platforms. Please check out the [image.sc](https://forum.image.sc/) forum or our Github issues (and [submit new issues as needed](https://github.com/CellProfiler/CellProfiler/wiki/Issues)) if these instructions fail to work for you._
+
+
 # CellProfiler Won't Open
 
 After you've installed CellProfiler you may find that it doesn't start. When running the program you should see a black console window, which flashes a message _very_ quickly before closing, then nothing else happens. The message which appears is hard to catch, but should be as follows:
