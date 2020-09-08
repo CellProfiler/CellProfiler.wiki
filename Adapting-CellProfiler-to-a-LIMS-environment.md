@@ -13,8 +13,6 @@ You might wish to take a look at [this paper led by Novartis](http://journals.sa
   * [Measurement output formats](#measure)
     * [ExportToSpreadsheet](#ex)
     * [ExportToDatabase - online mode](#exto)
-    * [ExportToDatabase - offline mode](#extod)
-    * [HDF5 measurements file](#HD)
     * [Handling output from multiple analyses using the same pipeline](#handle)
   * [Headless operation](#head)
 2. [Future directions](#future)
@@ -48,20 +46,15 @@ There are four categories of features:
 * Object relationships: CellProfiler produces a table of relational links between objects. The relationships can be between cell constituents and the segmentation of the whole cell, between neighbors or between segmentations of the same cell in images of the same site, taken at different times. The object relationships are intended to give researchers unambiguous linkages that can be mined using a relational database.
 
 ### <a name="measure">Measurement output formats</a>
-CellProfiler has two modules dedicated to feature output, _ExportToSpreadsheet_ and _ExportToDatabase_. In addition, CellProfiler outputs an HDF5 file containing the measurement values. _ExportToDatabase_ operates in one of two modes: an offline mode which stores table definitions and .csv files of measurements in files for batch upload and an online mode which constructs the database schema at the start of analysis and populates it during the analysis. Each mechanism has strengths and weaknesses; to our knowledge, high-throughput screening centers have successfully used both modes of _ExportToDatabase_ and have used _ExportToSpreadsheet_ as part of their data collection strategy. We discourage the use of the HDF5 file for storage because its format might change in the future and because the .csv output is simple and unambiguous.
+CellProfiler has two modules dedicated to feature output, _ExportToSpreadsheet_ and _ExportToDatabase_. Each mechanism has strengths and weaknesses; to our knowledge, high-throughput screening centers have successfully used both modes of _ExportToDatabase_ and have used _ExportToSpreadsheet_ as part of their data collection strategy.
+
 #### <a name="ex">ExportToSpreadsheet</a>
 
 _ExportToSpreadsheet_, despite its name, adapts well to databases. The output is a series of columnar .csv files with a header as the first line in the file giving the column's feature names. The image .csv file has an image index column and the object .csv files have image and object index columns which are suitable as primary keys if imported into a database. The object relationships .csv has two sets of image and object index columns which can be used to join two object tables. LIMS systems choose _ExportToSpreadsheet_ because its output is not tied to a particular SQL variant syntax and because it makes no assumptions about the LIMS database schema.
-#### <a name="extod">ExportToDatabase - offline mode</a>
 
-_ExportToDatabase_ can produce a MySQL script to populate a database schema and .csv files that are imported to populate the database tables. The SQL data definition commands we use are somewhat generic, but have never been tested with other databases and are only supported for MySQL. There are several advantages to using _ExportToDatabase_ in offline mode. Database tables are in a format that researchers expect and researchers need less coordination with the IT staff regarding their experiment's schema. CellProfiler only needs to interact with the file system and requires no database passwords.
 #### <a name="exto">ExportToDatabase - online mode</a>
 
 _ExportToDatabase_ can connect directly to a MySQL database and store image and object measurements from multiple analysis jobs. Measurements are written to the database once per image set. _ExportToDatabase_ in online mode requires the least amount of coordination between database maintainers and researchers because it populates the database schema and tables directly. It does require that the database connection parameters, including password, be stored in the pipeline in cleartext - this may be a security concern in some situations.
-
-#### <a name="HD">HDF5 measurements file</a>
-
-CellProfiler writes its measurements to an HDF5 file during the course of operation to offload measurement data from memory. When run on the command-line, CellProfiler interprets the first non-switch command-line argument as the name of the HDF5 file to use for measurement output; it uses a temporary file for output if no name is supplied. The HDF5 file format is documented [here](Module-Structure-and-Data-Storage-Retrieval#wiki-HDF5_Measurement_and_Workspace_Format). There may be advantages to harvesting the measurements from the HDF5 file such as smaller file size and faster access, but it's likely that a future version of CellProfiler will replace the current format with one that conforms to a community standard ([Dougherty, Unifying Biological Image Formats with HDF5](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3016045/), [Sommer, CellH5: a format for data exchange in high-content screening] (http://bioinformatics.oxfordjournals.org/content/early/2013/05/08/bioinformatics.btt175.full)).
 
 #### <a name="handle">Handling output from multiple analyses using the same pipeline</a>
 
@@ -69,7 +62,7 @@ As stated above, users can specify the LoadData .csv file on CellProfiler's comm
 There are a couple of strategies that can alleviate these problems. Perhaps the easiest is to use _ExportToSpreadsheet_ or _ExportToDatabase_ in offline mode and to specify file locations relative to CellProfiler's default output directory. Each job can use a different default output directory and this directory can be set on the command-line using the "-o" switch. A second strategy is to use a piece of metadata such as a plate name as part of the output file name or directory in _ExportToSpreadsheet_. CellProfiler will write the data from different plates into different files.
 
 ### <a name="head">Headless operation</a>
-CellProfiler is built to run headless. It makes no UI calls in headless mode and you can run it Linux without an X server. However ImageJ 1.x assumes it's being run with a UI. We've implemented a headless-but-not-headless mode that's enabled by setting the environment variable, "CELLPROFILER_USE_XVFB" to one. On our compute cluster, we use the X application Xvfb to set up an X server and virtual frame buffer that provides enough of a UI for ImageJ to run. We also start up Java without the command-line switch, "-Djava.awt.headless=true" and this lets ImageJ 1.x operate correctly. Our script for launching Python in headless-but-not-headless mode is https://github.com/CellProfiler/CellProfiler/blob/60f697e8dfc58579550e80309405381d67ba7e5c/cellprofiler/utilities/cpjvm.py
+CellProfiler is built to run headless. It makes no UI calls in headless mode and you can run it Linux without an X server. 
 
 ## <a name="future">Future directions</a>
 
@@ -91,7 +84,6 @@ The following is a list of command-line switches that may be useful in a cluster
 * **--ij-plugins-directory** CellProfiler can use its RunImageJ module to run ImageJ plugins. In batch mode, CellProfiler looks for these plugins in the --ij-plugins-directory.
 * **-t** Set the temporary directory. CellProfiler offloads data in memory to temporary files. It stores those files in the temporary directory.
 * **--jvm-heap-size** This switch sets the amount of memory reserved for CellProfiler's Java Virtual Machine. Values are generally specified in megabytes, e.g. "--jvm-heap-size 1024m"
-* **-b** This switch prevents the source-code version of CellProfiler from recompiling its sources. CellProfiler is generally downloaded once in a cluster environment and run once to compile it using the --build-and-exit switch and afterwards, the -b switch is used to prevent compilation.
 * **--do-not-fetch** CellProfiler will download some binaries if run from source code. This switch prevents the check for these binaries.
 * **--do-not-write-schema** (CP 2.1.2 and later) This switch prevents jobs from writing the database schema if MySQL is used. In a cluster environment, this switch can be used to prevent jobs from racing to create tables.
 * **--measurements** In conjunction with the "-p" switch, this switch will print the measurements made by a pipeline. This printout can be used to populate a database schema with the anticipated output columns or can be used with data flow tools such as Knime to discover the pipeline's outputs prior to analysis. The format is similar to .csv and consists of a line acting as a column header, followed by rows consisting of object name (e.g. Image or Nuclei), measurement name (e.g. AreaShape_Area), and the SQL column type.
