@@ -1,3 +1,4 @@
+```
 sudo apt update
 sudo apt -y upgrade
 sudo apt install -y make gcc build-essential libgtk-3-dev
@@ -7,3 +8,4 @@ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 export PATH=$PATH:/home/ubuntu/.local/bin
 
 python3.8 -m pip install cellprofiler
+```
