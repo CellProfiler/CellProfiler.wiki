@@ -13,7 +13,7 @@
 - [[Ubuntu 20.04]]
 - [[Windows|Source-installation-(Windows)]]
 
-### Installation (previous CP versions)
+### Installation (previous versions)
 - [[Conda|Conda-Installation]]
 - [[Linux|Source-installation-(Linux)]]
 - [[Pipenv|Pipenv]]
