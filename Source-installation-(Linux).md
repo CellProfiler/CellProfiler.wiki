@@ -1,3 +1,6 @@
+#### _The instructions below apply to CellProfiler 3.1.9 and earlier versions. Instructions for CellProfiler 4.0 installation will be added shortly for all compatible platforms. Please check out the [image.sc](https://forum.image.sc/) forum or our Github issues (and [submit new issues as needed](https://github.com/CellProfiler/CellProfiler/wiki/Issues)) if these instructions fail to work for you._
+
+
 # General Linux Installation (preferred)
 
 To simplify CellProfiler installation on Linux, the generic, standardized installation instructions are based on Conda. Please follow the instructions for [Conda-Installation](Conda-Installation) of CellProfiler. This should be **preferred** over the distribution-specific instructions below because it achieves a uniform environment that is easier to maintain, keep up to date and debug in case of problems.
