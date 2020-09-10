@@ -1,6 +1,6 @@
 Running CellProfiler from Source on Windows (as of v4). 
 --------------------------------------
-These instructions are for installing the upcoming version of CellProfiler, which will run on Python 3. To install the current 3.1.9 release, see [this page.](https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Windows)/e208c4f38cad30d21a3062a5dcf74788811aa39c)
+These instructions are for installing CellProfiler 4.0+, which will run on Python 3. To install the previous 3.1.9 release, see [this page.](https://github.com/CellProfiler/CellProfiler/wiki/Source-installation-(Windows)/e208c4f38cad30d21a3062a5dcf74788811aa39c)
 
 
 [*Note: an alternative Windows installation is available using miniconda.*](https://github.com/CellProfiler/CellProfiler/wiki/Conda-Installation)
