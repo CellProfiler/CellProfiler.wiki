@@ -4,6 +4,25 @@ sudo add-apt-repository ppa:deadsnakes/ppa
 sudo apt update
 sudo apt -y upgrade
 sudo apt install -y python3.8-dev python3.8-distutils python3-pip openjdk-8-jdk-headless libmysqlclient-dev libnotify-dev libsdl2-dev
+#If and only if you are building your wxPython not from a wheel, you may need the following libraries:
+#Otherwise, skip to the "export" steps
+sudo apt-get install -y \
+                freeglut3 \
+                freeglut3-dev \
+                libgl1-mesa-dev \
+                libglu1-mesa-dev \
+                libgstreamer-plugins-base1.0-dev \
+                libgtk-3-dev \
+                libgtk2.0-dev \
+                libjpeg-dev \
+                libnotify-dev \
+                libsdl2-dev \
+                libsm-dev \
+                libtiff-dev \
+                libwebkitgtk-3.0-dev \
+                libwebkitgtk-dev \
+                libxtst-dev
+
 export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 export PATH=$PATH:/home/ubuntu/.local/bin
 
