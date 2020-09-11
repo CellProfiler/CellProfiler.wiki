@@ -5,6 +5,7 @@ sudo apt install -y make gcc build-essential libgtk-3-dev
 sudo apt install -y python3.8-dev python3-pip openjdk-11-jdk-headless default-libmysqlclient-dev libnotify-dev libsdl2-dev
 
 #If and only if you are building your wxPython not from a wheel, you may need the following libraries:
+#Otherwise, skip to the "export" steps
 sudo apt-get install -y \
                 freeglut3 \
                 freeglut3-dev \
