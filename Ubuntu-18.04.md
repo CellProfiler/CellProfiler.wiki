@@ -1,4 +1,4 @@
-```
+```sh
 sudo apt update
 sudo apt -y upgrade
 sudo apt install -y make gcc build-essential libgtk-3-dev
