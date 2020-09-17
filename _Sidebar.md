@@ -23,6 +23,7 @@
 - [[Getting started using CellProfiler from the command line]]
 - [[Adapting CellProfiler to a LIMS environment]]
 - [[s3]]
+- [[Plugins]]
 
 ### Contributing and filing issues
 - [[Orientation to CellProfiler code]]
