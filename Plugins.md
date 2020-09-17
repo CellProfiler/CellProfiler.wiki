@@ -1,0 +1,1 @@
+For more information on plugins, including a migration guide, please see the [README](https://github.com/CellProfiler/CellProfiler-plugins/blob/master/README.md) and the [wiki](https://github.com/CellProfiler/CellProfiler-plugins/wiki) of the [CellProfiler-plugins repository](https://github.com/CellProfiler/CellProfiler-plugins)
