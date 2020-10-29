@@ -1,4 +1,8 @@
-#### _The instructions below apply to CellProfiler 3.1.9 and earlier versions. Instructions for CellProfiler 4.0 installation will be added shortly for all compatible platforms. Please check out the [image.sc](https://forum.image.sc/) forum or our Github issues (and [submit new issues as needed](https://github.com/CellProfiler/CellProfiler/wiki/Issues)) if these instructions fail to work for you._
+# CellProfiler 4
+
+CellProfiler 4 should be pip installable in python 3.8+ by simply using `pip install cellprofiler`.  Note that you should first have a Java or OpenJDK JDK (8+) installed, and set the JAVA_HOME environment variable to point at it; consult your platform's instructions for how to do this.
+
+#### _The instructions below apply to CellProfiler 3.1.9 and earlier versions. Please check out the [image.sc](https://forum.image.sc/) forum or our Github issues (and [submit new issues as needed](https://github.com/CellProfiler/CellProfiler/wiki/Issues)) if these instructions fail to work for you._
 
 
 # General Linux Installation (preferred)
