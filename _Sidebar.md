@@ -9,6 +9,7 @@
 - [[Detailed notes|CellProfiler-release-notes:-detailed]]
 
 ### Installation 
+- [[Linux|Source-installation-(Linux)]]
 - [[macOS and OS X|Source-installation-(OS-X-and-macOS)]]
 - [[Ubuntu 20.04]]
 - [[Ubuntu 18.04]]
@@ -32,7 +33,6 @@
 
 ### Installation (previous CellProfiler versions)
 - [[Conda|Conda-Installation]]
-- [[Linux|Source-installation-(Linux)]]
 - [[Pipenv|Pipenv]]
 - [[Ubuntu 9.10|Source-installation-(Ubuntu-9.10)]]
 - [[Ubuntu 14.04 LTS|Source-Installation-(Ubuntu-14.04-LTS)]]
