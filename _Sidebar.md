@@ -11,6 +11,7 @@
 ### Installation 
 - [[Linux|Source-installation-(Linux)]]
 - [[macOS and OS X|Source-installation-(OS-X-and-macOS)]]
+- [[Opening CellProfiler on Mac OS 10.15.7]]
 - [[Ubuntu 20.04]]
 - [[Ubuntu 18.04]]
 - [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
