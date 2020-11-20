@@ -1,3 +1,31 @@
+# CellProfiler 4.0
+
+We have been told by users that the following yaml file works to install CellProfiler 4.0+ on recent Linux distributions of Python 3.8 as of November 2020.  
+
+```
+name: cp4
+
+channels:
+  - conda-forge
+  - anaconda
+  - bioconda
+  - defaults
+
+dependencies:
+  - python=3.8
+  - numpy
+  - matplotlib
+  - pandas
+  - mysqlclient
+  - openjdk
+  - gtk2
+  - wxpython
+  - pip:
+    - cellprofiler
+```
+
+# CellProfiler3
+
 #### _The instructions below apply to CellProfiler 3.1.9 and earlier versions. Instructions for CellProfiler 4.0 installation will be added shortly for all compatible platforms. Please check out the [image.sc](https://forum.image.sc/) forum or our Github issues (and [submit new issues as needed](https://github.com/CellProfiler/CellProfiler/wiki/Issues)) if these instructions fail to work for you._
 
 # 
