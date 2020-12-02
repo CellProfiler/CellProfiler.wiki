@@ -20,16 +20,13 @@ Downloading CellProfiler's libraries and dependencies
     -   If using Windows do NOT use Python XY, as it only installs as 32 bit.
     -   When installing, it's a good idea to enable the "**Add python to path**" option
 -   Download the [Microsoft Visual C++ 2008 Redistributable Package](https://www.microsoft.com/en-us/download/details.aspx?id=15336) and its [64-bit SP1](https://www.microsoft.com/en-us/download/details.aspx?id=26368) 
--   Install [Microsoft .NET Framework 3.5 SP1](https://www.microsoft.com/download/details.aspx?id=25150)
 -   Install the [C++ Build Tools](https://download.microsoft.com/download/5/f/7/5f7acaeb-8363-451f-9425-68a90f98b238/visualcppbuildtools_full.exe)
--   Install the [Java Runtime Environment](https://java.com/en/download/manual.jsp)
 -   Install the [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+-   Access the [Windows Environment Variables](https://docs.oracle.com/en/database/oracle/r-enterprise/1.5.1/oread/creating-and-modifying-environment-variables-on-windows.html#GUID-DD6F9982-60D5-48F6-8270-A27EC53807D0) and make sure that both JAVA_HOME and JDK_HOME are set to the location of your JDK installation (one or both may be set during the installation process, depending on the exact installer you used and your configuration during install).
 
 -   Open Command Prompt
     -   cd into the directory where you cloned CellProfiler
-    -   Type `pip install cython`
     -   Type `pip install numpy`
-    -   Type `pip install mysqlclient`
     -   Type `pip install -e .`
 
 If you encounter any errors, please get in touch!
