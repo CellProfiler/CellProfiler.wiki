@@ -7,6 +7,7 @@
 ### CellProfiler release notes
 - [[Short notes|CellProfiler-release-notes]]
 - [[Detailed notes|CellProfiler-release-notes:-detailed]]
+- [[Release steps|CellProfiler-release-steps]]
 
 ### Installation 
 - [[Linux|Source-installation-(Linux)]]
