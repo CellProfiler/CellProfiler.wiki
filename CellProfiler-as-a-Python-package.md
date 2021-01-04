@@ -73,6 +73,8 @@ workspace = cellprofiler_core.workspace.Workspace(
 )
 ```
 
+In this case `module` should be a single module object from the pipeline. You can run `pipeline.modules()` to fetch a list of all modules in the current pipeline. For this example workflow you can use `pipeline.modules()[0]` to set the workspace to start from the first module you loaded.
+
 
 #### Run a pipeline
 
