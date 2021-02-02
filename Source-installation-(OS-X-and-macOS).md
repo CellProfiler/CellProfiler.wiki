@@ -31,6 +31,13 @@ Install [MySQL](https://www.mysql.com/):
 $ brew install mysql
 ```
 ## Running CellProfiler from Source
+### Option 1 - pip
+
+```sh
+pip3 install cellprofiler
+```
+
+### Option 2 - cloning
 Install CellProfiler in your directory of choice (here set to `$HOME/CellProfiler`):
 
 ```sh
@@ -43,3 +50,13 @@ Run CellProfiler by typing:
 ```sh
 $ cellprofiler
 ```
+
+If you run into errors, especially any with `cellprofiler_core` in the stack trace, you may want to also clone and install CellProfiler-core from source; if you do this, you will typically need to also pull core whenever pulling your CellProfiler master.
+
+```sh
+$ git clone https://github.com/CellProfiler/core.git
+$ cd core 
+$ pip3 install -e . 
+```
+
+
