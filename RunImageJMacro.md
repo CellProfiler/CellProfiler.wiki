@@ -1,7 +1,7 @@
 The RunImageJMacro module provides the functionality to send images to an ImageJ/Fiji macro script and provide any resulting images from the macro back into the CellProfiler pipeline for further analysis. 
 
 ### ImageJ executable directory
-The RunImageJMacro module assumes that a ImageJ/Fiji executable is already installed on the user's machine. For MacOS user, this corresponds to the `Fiji.app` application. Windows users should select the path to the `ImageJ.exe` executable. 
+The RunImageJMacro module assumes that a ImageJ/Fiji executable is already installed on the user's machine. For MacOS users, this corresponds to the `Fiji.app` application. Windows users should select the path to the `ImageJ.exe` executable. 
 
 ### A necessary directory parameter 
 It is assumed that the macro expects a string parameter, which will be used by ImageJ's `open()` and `save()` functions, for example: 
@@ -28,7 +28,7 @@ After selecting the CellProfiler image that should be provided to the macro, the
 Note that the user can select as many CellProfiler images as necessary. For each image, the corresponding filename expected by the macro should be specified. 
 
 ### Specifying the output image filenames
-Finally, the user should enter the name of any image files created by the macro. In the example above, the user would enter `inverseddummy.tiff` as "_What is the image filename CellProfiler call the loaded image?_". In addition, a variable name corresponding to the resulting CellProfiler image should be entered in "_What should CellProfiler call the loaded image?_". The resulting image will be available to be used by the subsequent CellProfiler modules in the pipeline. 
+Finally, the user should enter the name of any image files written by the macro. In the example above, the user would enter `inverseddummy.tiff` as "_What is the image filename CellProfiler call the loaded image?_". In addition, a variable name corresponding to the resulting CellProfiler image should be entered in "_What should CellProfiler call the loaded image?_". The resulting image will be available to be used by the subsequent CellProfiler modules in the pipeline. 
 
 ### Macro parameters
 All other macro parameter names and corresponding values can be entered in RunImageJMacro by clicking on the `Add another variable` button next to "Does your macro expect macro variables?". The user will then be prompted to enter the parameter name that a macro expects and its corresponding value. 
