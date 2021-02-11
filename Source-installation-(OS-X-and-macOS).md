@@ -1,4 +1,4 @@
-The instructions below list the required steps for installing the upcoming version of CellProfiler, which will run on Python 3. These instructions were tested on MacOS Catalina (version 10.15).
+The instructions below list the required steps for installing CellProfiler 4, which runs on Python 3. These instructions were tested on MacOS Catalina (version 10.15).
 
 
 ## Setting up MacOS environment
