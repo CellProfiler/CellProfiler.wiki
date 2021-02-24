@@ -22,24 +22,25 @@
 ### Interfacing 
 - [[CellProfiler as a Python package|CellProfiler-as-a-Python-package]]
 - [[Interfacing with other software|Interfacing-with-other-software]]
-- [[ImageJ-2.0 scripting|ImageJ-2.0-scripting]]
 - [[OMERO: Accessing images from CellProfiler|OMERO:-Accessing-images-from-CellProfiler]]
 - [[Getting started using CellProfiler from the command line]]
 - [[Adapting CellProfiler to a LIMS environment]]
 - [[s3]]
 - [[Plugins]]
+- [[RunImageJMacro]]
 
 ### Contributing and filing issues
 - [[Orientation to CellProfiler code]]
 - [[Module structure and data storage retrieval]]
 - [[Issues|Issues]]
 
-### Installation (previous CellProfiler versions)
+### Previous CellProfiler versions (installation and help for deprecated modules)
 - [[Pipenv|Pipenv]]
 - [[Ubuntu 9.10|Source-installation-(Ubuntu-9.10)]]
 - [[Ubuntu 14.04 LTS|Source-Installation-(Ubuntu-14.04-LTS)]]
 - [[Troubleshooting|Installation-Troubleshooting]]
 - [[Troubleshooting Java|Windows-Installation-Troubleshooting]]
+- [[ImageJ-2.0 scripting|ImageJ-2.0-scripting]]
 
 ### Modules Conversations
 - [[How to use Pixel Classification in CellProfiler]]
