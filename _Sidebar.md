@@ -5,6 +5,8 @@
 [[Roadmap|CellProfiler-roadmap]]
 
 ### CellProfiler releases
+- [Current release download](https://cellprofiler.org/releases)
+- [All releases](https://github.com/CellProfiler/CellProfiler/releases)
 - [[Release steps|CellProfiler-release-steps]]
 
 ### Installation 
