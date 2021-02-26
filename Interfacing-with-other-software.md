@@ -2,7 +2,7 @@ This page contains instructions on how to interface other software with CellProf
 
 ImageJ
 =====
-See our [[ImageJ|ImageJ-2.0-scripting]] page.
+See our [[RunImageJMacro|RunImageJMacro]] page or the CellProfiler 2 [[ImageJ|ImageJ-2.0-scripting]] page.
 
 OMERO
 =====
