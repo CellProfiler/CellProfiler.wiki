@@ -46,6 +46,3 @@
 
 ### Modules Conversations
 - [[How to use Pixel Classification in CellProfiler]]
-
-### Roadmap
-- [[(Re)Architecture]]
