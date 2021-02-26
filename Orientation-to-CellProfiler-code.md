@@ -4,9 +4,6 @@ Guidelines for contributing can be found in the [Contributing document](https://
   * [Writing a CellProfiler module](#writing)
   * [Module Templates](#template)
   * [Module Structure and Data Storage](#structure)
-  * [Error Handling](#error)
-  * [Displaying Results](#display)
-  * [Debugging Hints](#debug)
   * [General Python Style Guide](#general_py)
   * [Module Help](#module)
   * [Buttons](#button)
@@ -41,21 +38,6 @@ to rename them and use them as a skeleton for your own code.
 This section will familiarize you with the class
 details of key data structures in CellProfiler:
 [[Module-structure-and-data-storage-retrieval]].
-
-### <a name="error">Error Handling</a>
---------------
-
-Coming "soon".
-
-### <a name="display">Displaying Results</a>
-------------------
-
-Coming "soon".
-
-### <a name="debug">Debugging Hints</a>
----------------
-
-Coming "soon".
 
 ### <a name="distributing">Distributing your module</a>
 ------------------------
