@@ -14,7 +14,7 @@ CellProfiler's modules store their configuration in the form of *settings*, whic
   * [Pipeline utility functions](#util)
   * [Pipeline modification functions](#mod)
   * [Running a pipeline](#run)
-2. [cpmodule](#cpmodule)
+2. [Module](#cpmodule)
   * [Module settings](#modset)
      * [upgrade\_settings and variable revision number](#citi)
   * [Modules and measurements](#modmeas)
@@ -206,7 +206,7 @@ CellProfiler uses the [matplotlib](http://matplotlib.org/) library for display. 
 Informational displays have some advantages. The user interface is live during calculation because the "run" method is executed in a worker thread while the user interface runs in the main thread. Informational displays are slightly harder to code, but can be accomplished with a little planning. First, you have to implement the *is\_interactive* method as follows:
 
 ```python
-class MyModule(cellprofiler.modules.CPModule):
+class MyModule(cellprofiler_core.module.Module):
     ...
     def is_interactive(self):
         return False
@@ -224,7 +224,7 @@ def run(self, workspace):
         workspace.display_data.statistics.append((measurement_name, value))
 ```
 
-You implement the display separately. CellProfiler makes it easy to create a montage of images, tables and other displays in a window that's reserved for your module (see the documentation for [CPFigure]( https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/gui/cpfigure.py) for a full list). CellProfiler lays out your display in a grid where each grid cell is a subplot. You choose which grid cell displays which plot using x and y coordinates. Here's an example with an image and a table laid out side-by-side:
+You implement the display separately. CellProfiler makes it easy to create a montage of images, tables and other displays in a window that's reserved for your module (see the documentation for [Figure](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/gui/figure/_figure.py) for a full list). CellProfiler lays out your display in a grid where each grid cell is a subplot. You choose which grid cell displays which plot using x and y coordinates. Here's an example with an image and a table laid out side-by-side:
 
 ```python
 def display(self, workspace):
@@ -242,9 +242,9 @@ You can see a full list of settings in [settings.py](https://github.com/CellProf
 Settings are initialized inside your module's create\_settings method. Here's a simple example:
 
 ```python
-import cellprofiler.settings as cps
+import cellprofiler_core.setting as cps
 ...
-class MyModule(CPModule):
+class MyModule(Module):
     def create_settings(self):
         self.my_parameter = cps.Text(
             "Enter a value:", "Default",
@@ -348,10 +348,10 @@ Modules get their data from images, objects and/or measurements. CellProfiler ha
 
 ```python
 import numpy as np
-import cellprofiler.cpimage as cpi
-import cellprofiler.settings as cps
+import cellprofiler_core.image as cpi
+import cellprofiler_core.setting as cps
 
-class ZeroImage(CPModule):
+class ZeroImage(Module):
     ...
     def create_settings(self):
         self.image_name = cps.ImageNameProvider("Image name:", "Zeros")
@@ -363,8 +363,8 @@ class ZeroImage(CPModule):
 -   *Subscriber settings:* These look for matching provider settings in prior modules. The most widely used subscribers are the *ImageNameSubscriber* and *ObjectNameSubscriber* which subscribe to names of images and objects created by a prior module. Here's an example of how to retrieve an image inside your module:
 
 ```python
-import cellprofiler.settings as cps
-class FindImageMaximum(CPModule):
+import cellprofiler_core.setting as cps
+class FindImageMaximum(Module):
     ...
     def create_settings(self):
         self.image_name = cps.ImageNameSubscriber("Image name:")
@@ -382,10 +382,10 @@ class FindImageMaximum(CPModule):
 Measurements are made on images and objects. You have to supply an object name or the keyword, "Image", to the Measurement setting to tell it where to look for measurements. This is done using the *object\_fn* argument to Measurements. Here's a comprehensive example:
 
 ```python
-import cellprofiler.settings as cps
-import cellprofiler.measurements as cpmeas
+import cellprofiler_core.setting as cps
+import cellprofiler_core.measurement as cpmeas
 ...
-class UseMeasurement(CPModule):
+class UseMeasurement(cellprofiler_core.Module):
     ...
     def create_settings(self):
         self.wants_image_measurement = cps.Binary("Use an image measurement?", True)
@@ -482,7 +482,7 @@ Here's a typical example of how an image might be used to generate a derived ima
 
 ```python
 import numpy as np
-import cellprofiler.cpimage as cpi
+import cellprofiler_core.image as cpi
 pixel_data = img.pixel_data                           # The image intensity data (assumed to be 2d)
 mask = img.mask                                       # The image's ROI, if any
 std_img = np.zeros(pixel_data.shape)                  # Set don't-care pixels to 0
