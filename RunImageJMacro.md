@@ -31,7 +31,7 @@ Note that the user can select as many CellProfiler images as necessary. For each
 Finally, the user should enter the name of any image files written by the macro. In the example above, the user would enter `inverseddummy.tiff` as "_What is the image filename CellProfiler call the loaded image?_". In addition, a variable name corresponding to the resulting CellProfiler image should be entered in "_What should CellProfiler call the loaded image?_". The resulting image will be available to be used by the subsequent CellProfiler modules in the pipeline. 
 
 ### Macro parameters
-All other macro parameter names and corresponding values can be entered in RunImageJMacro by clicking on the `Add another variable` button next to "_Does your macro expect macro variables?_". The user will then be prompted to enter the parameter name that a macro expects and its corresponding value. Note that currently only variables of type `string` are supported by the module. 
+All other macro parameter names and corresponding values can be entered in RunImageJMacro by clicking on the `Add another variable` button next to "_Does your macro expect macro variables?_". The user will then be prompted to enter the parameter name that a macro expects and its corresponding value. Note that the module will send variables in `string` format, but the declaration in the macro itself can parse them into other types, e.g. `#@Integer myintvariable` in the macro will consider the parameter as a whole number. Take care with this, since ImageJ may ignore delivered parameters if the incoming value could not be interpreted as the stated type.
 
  
 
