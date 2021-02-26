@@ -1,3 +1,6 @@
+
+This page is now **deprecated**, future release notes can be found on the [releases page](https://github.com/CellProfiler/CellProfiler/releases) and the [blog](https://carpenterlab.broadinstitute.org/browse/blogs?f%5B0%5D=sm_og_vocabulary%3Ataxonomy_term%3A58).
+
 Overview
 --------
 
