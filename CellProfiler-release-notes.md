@@ -1,3 +1,6 @@
+This page is now **deprecated**, future release notes can be found on the [releases page](https://github.com/CellProfiler/CellProfiler/releases).
+
+
 # Overview
 
 -   Current release: http://cellprofiler.org/releases
