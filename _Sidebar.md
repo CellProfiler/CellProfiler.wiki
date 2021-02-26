@@ -4,9 +4,7 @@
 
 [[Roadmap|CellProfiler-roadmap]]
 
-### CellProfiler release notes
-- [[Short notes|CellProfiler-release-notes]]
-- [[Detailed notes|CellProfiler-release-notes:-detailed]]
+### CellProfiler releases
 - [[Release steps|CellProfiler-release-steps]]
 
 ### Installation 
@@ -41,6 +39,8 @@
 - [[Troubleshooting|Installation-Troubleshooting]]
 - [[Troubleshooting Java|Windows-Installation-Troubleshooting]]
 - [[ImageJ-2.0 scripting|ImageJ-2.0-scripting]]
+- [[Old release notes|CellProfiler-release-notes]]
+- [[Old detailed release notes|CellProfiler-release-notes:-detailed]]
 
 ### Modules Conversations
 - [[How to use Pixel Classification in CellProfiler]]
