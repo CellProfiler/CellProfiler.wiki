@@ -1,6 +1,6 @@
 # How to file new issues
 
-Although we welcome anyone to file issues using the [issue tracker](https://github.com/CellProfiler/CellProfiler/issues) on Github, most users will be more comfortable using the [CellProfiler forum](http://forum.cellprofiler.org) to ask for help and report 
+Although we welcome anyone to file issues using the [issue tracker](https://github.com/CellProfiler/CellProfiler/issues) on Github, most users will be more comfortable using the [CellProfiler forum](https://forum.image.sc/tag/cellprofiler) to ask for help and report 
 issues. We monitor the forum and may be able to help you find a workaround 
 for the problem. We might file a bug report on your behalf and include all necessary technical 
 information.
