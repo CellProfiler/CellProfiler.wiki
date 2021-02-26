@@ -17,19 +17,15 @@ The source code for the CellProfiler project is hosted in Git repositories admin
 Deprecated versions:
 
 -   CellProfiler 1.0 (MATLAB, no longer under development): <https://github.com/CellProfiler/CellProfiler1.0>
--   CellProfiler Analyst 1.0 (Java 1.6, no longer under development); formerly located at https://svn.broadinstitute.org/CellProfiler/trunk/oldCPA/
-
-### <a name="nightly">Nightly Builds</a>
-
-We perform regular builds of our source code for both CellProfiler and CellProfiler Analyst. They are not as heavily vetted as our releases, but are available [here](http://cellprofiler.org/releases/).
+-   CellProfiler Analyst 1.0 (Java 1.6, no longer under development); available at https://cellprofileranalyst.org/previously-released-versions-cellprofiler-analyst
 
 ### <a name="mail">Mailing Lists/Discussion/Bugs/Feature Requests</a>
 
-Please post and questions or comments to the [CellProfiler forum](http://forum.cellprofiler.org/) or to [Github](https://github.com/CellProfiler/CellProfiler/issues); you can sign up for email notifications within.
+Please post and questions or comments to the [CellProfiler forum](https://forum.image.sc/tag/cellprofiler) or to [Github](https://github.com/CellProfiler/CellProfiler/issues); you can sign up for email notifications within.
 
-Most users should use the [CellProfiler forum](http://forum.cellprofiler.org) to ask for help and report issues. We monitor the forum and may be able to help you find a workaround for the problem. If you have discovered a new bug, we will take care of filing a bug report on your behalf and include all necessary technical information.
+Most users should use the [CellProfiler forum](https://forum.image.sc/tag/cellprofiler) to ask for help and report issues. We monitor the forum and may be able to help you find a workaround for the problem. If you have discovered a new bug, we will take care of filing a bug report on your behalf and include all necessary technical information.
 
-The [issue tracker](https://github.com/CellProfiler/CellProfiler/issues) on Github is primarily for developer of CellProfiler and related software. For non-developers, please post questions with attachments on our [Forum](http://forum.cellprofiler.org/). Please attach sufficient information to reproduce the bug. For many bugs, it is appropriate to attach a CellProfiler pipeline and an image. Please see the [Posting Tips](http://forum.cellprofiler.org/t/before-posting-tips/2805) on our Forum for more information. 
+The [issue tracker](https://github.com/CellProfiler/CellProfiler/issues) on Github is primarily for developer of CellProfiler and related software. For non-developers, please post questions with attachments on our [Forum](https://forum.image.sc/tag/cellprofiler). Please attach sufficient information to reproduce the bug. For many bugs, it is appropriate to attach a CellProfiler pipeline and an image. Please see the [Posting Tips](https://forum.image.sc/t/before-posting-tips/12759) on our Forum for more information. 
 
 ### <a name="LIMS">In a LIMS/cluster environment</a>
 
