@@ -18,7 +18,7 @@ import cellprofiler_core.workspace
 cellprofiler_core.preferences.set_headless()
 ```
 
-#### Setup environment
+#### Start the Java VM
 ```Python
 import cellprofiler_core.utilities.java
 cellprofiler_core.utilities.java.start_java()
