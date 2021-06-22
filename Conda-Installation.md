@@ -2,28 +2,35 @@
 
 In general, we advise users to install CellProfiler using `pip` instead of `conda`. Installation is Conda is largely untested across different environments.
 
-We have been told by users that the following yaml file works to install CellProfiler 4.0+ on recent Linux distributions of Python 3.8 as of November 2020.  
+We have been told by users that the following yaml file works to install CellProfiler 4.1.3 as of June 2021.  
 
 ```
 name: cp4
 
 channels:
-  - conda-forge
-  - anaconda
-  - bioconda
-  - defaults
+- conda-forge
+- anaconda
+- bioconda
+- defaults
 
 dependencies:
-  - python=3.8
-  - numpy
-  - matplotlib
-  - pandas
-  - mysqlclient
-  - openjdk
-  - gtk2
-  - wxpython
-  - pip:
-    - cellprofiler
+- python=3.8
+- pip
+- numpy
+- matplotlib
+- pandas
+- mysqlclient
+- openjdk
+- scikit-learn
+- mahotas
+- gtk2
+- Jinja2=3.0.1
+- inflect=5.3.0
+- wxpython=4.1.0
+- mysqlclient=1.4.4
+- sentry-sdk=0.18.0
+- pip:
+    - cellprofiler==4.1.3
 ```
 
 # CellProfiler 3
