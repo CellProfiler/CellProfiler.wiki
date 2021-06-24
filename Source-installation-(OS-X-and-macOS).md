@@ -7,10 +7,32 @@ Install [Homebrew](http://brew.sh):
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 #
-Install [OpenJDK](https://openjdk.java.net/) with 
-```sh 
-$ brew cask install java
+Install [OpenJDK](https://openjdk.java.net/) 
+
+Find out what version of java is currently being shipped by homebrew
+```sh
+$ brew update
+$ brew info java
 ```
+
+You can get the latest version if [prokaryote](https://github.com/CellProfiler/prokaryote) supports it with 
+```sh 
+$ brew install java
+```
+Otherwise, Java11 is the most up-to-date Java LTS (LongTermSupport) release and can be installed with 
+```sh
+$ brew install java11
+```
+
+(For installing other versions of Java with homebrew see [AdoptOpenJDK](https://github.com/AdoptOpenJDK/homebrew-openjdk) )
+
+If homebrew tells you to softlink and/or add Java to your path at the end of installation, be sure to do so.  Otherwise, any versions you install will not be visible in the next step.
+
+Get the exact name of your available Java versions
+```sh
+$ ls /Library/Java/JavaVirtualMachines/
+```
+
 Set your `JAVA_HOME` environment variable by adding it to your `.zshrc` or `.bashrc` (depending on the Shell used). 
 - For example, if your Java installation is located at `/Library/Java/JavaVirtualMachines/openjdk-14.0.2.jdk/Contents/Home` then add the following to your `.zshrc`: `export JAVA_HOME="/Library/Java/JavaVirtualMachines/openjdk-14.0.2.jdk/Contents/Home"`  
 - Don't forget to source your .zshrc file
