@@ -3,6 +3,8 @@
 
 # CellProfiler Won't Open
 
+First off, make sure you have the Visual C++ Redistributable installed, available [here](https://aka.ms/vs/16/release/VC_redist.x64.exe). CellProfiler 4 cannot start without this.
+
 After you've installed CellProfiler you may find that it doesn't start. When running the program you should see a black console window, which flashes a message _very_ quickly before closing, then nothing else happens. The message which appears is hard to catch, but should be as follows:
 
 ![Java console error](https://i.imgur.com/bhgAjoi.png)
