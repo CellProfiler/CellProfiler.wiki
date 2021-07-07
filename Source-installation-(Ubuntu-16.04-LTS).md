@@ -27,7 +27,9 @@ export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 export PATH=$PATH:/home/ubuntu/.local/bin
 
 sudo apt remove -y python3-pip
-sudo python3.8 -m easy_install pip
+wget https://bootstrap.pypa.io/get-pip.py
+sudo python3.8 get-pip.py
+rm get-pip.py
 python3.8 -m pip install numpy
 wget https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-16.04/wxPython-4.1.0-cp38-cp38-linux_x86_64.whl
 python3.8 -m pip install wxPython-4.1.0-cp38-cp38-linux_x86_64.whl
