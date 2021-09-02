@@ -47,6 +47,12 @@ Install [Python 3](https://www.python.org/)
 ```sh
 $ brew install python
 ```
+
+If CellProfiler will run in a Conda environment, the [`python.app`](https://anaconda.org/anaconda/python.app) package is required. To install it:
+```sh
+$ conda install -n YOUR_ENV python.app
+```
+
 # 
 Install [MySQL](https://www.mysql.com/):
 ```sh
