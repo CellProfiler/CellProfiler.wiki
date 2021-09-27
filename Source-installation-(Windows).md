@@ -20,7 +20,7 @@ Downloading CellProfiler's libraries and dependencies
     -   If using Windows do NOT use Python XY, as it only installs as 32 bit.
     -   When installing, it's a good idea to enable the "**Add python to path**" option
 -   Download the [Microsoft Visual C++ 2008 Redistributable Package](https://www.microsoft.com/en-us/download/details.aspx?id=15336) and its [64-bit SP1](https://www.microsoft.com/en-us/download/details.aspx?id=26368) 
--   Install the [C++ Build Tools](https://download.microsoft.com/download/5/f/7/5f7acaeb-8363-451f-9425-68a90f98b238/visualcppbuildtools_full.exe)
+-   Install the [C++ Build Tools](https://www.microsoft.com/en-in/download/confirmation.aspx?id=48159)
 -   Install the Java Development kit - [Java11](https://www.oracle.com/java/technologies/javase-jdk11-downloads.html) is the current long-term-supported release that should be supported some time, otherwise you can grab the latest [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html) if its version is not later than what [prokaryote](https://github.com/CellProfiler/prokaryote) supports - to match an to an older version of java check out the [JDK archive](https://jdk.java.net/archive/)
 -   Access the [Windows Environment Variables](https://docs.oracle.com/en/database/oracle/r-enterprise/1.5.1/oread/creating-and-modifying-environment-variables-on-windows.html#GUID-DD6F9982-60D5-48F6-8270-A27EC53807D0) and make sure that both JAVA_HOME and JDK_HOME are set to the location of your JDK installation (one or both may be set during the installation process, depending on the exact installer you used and your configuration during install).
 
