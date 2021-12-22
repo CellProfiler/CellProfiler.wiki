@@ -81,7 +81,7 @@ $ cellprofiler
 
 If CellProfiler will run in a Conda environment, or if you receive a message stating that the "program needs access to the screen", then run CellProfiler by typing:
 ```sh
-$ python.app -m cellprofiler
+$ pythonw -m cellprofiler
 ```
 
 If you run into errors, especially any with `cellprofiler_core` in the stack trace, you may want to also clone and install CellProfiler-core from source; if you do this, you will typically need to also pull core whenever pulling your CellProfiler master.
