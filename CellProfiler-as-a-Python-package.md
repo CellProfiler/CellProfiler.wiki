@@ -40,6 +40,8 @@ import cellprofiler_core.pipeline
 import cellprofiler_core.preferences
 import cellprofiler_core.utilities.java
 import pathlib
+
+cellprofiler_core.preferences.set_headless()
 ```
 
 #### Start the Java VM
