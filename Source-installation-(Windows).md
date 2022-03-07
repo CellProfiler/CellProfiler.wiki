@@ -30,7 +30,14 @@ Downloading CellProfiler's libraries and dependencies
     -   Type `pip install numpy`
     -   Type `pip install -e .`
 
-If you encounter any errors, please get in touch!
+If you run into errors, especially any with `cellprofiler_core` in the stack trace, you may want to also clone and install CellProfiler-core from source; if you do this, you will typically need to also pull core whenever pulling your CellProfiler master.
+
+```sh
+$ git clone https://github.com/CellProfiler/core.git
+$ cd core 
+$ pip3 install -e . 
+```
+If you encounter any other errors, please get in touch!
 
 Starting CellProfiler
 ---------------------
