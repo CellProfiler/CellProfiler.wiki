@@ -11,7 +11,7 @@
 3. Install python 3.8
     ```
     brew install python@3.8
-    echo 'export PATH="/opt/homebrew/opt/python@3.8/bin:$PATH"' >> ~/.zshrc
+    echo export PATH="/opt/homebrew/opt/python@3.8/bin:$PATH" >> ~/.zshrc
     ```
     
 4. Install Java
@@ -26,7 +26,7 @@
 
 6. Set version in zshrc
     ```
-    echo "export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)" >> ~/.zshrc
+    echo export JAVA_HOME=$(/usr/libexec/java_home -v 1.8) >> ~/.zshrc
     source ~/.zshrc
     ```
 
