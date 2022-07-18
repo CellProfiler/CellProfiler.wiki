@@ -56,7 +56,9 @@
       - Ignore the `.whl` files
     3. Then, extract wxPython and navigate into the wxPython folder. Install with:
         - wxPython install can take a while
+        - attrdict and sip are required to build wxPython
     ```
+    pip3 install attrdict sip==5.5.0
     pip3 install .
     ```
 
