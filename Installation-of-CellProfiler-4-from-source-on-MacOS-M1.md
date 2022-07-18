@@ -6,7 +6,7 @@ Below are two sets of installation instructions for installation of CellProfiler
 2. [Install CellProfiler inside a conda environment](installation:conda-guide). 
    - For less conflict problems, it is recommended to follow the conda installation.
 
-#Brew Python installation
+# Brew Python installation
 
 1. Install brew
     ```
