@@ -120,7 +120,9 @@ Below are two sets of installation instructions for installation of CellProfiler
 7. Install CellProfiler dependencies
    1. We install CellProfiler dependencies separately like this so we can use an updated wxPython
    2. These are the dependencies found within CellProfiler `setup.py`
-    <code>pip install "boto3>=1.12.28" "cellprofiler-core==4.2.4" "centrosome==1.2.1" "docutils==0.15.2" "h5py~=3.6.0" "imageio>=2.5" "inflect>=2.1" "Jinja2>=2.11.2" "joblib>=0.13" "mahotas>=1.4" "matplotlib==3.1.3" "mysqlclient==1.4.6" "numpy>=1.20.1" "Pillow>=7.1.0" "prokaryote==2.4.4" "python-bioformats==4.0.6" "python-javabridge==4.0.3" "pyzmq~=22.3" "sentry-sdk==0.18.0" "requests>=2.22" "scikit-image>=0.17.2" "scikit-learn>=0.20" "scipy>=1.4.1" "six" "tifffile<2022.4.22"</code>
+    >```
+    pip install "boto3>=1.12.28" "cellprofiler-core==4.2.4" "centrosome==1.2.1" "docutils==0.15.2" "h5py~=3.6.0" "imageio>=2.5" "inflect>=2.1" "Jinja2>=2.11.2" "joblib>=0.13" "mahotas>=1.4" "matplotlib==3.1.3" "mysqlclient==1.4.6" "numpy>=1.20.1" "Pillow>=7.1.0" "prokaryote==2.4.4" "python-bioformats==4.0.6" "python-javabridge==4.0.3" "pyzmq~=22.3" "sentry-sdk==0.18.0" "requests>=2.22" "scikit-image>=0.17.2" "scikit-learn>=0.20" "scipy>=1.4.1" "six" "tifffile<2022.4.22"
+    ```
 
 8. Install wxPython 
     ```
