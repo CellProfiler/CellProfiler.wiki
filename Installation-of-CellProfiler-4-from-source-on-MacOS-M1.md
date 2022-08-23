@@ -83,7 +83,7 @@ Below are two sets of installation instructions for installation of CellProfiler
 
 # Conda installation
 
-1. Install conda if you don't already have it already. You can install conda through (Anaconda)[https://www.anaconda.com/] or minimally with (miniconda)[https://docs.conda.io/en/main/miniconda.html]
+1. Install conda if you don't already have it already. You can install conda through [Anaconda](https://www.anaconda.com/) or minimally with [miniconda](https://docs.conda.io/en/main/miniconda.html)
 
 2. Install java and set up
     ```
