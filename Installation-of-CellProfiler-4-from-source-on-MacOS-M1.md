@@ -38,7 +38,7 @@ Below are two sets of installation instructions for installation of CellProfiler
     source ~/.zshrc
     ```
 
-7. Brew install the packages req
+7. Brew install the packages requirements
     ```
     brew install freetype mysql
     ```
@@ -59,42 +59,28 @@ Below are two sets of installation instructions for installation of CellProfiler
     ```
 
 11. Install wxPython
-    1.  Installation of wxPython can take a while (~20 mins)
     ```
     pip3 install wxpython==4.2
     ``` 
 
-12. Install CellProfiler and CellProfiler-core from source
+12. Install CellProfiler but do not install its dependencies
+    1.  We do this so we can use an updated wxPython
     ```
-    git clone https://github.com/CellProfiler/core
-    cd core
-    pip3 install .
-    ```
-    ```
-    git clone https://github.com/CellProfiler/CellProfiler
-    cd CellProfiler
+    pip3 install --no-dependencies cellprofiler 
     ```
 
-13. Edit CellProfiler setup.py and comment out the wxPython requirement since we're using a different build
+13. Install CellProfiler dependencies, excluding wxPython
+   1. We install CellProfiler dependencies separately like this so we can use an updated wxPython
+   2. These are the dependencies found within CellProfiler `setup.py`
     ```
-    install_requires=[
-    # "cellprofiler-core==4.2.1"
-    ...
-    "scipy>=1.4.1",
-    "six",
-    # "wxPython==4.1.0",
-    ...
+    pip install "boto3>=1.12.28" "cellprofiler-core==4.2.4" "centrosome==1.2.1" "docutils==0.15.2" "h5py~=3.6.0" "imageio>=2.5" "inflect>=2.1" "Jinja2>=2.11.2" "joblib>=0.13" "mahotas>=1.4" "matplotlib==3.1.3" "mysqlclient==1.4.6" "numpy>=1.20.1" "Pillow>=7.1.0" "prokaryote==2.4.4" "python-bioformats==4.0.6" "python-javabridge==4.0.3" "pyzmq~=22.3" "sentry-sdk==0.18.0" "requests>=2.22" "scikit-image>=0.17.2" "scikit-learn>=0.20" "scipy>=1.4.1" "six" "tifffile<2022.4.22"
     ```
 
-14. From inside the CellProfiler directory, install with
-    ```
-    pip3 install -e .
-    ```
-
-15. In the CellProfiler directory, start CellProfiler with: 
+14. In the CellProfiler directory, start CellProfiler with: 
     ```
     python3 -m cellprofiler
     ```
+    1. If the above does not work, you may have to `pip install pythonw` and then run `pythonw -m cellprofiler`.
 
 # Conda installation
 
@@ -120,47 +106,30 @@ Below are two sets of installation instructions for installation of CellProfiler
     conda activate cellprofiler
     ```
 
-4. Install wxPython 
-   1. Installation of wxPython can take a while (~20 mins)
+4.  Install dependencies
+    1.  python.app is required for pythonw
+    ```
+    conda install h5py mysqlclient python.app  
+    ```
+
+5. Install CellProfiler without dependencies
+   ```
+    pip install --no-deps cellprofiler
+   ```
+
+7. Install CellProfiler dependencies
+   1. We install CellProfiler dependencies separately like this so we can use an updated wxPython
+   2. These are the dependencies found within CellProfiler `setup.py`
+    ```
+    pip install "boto3>=1.12.28" "cellprofiler-core==4.2.4" "centrosome==1.2.1" "docutils==0.15.2" "h5py~=3.6.0" "imageio>=2.5" "inflect>=2.1" "Jinja2>=2.11.2" "joblib>=0.13" "mahotas>=1.4" "matplotlib==3.1.3" "mysqlclient==1.4.6" "numpy>=1.20.1" "Pillow>=7.1.0" "prokaryote==2.4.4" "python-bioformats==4.0.6" "python-javabridge==4.0.3" "pyzmq~=22.3" "sentry-sdk==0.18.0" "requests>=2.22" "scikit-image>=0.17.2" "scikit-learn>=0.20" "scipy>=1.4.1" "six" "tifffile<2022.4.22"
+    ```
+
+8. Install wxPython 
     ```
     pip install wxpython==4.2
     ```
 
-5. Clone and install CellProfiler-core
-   ```
-   git clone https://github.com/CellProfiler/core
-   pip install -e ./core
-   ```
-
-6. Clone CellProfiler
-    ```
-    git clone https://github.com/CellProfiler/CellProfiler
-    ```
-
-7. Modify the **setup.py** in the cloned CellProfiler repo.
-   - Comment out cellprofiler-core and wxpython from the **install_requires** section, since we are installing our own versions from source:
-    ```
-    ...
-    "boto3>=1.12.28",
-    # "cellprofiler-core==4.2.1",
-    "centrosome==1.2.0",
-    ...
-    "six",
-    # "wxPython==4.1.0",
-    ```
-
-8. Install CellProfiler
-    ```
-    pip install -e ./CellProfiler
-    ```
-
-9.  Install additional dependencies
-    ```
-    # python.app for pythonw
-    conda install java h5py mysqlclient python.app  
-    ```
-
-10. Open CellProfiler
+9.  Open CellProfiler
     - Execute this command from within the cloned CellProfiler repo (get there with `cd CellProfiler`)
     ```
     pythonw -m cellprofiler
