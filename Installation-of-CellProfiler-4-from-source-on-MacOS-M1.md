@@ -83,9 +83,7 @@ Below are two sets of installation instructions for installation of CellProfiler
 
 # Conda installation
 
-1. Install conda if you don't already have it already. You can install conda through [Anaconda](https://www.anaconda.com/) or minimally with [miniconda](https://docs.conda.io/en/main/miniconda.html)
-
-2. Install java and set up
+1. Install java and set up
     ```
     brew install java
 
@@ -96,6 +94,8 @@ Below are two sets of installation instructions for installation of CellProfiler
     echo export JAVA_HOME=$(/usr/libexec/java_home -v 1.8) >> ~/.zshrc
     source ~/.zshrc
     ```
+
+2. Install conda using [Anaconda](https://www.anaconda.com/) or minimally with [miniconda](https://docs.conda.io/en/main/miniconda.html)
 
 3. Create a Python 3.8 environment with conda
     ```
