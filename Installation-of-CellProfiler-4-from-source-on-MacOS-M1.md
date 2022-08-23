@@ -83,7 +83,9 @@ Below are two sets of installation instructions for installation of CellProfiler
 
 # Conda installation
 
-1. Install java and set up
+1. Install conda if you don't already have it already. You can install conda through (Anaconda)[https://www.anaconda.com/] or minimally with (miniconda)[https://docs.conda.io/en/main/miniconda.html]
+
+2. Install java and set up
     ```
     brew install java
 
@@ -95,23 +97,23 @@ Below are two sets of installation instructions for installation of CellProfiler
     source ~/.zshrc
     ```
 
-2. Create a Python3.8 environment with conda
+3. Create a Python 3.8 environment with conda
     ```
     conda create --name cellprofiler python=3.8
     ```
 
-3. Activate the conda environment
+4. Activate the conda environment
     ```
     conda activate cellprofiler
     ```
 
-4.  Install dependencies
+5.  Install dependencies
     1.  python.app is required for pythonw
     ```
     conda install h5py mysqlclient python.app  
     ```
 
-5. Install CellProfiler without dependencies
+6. Install CellProfiler without dependencies
    ```
     pip install --no-deps cellprofiler
    ```
@@ -126,7 +128,7 @@ Below are two sets of installation instructions for installation of CellProfiler
     ```
     pip install wxpython==4.2
     ```
-    1. The following error is expected at this stage and is OK:
+    1. The following error is expected at this stage and is OK since we've installed our own version of wxPython
     ``` 
     ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
     cellprofiler 4.2.4 requires wxPython==4.1.0, which is not installed.
