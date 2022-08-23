@@ -126,6 +126,11 @@ Below are two sets of installation instructions for installation of CellProfiler
     ```
     pip install wxpython==4.2
     ```
+    1. The following error is expected at this stage and is OK:
+    ``` 
+    ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+    cellprofiler 4.2.4 requires wxPython==4.1.0, which is not installed.
+    ```
 
 9.  Open CellProfiler
     - Execute this command from within the cloned CellProfiler repo (get there with `cd CellProfiler`)
