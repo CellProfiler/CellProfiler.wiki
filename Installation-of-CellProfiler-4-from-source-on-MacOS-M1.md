@@ -58,17 +58,11 @@ Below are two sets of installation instructions for installation of CellProfiler
     export HDF5_DIR=/opt/homebrew/Cellar/hdf5/1.12.1_1/
     ```
 
-11. Install wxPython dev build (4.1.2)
-    1. Download dev build of wxPython here: https://wxpython.org/Phoenix/snapshot-builds/
-    2. Download the latest build with the filename format: wxPython-4.1.2a1.devXXXX+XXXXXXXX.tar.gz
-      - Ignore the `.whl` files
-    3. Then, extract wxPython and navigate into the wxPython folder. Install with:
-        - wxPython install can take a while
-       - attrdict and sip are required to build wxPython
+11. Install wxPython
+    1.  Installation of wxPython can take a while (~20 mins)
     ```
-    pip3 install attrdict sip==5.5.0
-    pip3 install .
-    ```
+    pip3 install wxpython==4.2
+    ``` 
 
 12. Install CellProfiler and CellProfiler-core from source
     ```
@@ -126,17 +120,10 @@ Below are two sets of installation instructions for installation of CellProfiler
     conda activate cellprofiler
     ```
 
-4. Install wxPython dev build (4.1.2)
-    1. Download dev build of wxPython here: https://wxpython.org/Phoenix/snapshot-builds/
-       1. wxPython 4.1.2 is not currently available through pip
-    2. Download the latest build with the filename format: wxPython-4.1.2a1.devXXXX+XXXXXXXX.tar.gz
-      - Ignore the `.whl` files
-    3. Then, extract wxPython and navigate into the wxPython folder. Install with:
-      - wxPython install can take a while
-      - attrdict and sip are required to build wxPython
+4. Install wxPython 
+   1. Installation of wxPython can take a while (~20 mins)
     ```
-    pip3 install attrdict sip==5.5.0
-    pip3 install .
+    pip install wxpython==4.2
     ```
 
 5. Clone and install CellProfiler-core
