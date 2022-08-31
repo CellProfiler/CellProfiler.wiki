@@ -2,7 +2,7 @@
 
 In general, we advise users to install CellProfiler using `pip` instead of `conda`. Installation is Conda is largely untested across different environments.
 
-We have been told by users that the following yaml file works to install CellProfiler 4.1.3 as of June 2021.  
+We have been told by users that the following yaml file works to install CellProfiler 4.2.4 as of August 2022.  
 
 ```
 name: cp4
@@ -30,7 +30,7 @@ dependencies:
 - mysqlclient=1.4.4
 - sentry-sdk=0.18.0
 - pip:
-    - cellprofiler==4.1.3
+    - cellprofiler==4.2.4
 ```
 
 # CellProfiler 3
