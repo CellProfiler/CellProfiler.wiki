@@ -1,3 +1,9 @@
+### Update 14th September 2022
+
+We are currently working on CellProfiler Library, a way in which CellProfiler modules, image and object processing functions can be used directly without requiring a JAVA VM or loading a pipeline. Currently, the modules added so far can be found in `CellProfiler/cellprofiler/library/`, which we are gradually adding to over time.
+
+## Current method for running CellProfiler as a Python package
+
 In addition to running CellProfiler’s graphical-or-command-line interface, CellProfiler is usable from any Python environment (e.g. a Python interpreter, Jupyter Notebook, or a Python package).
 
 A public (and stable) interface is forthcoming — [feedback](https://github.com/CellProfiler/CellProfiler/issues) is encouraged.
