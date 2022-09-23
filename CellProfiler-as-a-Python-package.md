@@ -1,5 +1,3 @@
-## Current method for running CellProfiler as a Python package
-
 Currently, running CellProfiler as a Python package is not recommended. Reasons for this include:
 
 - If you intend to run an existing pipeline, you should just use the existing headless run tools, which can be found here: https://github.com/CellProfiler/CellProfiler/wiki/Getting-started-using-CellProfiler-from-the-command-line
@@ -9,8 +7,9 @@ Currently, running CellProfiler as a Python package is not recommended. Reasons 
 
 ### Update 14th September 2022
 
-We are currently working on CellProfiler Library, a way in which CellProfiler modules, image and object processing functions can be used directly without requiring a JAVA VM or loading a pipeline. Currently, the modules added so far can be found in `CellProfiler/cellprofiler/library/`, which we are gradually adding to over time.
+That said, we are currently working on CellProfiler Library, a way in which CellProfiler modules, image and object processing functions can be used directly without requiring a JAVA VM or loading a pipeline, which will handle a lot of image analysis logic in a way that is familiar to CellProfiler users. Currently, the modules added so far can be found in `CellProfiler/cellprofiler/library/`, which we are gradually adding to over time.
 
+# Current method for running CellProfiler as a Python package
 ## Installation
 
 If you would still like to try using CellProfiler from a Python environment (e.g. a Python interpreter, Jupyter Notebook, or a Python package), please follow the instructions below.
