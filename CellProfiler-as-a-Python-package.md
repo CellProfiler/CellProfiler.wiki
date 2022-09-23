@@ -1,16 +1,21 @@
+## Current method for running CellProfiler as a Python package
+
+Currently, running CellProfiler as a Python package is not recommended. Reasons for this include:
+
+- If you intend to run an existing pipeline, you should just use the existing headless run tools, which can be found here: https://github.com/CellProfiler/CellProfiler/wiki/Getting-started-using-CellProfiler-from-the-command-line
+- The CellProfiler GUI allows for many interacting settings to be changed and then subsequently visualized. Editing a pipeline within a Python script removes this intuitive visualization ability and could lead to low quality image analysis.
+- If you are interested in accessing a particular module, it can instead be best to look at the underlying code that the module uses, which typically uses functions from scikit-image or centrosome. Extracting the functional code you are interested in will be much simpler than trying to run a pipeline within a Python environment.
+    - CellProfiler is typically just a wrapper around these functions, offering some additional logic.
+
 ### Update 14th September 2022
 
 We are currently working on CellProfiler Library, a way in which CellProfiler modules, image and object processing functions can be used directly without requiring a JAVA VM or loading a pipeline. Currently, the modules added so far can be found in `CellProfiler/cellprofiler/library/`, which we are gradually adding to over time.
 
-## Current method for running CellProfiler as a Python package
+## Installation
 
-In addition to running CellProfiler’s graphical-or-command-line interface, CellProfiler is usable from any Python environment (e.g. a Python interpreter, Jupyter Notebook, or a Python package).
-
-A public (and stable) interface is forthcoming — [feedback](https://github.com/CellProfiler/CellProfiler/issues) is encouraged.
+If you would still like to try using CellProfiler from a Python environment (e.g. a Python interpreter, Jupyter Notebook, or a Python package), please follow the instructions below.
 
 Note that several of the commands below require using code from the [CellProfiler/core](https://github.com/CellProfiler/core) repository
-
-## Installation
 
 ### Prerequisites
 
@@ -23,7 +28,7 @@ In order to install the CellProfiler, the following prerequisites have to be ful
 
 ### Installing
 
-Once all prerequisites are installed, the Cellprofiler Python integration can be installed with
+Once all prerequisites are installed, the CellProfiler Python integration can be installed with
 ```Python
 pip install CellProfiler
 ```
