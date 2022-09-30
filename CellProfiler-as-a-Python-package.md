@@ -7,7 +7,7 @@ Currently, running CellProfiler as a Python package is not recommended. Reasons 
 
 ### Update 14th September 2022
 
-That said, we are currently working on CellProfiler Library, a way in which CellProfiler modules, image and object processing functions can be used directly without requiring a JAVA VM or loading a pipeline, which will handle a lot of image analysis logic in a way that is familiar to CellProfiler users. Currently, the modules added so far can be found in `CellProfiler/cellprofiler/library/`, which we are gradually adding to over time.
+That said, we are currently working on CellProfiler Library, a way in which CellProfiler modules, image and object processing functions can be used directly without requiring a JAVA VM or loading a pipeline, which will handle a lot of image analysis logic in a way that is familiar to CellProfiler users. Currently, the modules added so far can be found in [`CellProfiler/cellprofiler/library/`](https://github.com/CellProfiler/CellProfiler/tree/master/cellprofiler/library), which we are gradually adding to over time.
 
 # Current method for running CellProfiler as a Python package
 ## Installation
