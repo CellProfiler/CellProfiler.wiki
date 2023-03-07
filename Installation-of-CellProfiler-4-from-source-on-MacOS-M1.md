@@ -136,7 +136,7 @@ These are instructions to install CellProfiler 4.2.5 and they may need to be mod
     - Checkout tag `v4.2.5` from within the cloned CellProfiler repo 
     ```
     cd CellProfiler
-    git ckeckout v4.2.5
+    git checkout v4.2.5
     ```
     - Execute this command 
     ```
