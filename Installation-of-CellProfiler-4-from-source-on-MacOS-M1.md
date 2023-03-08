@@ -124,7 +124,7 @@ These are instructions to install CellProfiler 4.2.5 and they may need to be mod
 
 7. Install dependencies from pip
     ```
-    pip install "boto3>=1.12.28" "cellprofiler-core==4.2.5" "centrosome==1.2.1" "docutils==0.15.2" "imageio>=2.5" "inflect>=2.1"  "Jinja2>=2.11.2" "joblib>=0.13" "mahotas>=1.4" "matplotlib==3.1.3" "mysqlclient==1.4.6" "Pillow>=7.1.0" "prokaryote==2.4.4"  "python-bioformats==4.0.7" "python-javabridge==4.0.3" "pyzmq~=22.3" "sentry-sdk==0.18.0" "requests>=2.22" "scikit-image>=0.18.3" "scikit-learn>=0.20" "scipy==1.9.0" "six" "tifffile<2022.4.22" "numpy==1.23"
+    pip install "boto3>=1.12.28" "cellprofiler-core==4.2.5" "centrosome==1.2.1" "docutils==0.15.2" "imageio>=2.5" "inflect>=2.1"  "Jinja2>=2.11.2" "joblib>=0.13" "mahotas>=1.4" "matplotlib==3.1.3" "Pillow>=7.1.0" "prokaryote==2.4.4"  "python-bioformats==4.0.7" "python-javabridge==4.0.3" "pyzmq~=22.3" "sentry-sdk==0.18.0" "requests>=2.22" "scikit-image>=0.19.3" "scikit-learn>=0.20" "scipy==1.9.0" "six" "tifffile<2022.4.22" "numpy==1.23"
     ```
     1. The following error is expected at this stage and is OK since we've installed our own version of wxPython
     ``` 
