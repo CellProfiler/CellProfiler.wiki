@@ -103,7 +103,7 @@ These are instructions to install CellProfiler 4.2.5 and they may need to be mod
 
 3. Create a Python 3.8 environment with conda
     ```
-    conda create --name cellprofiler python=3.8
+    conda create --name cellprofiler -y python=3.8
     ```
 
 4. Activate the conda environment
