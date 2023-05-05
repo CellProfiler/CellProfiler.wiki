@@ -81,7 +81,6 @@ Below are two sets of installation instructions for installation of CellProfiler
     ```
     python3 -m cellprofiler
     ```
-    1. If the above does not work, you may have to `pip install pythonw` and then run `pythonw -m cellprofiler`.
 
 # Conda installation
 
