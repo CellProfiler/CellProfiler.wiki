@@ -123,20 +123,15 @@ These are instructions to install CellProfiler 4.2.5 and they may need to be mod
 
 7. Install dependencies from pip
     ```
-    pip install "boto3>=1.12.28" "cellprofiler-core==4.2.5" "centrosome==1.2.1" "docutils==0.15.2" "imageio>=2.5" "inflect>=2.1"  "Jinja2>=2.11.2" "joblib>=0.13" "mahotas>=1.4" "matplotlib==3.1.3" "Pillow>=7.1.0" "prokaryote==2.4.4"  "python-bioformats==4.0.7" "python-javabridge==4.0.3" "pyzmq~=22.3" "sentry-sdk==0.18.0" "requests>=2.22" "scikit-image>=0.19.3" "scikit-learn>=0.20" "scipy==1.9.0" "six" "tifffile<2022.4.22" "numpy==1.23"
+    pip install "boto3>=1.12.28" "cellprofiler-core==4.2.5" "centrosome==1.2.1" "docutils==0.15.2" "imageio>=2.5" "inflect>=2.1"  "Jinja2>=2.11.2" "joblib>=0.13" "mahotas>=1.4" "matplotlib==3.1.3" "Pillow>=7.1.0" "prokaryote==2.4.4"  "python-bioformats==4.0.7" "python-javabridge==4.0.3" "pyzmq~=22.3" "sentry-sdk==0.18.0" "requests>=2.22" "scikit-image==0.18.3" "scikit-learn>=0.20" "scipy==1.9.0" "six" "tifffile<2022.4.22" "numpy==1.23"
     ```
     1. The following error is expected at this stage and is OK since we've installed our own version of wxPython
     ``` 
     ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
-    cellprofiler 4.2.4 requires wxPython==4.1.0, which is not installed.
+    cellprofiler 4.2.5 requires wxPython==4.1.0, which is not installed.
     ```
 
 8.  Run CellProfiler
-    - Checkout tag `v4.2.5` from within the cloned CellProfiler repo 
-    ```
-    cd CellProfiler
-    git checkout v4.2.5
-    ```
     - Execute this command 
     ```
     pythonw -m cellprofiler
