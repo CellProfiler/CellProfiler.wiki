@@ -34,7 +34,7 @@ Below are two sets of installation instructions for installation of CellProfiler
 
 6. Set version in zshrc
     ```
-    echo export JAVA_HOME=$(/usr/libexec/java_home -v 1.8) >> ~/.zshrc
+    echo "export JAVA_HOME=\"\$(/usr/libexec/java_home -v 1.8)\"" >> ~/.zshrc
     source ~/.zshrc
     ```
 
@@ -50,34 +50,20 @@ Below are two sets of installation instructions for installation of CellProfiler
 
 9. Install hdf5
     ```
-    brew install hdf5@1.12
+    brew install hdf5
     ```
 
-10. Make sure to get the version directory correct for the version installed. Find with `ls /opt/homebrew/Cellar/hdf5/`
+10. Make sure to get the version directory correct for the version installed. Find with `ls $(brew --prefix)/Cellar/hdf5`
     ```
-    export HDF5_DIR=/opt/homebrew/Cellar/hdf5/1.12.1_1/
+    export HDF5_DIR=/opt/homebrew/Cellar/hdf5/1.14.1/
     ```
 
-11. Install wxPython
+11. Install cellprofiler
     ```
-    pip3 install wxpython==4.2
+    pip3 install "cellprofiler==4.2.6"
     ``` 
 
-12. Install CellProfiler but do not install its dependencies
-    1.  We do this so we can use an updated wxPython
-    ```
-    pip3 install --no-dependencies cellprofiler 
-    ```
-
-13. Install CellProfiler dependencies, excluding wxPython
-    1. We install CellProfiler dependencies separately like this so we can install wxPython ourselves
-    ```
-    pip install "boto3>=1.12.28" "cellprofiler-core" "centrosome==1.2.1" "docutils==0.15.2" "h5py~=3.6.0" "imageio>=2.5" "inflect>=2.1" 
-    "Jinja2>=2.11.2" "joblib>=0.13" "mahotas>=1.4" "matplotlib==3.1.3" "mysqlclient==1.4.6" "numpy>=1.20.1" "Pillow>=7.1.0" "prokaryote==2.4.4" 
-    "python-bioformats==4.0.6" "python-javabridge==4.0.3" "pyzmq~=22.3" "sentry-sdk==0.18.0" "requests>=2.22" "scikit-image>=0.17.2" "scikit-learn>=0.20" "scipy>=1.4.1" "six" "tifffile<2022.4.22"
-    ```
-
-14. In the CellProfiler directory, start CellProfiler with: 
+12. In the CellProfiler directory, start CellProfiler with: 
     ```
     python3 -m cellprofiler
     ```
@@ -86,53 +72,36 @@ Below are two sets of installation instructions for installation of CellProfiler
 
 These are instructions to install CellProfiler 4.2.5 and they may need to be modified accordingly to install other versions.
 
-1. Install java and set up
-    ```
-    brew install java
+1. Install conda using [Anaconda](https://www.anaconda.com/) or minimally with [miniconda](https://docs.conda.io/en/main/miniconda.html)
 
-   # For the system Java wrappers to find this JDK, symlink it with
-    sudo ln -sfn /opt/homebrew/opt/openjdk/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk.jdk
-
-   # Set version in zshrc
-    echo export JAVA_HOME=$(/usr/libexec/java_home -v 1.8) >> ~/.zshrc
-    source ~/.zshrc
-    ```
-
-2. Install conda using [Anaconda](https://www.anaconda.com/) or minimally with [miniconda](https://docs.conda.io/en/main/miniconda.html)
-
-3. Create a Python 3.8 environment with conda
+2. Create a Python 3.8 environment with conda
     ```
     conda create --name cellprofiler -y python=3.8
     ```
 
-4. Activate the conda environment
+3. Activate the conda environment
     ```
     conda activate cellprofiler
+    ```
+
+4. Install java with conda
+    ```
+    conda install openjdk
     ```
 
 5.  Install dependencies from conda
     1.  python.app is required for pythonw
     ```
-    conda install libgfortran==5.0.0.dev0 h5py~=3.6.0 mysqlclient python.app wxpython==4.2  
+    conda install libgfortran h5py mysqlclient python.app 
     ```
 
-6. Install CellProfiler without dependencies
+6. Install CellProfiler
    ```
-    pip install --no-deps cellprofiler==4.2.5
+    pip install "cellprofiler==4.2.6"
    ```
 
-7. Install dependencies from pip
-    ```
-    pip install "boto3>=1.12.28" "cellprofiler-core==4.2.5" "centrosome==1.2.1" "docutils==0.15.2" "imageio>=2.5" "inflect>=2.1"  "Jinja2>=2.11.2" "joblib>=0.13" "mahotas>=1.4" "matplotlib==3.1.3" "Pillow>=7.1.0" "prokaryote==2.4.4"  "python-bioformats==4.0.7" "python-javabridge==4.0.3" "pyzmq~=22.3" "sentry-sdk==0.18.0" "requests>=2.22" "scikit-image==0.18.3" "scikit-learn>=0.20" "scipy==1.9.0" "six" "tifffile<2022.4.22" "numpy==1.23"
-    ```
-    1. The following error is expected at this stage and is OK since we've installed our own version of wxPython
-    ``` 
-    ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
-    cellprofiler 4.2.5 requires wxPython==4.1.0, which is not installed.
-    ```
-
-8.  Run CellProfiler
-    - Execute this command 
+8.  Run CellProfiler from within its directory
+    - Execute this command (note the w after python, this uses the `python.app` package from step 2)
     ```
     pythonw -m cellprofiler
     ```
