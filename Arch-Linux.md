@@ -51,4 +51,4 @@ To run both programs in the future, ensure you have activated the relevant virtu
 
 `source cellprofiler/bin/activate` then `cellprofiler` for Cellprofiler, or
 
-`source analyst/bin/activate` then `python3.8 CellProfiler-Analyst.py` for Cellprofiler Analyst
+`source analyst/bin/activate` then `python3.8 CellProfiler-Analyst.py` for Cellprofiler Analyst.
