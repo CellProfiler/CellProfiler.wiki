@@ -1,4 +1,4 @@
-The following commands successfully installed Cellprofiler into an up to date Arch Linux system in January 2024. This guide assumes you have an AUR helper such as yay installed - if not see https://github.com/Jguer/yay.
+The following commands successfully installed Cellprofiler into an up to date Arch Linux system running GNOME in January 2024. This guide assumes you have an AUR helper such as yay installed - if not see https://github.com/Jguer/yay.
 
 At this time, Arch ships with the most recent python version (3.11), however this is not supported yet by Cellprofiler. We need to install an earlier version of Python - 3.8 (tested, working) or 3.9 (not tested but believed to be working).
 
