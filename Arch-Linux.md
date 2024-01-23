@@ -44,8 +44,8 @@ And we can run the program with:
 
 `python3.8 CellProfiler-Analyst.py `
 
-For both programs, to restart them after closing, ensure you have activated the relevant virtual environment by going back to your home directory `cd` then running the respective command, either:
+For both programs, to restart them after closing, ensure you have activated the relevant virtual environment by going back to your home directory `cd` then running the respective commands, either:
 
-`source cellprofiler/bin/activate` for Cellprofiler, or
+`source cellprofiler/bin/activate` then `cellprofiler` for Cellprofiler, or
 
-`source analyst/bin/activate` for Cellprofiler Analyst
+`source analyst/bin/activate` then `python3.8 CellProfiler-Analyst.py` for Cellprofiler Analyst
