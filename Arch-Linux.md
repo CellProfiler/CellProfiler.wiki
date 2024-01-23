@@ -5,17 +5,23 @@ At this time, Arch ships with the most recent python version (3.11), however thi
 We also need an up to date java JDK development environment - make sure to install the full JDK, the JRE is not enough as it doesn't contain the javac compiler required to build the python-javabridge cellprofiler dependency.
 
 `yay jdk-openjdk`
-
 `yay python38`
-
 `python3.8 -m venv cellprofiler`
-
 `source cellprofiler/bin/activate`
-
 `pip install numpy wheel`
-
 `pip install cellprofiler`
 
 Run the program with
 
 `cellprofiler`
+
+We can follow this up by installing Cellprofiler Analyst:
+
+`python3.8 -m venv analyst`
+`source analyst/bin/activate`
+`pip install wheel pandas seaborn scikit-learn python-javabridge verlib python-bioformats`
+`cd analyst`
+`git clone https://github.com/CellProfiler/CellProfiler-Analyst.git`
+`cd CellProfiler-Analyst`
+`pip install .`
+`python3.8 CellProfiler-Analyst.py `
