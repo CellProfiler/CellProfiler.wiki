@@ -19,6 +19,7 @@
 - [[Ubuntu 16.04 LTS|Source-installation-(Ubuntu-16.04-LTS)]]
 - [[Windows|Source-installation-(Windows)]]
 - [[Conda|Conda-Installation]]
+- [[Arch Linux]]
 
 ### Interfacing 
 - [[CellProfiler as a Python package|CellProfiler-as-a-Python-package]]
