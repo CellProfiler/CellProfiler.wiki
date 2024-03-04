@@ -34,7 +34,7 @@
 ### Contributing and filing issues
 - [[Orientation to CellProfiler code]]
 - [[Module structure and data storage retrieval]]
-- [[Analysis Mode and ZMQ Interfaces]]
+- [[Concurrency Model - Analysis Mode and ZMQ Interfaces]]
 - [[Issues|Issues]]
 
 ### Previous CellProfiler versions (installation and help for deprecated modules)
