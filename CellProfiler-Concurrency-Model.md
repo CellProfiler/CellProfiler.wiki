@@ -1,7 +1,10 @@
-CellProfiler and PyZMQ
-======================
+Multiprocessing and Threading in CellProfiler
+=============================================
 
-CellProfiler uses the zeromq library (via PyZMQ) to manage communication between workers when in Analysis mode.
+CellProfiler and PyZMQ
+----------------------
+
+CellProfiler uses the zeromq library (via PyZMQ) to manage communication between workers (sub processes) and threads when in Analysis mode.
 
 This page documents how the analysis interface works. This is primarily intended for developers, so some knowledge of Python and software engineering is assumed.
 
