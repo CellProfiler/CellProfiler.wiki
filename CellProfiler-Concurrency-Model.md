@@ -8,7 +8,7 @@ This page documents how the analysis interface works. This is primarily intended
 Test Mode
 ---------
 
-When a pipeline runs in test mode, all the work is carried out on the local thread. This system is completely seperate from the Analysis mode execution setup. The latter instead sends work to dedicated processes called workers so that jobs can run in parallel. It's important to validate workflows in both Test and Analysis mode when developing for CellProfiler.
+When a pipeline runs in test mode, all the work is carried out on the local thread. This system is completely separate from the Analysis mode execution setup. The latter instead sends work to dedicated processes called workers so that jobs can run in parallel. It's important to validate workflows in both Test and Analysis mode when developing for CellProfiler.
 
 
 Analysis Mode
@@ -117,3 +117,10 @@ Main()
    
 ```
 There actually used to be much more complexity. In CP5 a ZMQ Context (socket system) is established for each analysis and terminates at the end of a run. This makes sure that analysis runs don't conflict with eachother and sockets close cleanly. On creation of a new Runner the comms ports are randomised, so you should be able to run multiple copies of CellProfiler without problems.
+
+Schematic
+=========
+
+The following is a diagram attempting to provide an overview of the components (objects, threads, processes), and communication structure (zmq sockets, native python synchronization primatives) described above. It is recent as of March 1, 2024, or commit SHA: [ea6a2e6d001b10983301c10994e319abef41e618](https://github.com/CellProfiler/CellProfiler/commit/ea6a2e6d001b10983301c10994e319abef41e618).
+
+![CP_Concurrency_Model](https://github.com/CellProfiler/CellProfiler/assets/8888732/cdabd496-af98-41ad-987a-faf79b655f2d)
