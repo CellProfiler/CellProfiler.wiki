@@ -529,7 +529,7 @@ def prepare_group(self, pipeline, image_set_list, grouping, image_numbers):
     for image_number in image_numbers:
         image_set_index = image_number - 1 # a legacy of CellProfiler's Matlab roots is 1-based indexed image_numbers
         image_set = image_set_list.get_image_set(image_set_index)
-        image_set.providers.append(my_provider)
+        image_set.add_provider(my_provider)
 ```
 
 Typically, you'll use the *VanillaImageProvider* if you use one at all. This is just a plain-vanilla image provider that holds an already-created image. You can look at [loadimages.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/loadimages.py) and [makeprojection.py](https://github.com/CellProfiler/CellProfiler/blob/master/cellprofiler/modules/makeprojection.py) for more complex examples.

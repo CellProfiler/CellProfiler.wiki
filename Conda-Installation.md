@@ -25,7 +25,6 @@ dependencies:
 - mahotas
 - gtk2
 - Jinja2=3.0.1
-- inflect=5.3.0
 - wxpython=4.1.0
 - mysqlclient=1.4.4
 - sentry-sdk=0.18.0
@@ -125,7 +124,6 @@ dependencies:
   - pip:
     - cellh5
     - centrosome
-    - inflect
     - prokaryote==2.4.0
     - javabridge==1.0.15
     - python-bioformats==1.4.0
