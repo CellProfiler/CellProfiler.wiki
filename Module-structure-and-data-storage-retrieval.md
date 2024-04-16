@@ -678,3 +678,15 @@ A **VStringArray** is an encoding of an array of variable-length strings. Two da
 ###### <a name="direct">Directories</a>
 
 If a **FileListGroup** contains an **VStringArrayIndex** and **VStringArrayData**, then the corresponding **VStringArray** is interpreted as an alphabetically-ordered listing of the corresponding directory. Each directory also includes a **metadata** group. This group holds a second VStringArray that holds the OME-XML metadata for the correspondingly indexed file.
+
+---
+
+## Schematic
+
+The following is a sequence diagram of a *headless* run of CellProfiler. More stuff happens than what is depicted, for instance each module's particular `.run` functionality is not shown. 
+
+![Broad Strokes](https://github.com/CellProfiler/CellProfiler/assets/8888732/bdbadfee-8d0d-41eb-b8ca-a9cff6fc1dd7)
+
+![NamesAndTypes ](https://github.com/CellProfiler/CellProfiler/assets/8888732/7e4b6865-0a0e-4149-8e70-653cac9c7794)
+
+
