@@ -20,6 +20,7 @@
 - [[Windows|Source-installation-(Windows)]]
 - [[Conda|Conda-Installation]]
 - [[Arch Linux]]
+- [[Opensuse-Leap-15.4]]
 
 ### Interfacing 
 - [[CellProfiler as a Python package|CellProfiler-as-a-Python-package]]
