@@ -11,7 +11,7 @@
 
 ### Installation 
 - [[Linux|Source-installation-(Linux)]]
-- [MacOS M1 source installation](Installation-of-CellProfiler-4-from-source-on-MacOS-M1)
+- [MacOS M1-M2 source installation](Installation-of-CellProfiler-4-from-source-on-MacOS-M1-M2)
 - [[macOS and OS X|Source-installation-(OS-X-and-macOS)]]
 - [[Opening CellProfiler on Mac OS 10.15.7]]
 - [[Ubuntu 20.04]]
