@@ -105,3 +105,31 @@ These are instructions to install CellProfiler 4.2.5 and they may need to be mod
     ```
     pythonw -m cellprofiler
     ```
+
+## Conda installation - debugging mysqlclient issues
+
+`mysql 8.2` has broken some things , so if you have issues installing mysqlclient, the following set of instructions have worked in our hands:
+
+```
+# if already had a post-8.2 version of mysql, otherwise, skip this bit
+brew uninstall mysql
+brew cleanup
+rm -rf /opt/homebrew/etc/my.cnf
+rm -rf /opt/homebrew/var/mysql
+```
+
+then 
+
+```
+brew install mysql@8.0
+brew services start mysql@8.0
+echo 'export PATH="/opt/homebrew/opt/mysql@8.0/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+export LDFLAGS="-L/opt/homebrew/opt/mysql@8.0/lib"    
+export CPPFLAGS="-I/opt/homebrew/opt/mysql@8.0/include" 
+export PKG_CONFIG_PATH="/opt/homebrew/opt/mysql@8.0/lib/pkgconfig"
+conda create --name cellprofiler_426 --force -y python=3.8 python.app scikit-learn==0.24.2 scikit-image==0.18.3 h5py==3.6.0 openjdk
+conda activate cellprofiler_426 
+pip install mysqlclient==1.4.6
+pip install cellprofiler
+```
