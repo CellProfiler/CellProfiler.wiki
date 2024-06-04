@@ -1,4 +1,4 @@
-Below are two sets of installation instructions for installation of CellProfiler from source on Macs using the new Apple M1 processor. 
+Below are two sets of installation instructions for installation of CellProfiler from source on Macs using the Apple M1/M2 processors. 
 
 1. [Install homebrew Python](#brew-python-installation)
 2. [Install CellProfiler inside a conda environment](#conda-installation)
