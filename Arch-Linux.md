@@ -59,11 +59,11 @@ To run both programs in the future, ensure you have activated the relevant virtu
 
 Check that you have the jdk-openjdk AUR package installed as that package provides javac. If you have it already, you probably have or had an alternative java environment installed that is conflicting at the system level. Check the environments Arch has access to with 
 
-'archlinux-java status'
+`archlinux-java status`
 
 Then set the correct default with
 
-'sudo archlinux-java set jdk-openjdk'
+`sudo archlinux-java set jdk-openjdk`
 
 You should be able to complete the cellprofiler pip installation now.
 
