@@ -52,3 +52,25 @@ To run both programs in the future, ensure you have activated the relevant virtu
 `source cellprofiler/bin/activate` then `cellprofiler` for Cellprofiler, or
 
 `source analyst/bin/activate` then `python3.8 CellProfiler-Analyst.py` for Cellprofiler Analyst.
+
+# Troubleshooting
+
+## During pip install cellprofiler; python-javabridge failed to build; javac not found
+
+Check that you have the jdk-openjdk AUR package installed as that package provides javac. If you have it already, you probably have or had an alternative java environment installed that is conflicting at the system level. Check the environments Arch has access to with 
+
+'archlinux-java status'
+
+Then set the correct default with
+
+'sudo archlinux-java set jdk-openjdk'
+
+You should be able to complete the cellprofiler pip installation now.
+
+## Starting cellprofiler gives ImportError: [some library]: cannot open shared object file: No such file or directory
+
+These errors occur because cellprofiler is expecting a system library that was there when cellprofiler was originally built, but which is no longer available to it (probably because of a system update).
+
+You'll need to go through the install process again, so that cellprofiler builds linking to the current system libraries.
+
+You will probably want to change the `python3.8 -m venv cellprofiler` command in order to create a different virtual python environment e.g. `python3.8 -m venv cellprof`. This will ensure that your old installation isn't immediately overwritten. Then you can delete the old installation after you have confirmed the new one works and sees all your old projects and files.
