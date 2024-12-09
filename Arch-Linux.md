@@ -71,6 +71,6 @@ You should be able to complete the cellprofiler pip installation now.
 
 These errors occur because cellprofiler is expecting a system library that was there when cellprofiler was originally built, but which is no longer available to it (probably because of a system update).
 
-**You'll need to go through the install process again**, so that cellprofiler builds whilst linking to the current system libraries.
+**You'll need to go through the install process again**, so that cellprofiler builds whilst linking to the current system libraries. There may be a way of fixing the issue by diving into the files in the existing python environment, but this way worked for me. 
 
-You will probably want to change the `python3.8 -m venv cellprofiler` command in order to create a different virtual python environment e.g. `python3.8 -m venv cellprof`. This will ensure that your old installation isn't immediately overwritten. Then you can delete the old installation after you have confirmed the new one works and sees all your old projects and files.
+You will probably want to change the `python3.8 -m venv cellprofiler` command in order to create a different virtual python environment e.g. `python3.8 -m venv cellprof`. This will ensure that your old installation isn't immediately overwritten. Then you can delete the old installation after you have confirmed the new one works and sees all your old projects and files (which should be stored in your home directory). Of course to start the program you will need to be in the new environment rather than the old one (`source cellprof/bin/activate` rather than `source cellprofiler/bin/activate`).
