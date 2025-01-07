@@ -11,7 +11,7 @@ We also need an up to date java JDK development environment - make sure to insta
 
 `yay python38`
 
-`python3.8 -m venv cellprofiler`
+`cd && python3.8 -m venv cellprofiler`
 
 `source cellprofiler/bin/activate`
 
@@ -73,18 +73,20 @@ These errors occur because cellprofiler is expecting a system library that was t
 
 **You'll need to go through the install process again**, so that cellprofiler builds whilst linking to the current system libraries. There may be a way of fixing the issue by diving into the files in the existing python environment, but this way worked for me.
 
-**Important: This will delete your cellprofiler application and virtual environment, but won't touch your files or program settings (those are stored in your home directory).**
+**Important: This will delete your cellprofiler application and virtual environment, but won't touch your images, exports, or program settings (assuming you've stored those elsewhere in your home directory (which would generally be the case).**
 
-First, delete the existing pip packages so that a new build will be triggered when you reinstall cellprofiler.
+First, make sure you're in the virtual environment.
+
+`cd && source cellprofiler/bin/activate`
+
+delete the existing pip packages so that a new build will be triggered when you reinstall cellprofiler.
 
 `pip cache purge`
 
 Then, delete your existing cellprofiler virtual environment.
 
-`cd`
-
-`rm cellprofiler/*`
+`cd && rm cellprofiler/*`
 
 `rmdir cellprofiler`
 
-Then, you can goback to the installation instructions above (starting at the `python3.8 -m venv cellprofiler` line) to rebuild your cellprofiler application and associated packages.
+Then, you can go back to the installation instructions above (starting at the `python3.8 -m venv cellprofiler` line) to rebuild your cellprofiler application and associated packages.
