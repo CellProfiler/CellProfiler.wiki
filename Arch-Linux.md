@@ -90,3 +90,8 @@ Then, delete your existing cellprofiler virtual environment.
 `rmdir cellprofiler`
 
 Then, you can go back to the installation instructions above (starting at the `python3.8 -m venv cellprofiler` line) to rebuild your cellprofiler application and associated packages.
+
+
+## Using GNOME DE, and unable to click on any elements in the main window
+
+This seems to be a bug with the linux version of python or wxwidgets on gtk, but only under a wayland session. You can log out and switch to an X11 session in order to work around this issue until it is fixed upstream.
