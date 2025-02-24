@@ -50,3 +50,4 @@
 
 ### Modules Conversations
 - [[How to use Pixel Classification in CellProfiler]]
+- [[CellProfiler modules with atypical behaviors]]
