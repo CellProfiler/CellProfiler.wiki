@@ -1,9 +1,9 @@
 # CellProfiler 4
 
-CellProfiler 4 should be pip installable in python 3.8+ by simply using `pip install cellprofiler`, when a number of prerequisite packages are installed. Prerequisites are:
+CellProfiler 4 should be pip installable in python 3.8 or 3.9 by simply using `pip install cellprofiler`, when a number of prerequisite packages are installed. Prerequisites are:
  - The basic development packages installed, typically from a base package like `build-essential`, including `make` and `gcc`,
  - A Java or OpenJDK JDK (8+) package installed, and the JAVA_HOME environment variable to point to it,
- - A recent Python 3 with `pip` and `numpy`,
+ - Python 3.8 or 3.9 with `pip` and `numpy`,
  - A MySQL or MariaDB client development environment, and
  - A GTK3+ development environment
 
