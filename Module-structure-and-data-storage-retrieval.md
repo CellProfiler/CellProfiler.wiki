@@ -233,7 +233,7 @@ def display(self, workspace):
     f.subplot_table(0, 1, workspace.display_data.statistics)
 ```
 
-### <a name="setting">*settings*<a/>
+### <a name="setting">*settings*<a/> Note - this section may be out of date
 
 Settings store your module's parameters in the pipeline file. They tell the user interface how the parameters should be displayed and edited. They give names to your pipeline's data and link one module's inputs to another module's outputs. They complain when a user enters invalid data.
 
@@ -246,7 +246,7 @@ import cellprofiler_core.setting as cps
 ...
 class MyModule(Module):
     def create_settings(self):
-        self.my_parameter = cps.Text(
+        self.my_parameter = cps.text.Text(
             "Enter a value:", "Default",
             doc = """This setting controls the ....""")
 
@@ -254,7 +254,7 @@ class MyModule(Module):
         my_value = self.my_parameter.value
 ```
 
-The first parameter in cps.Text is the prompt text. The second is the initial value for the setting. "doc" is the documentation for the setting.
+The first parameter in cps.text.Text is the prompt text. The second is the initial value for the setting. "doc" is the documentation for the setting.
 
 #### <a name="type">Setting Types</a>
 
@@ -268,7 +268,7 @@ Simple settings are designed to capture values similar to Python's built-in Bool
 ...
 def create_settings(self):
     self.wants_automatic_threshold = cps.Binary("Calculate threshold automatically?", True)
-    self.manual_threshold = cps.Float("Enter threshold:", .5)
+    self.manual_threshold = cps.text.Float("Enter threshold:", .5)
 ...
 def run(self, workspace):
     if self.wants_automatic_threshold:
@@ -344,7 +344,7 @@ You can supply the example text if you pass RegexpText an optional *get\_example
 
 Modules get their data from images, objects and/or measurements. CellProfiler has settings that supply names for images and objects and that let users choose from the names supplied by prior modules.
 
--   *Provider settings:*These supply a name for an image or object that the module creates. The most widely used providers are the *ImageNameProvider* and *ObjectNameProvider* which provide names for the images and objects created by a module. These names will appear in the choice boxes of the appropriate subscribers. Here's an example of a module that supplies an image of all zeros to subsequent modules:
+-   *Provider settings:*These supply a name for an image or object that the module creates. The most widely used providers are the *ImageName* and *LabelName* which provide names for the images and objects created by a module. These names will appear in the choice boxes of the appropriate subscribers. Here's an example of a module that supplies an image of all zeros to subsequent modules:
 
 ```python
 import numpy as np
@@ -354,20 +354,20 @@ import cellprofiler_core.setting as cps
 class ZeroImage(Module):
     ...
     def create_settings(self):
-        self.image_name = cps.ImageNameProvider("Image name:", "Zeros")
+        self.image_name = cps.text.ImageName("Image name:", "Zeros")
     ...
     def run(self, workspace):
         workspace.image_set.add(self.image_name.value, np.zeros((100,100)))
 ```
 
--   *Subscriber settings:* These look for matching provider settings in prior modules. The most widely used subscribers are the *ImageNameSubscriber* and *ObjectNameSubscriber* which subscribe to names of images and objects created by a prior module. Here's an example of how to retrieve an image inside your module:
+-   *Subscriber settings:* These look for matching provider settings in prior modules. The most widely used subscribers are the *ImageSubscriber* and *LabelSubscriber* which subscribe to names of images and objects created by a prior module. Here's an example of how to retrieve an image inside your module:
 
 ```python
 import cellprofiler_core.setting as cps
 class FindImageMaximum(Module):
     ...
     def create_settings(self):
-        self.image_name = cps.ImageNameSubscriber("Image name:")
+        self.image_name = cps.subscriber.ImageSubscriber("Image name:")
     ...
     def run(self, workspace):
         my_image = workspace.image_set.get_image(self.image_name.value)
@@ -390,7 +390,7 @@ class UseMeasurement(cellprofiler_core.Module):
     def create_settings(self):
         self.wants_image_measurement = cps.Binary("Use an image measurement?", True)
         # We need an object if the user doesn't want an image measurement
-        self.object_name = cps.ObjectNameSubscriber("Object name:")
+        self.object_name = cps.subscriber.LabelSubscriber("Object name:")
         #
         # Python lets you define functions wherever you want
         # and they get to use the stuff that's lying around
