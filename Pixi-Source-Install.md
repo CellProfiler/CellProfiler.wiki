@@ -15,11 +15,12 @@ In fact using other package mangers would require even more installations.
 ### Mac
 
 CellProfiler depends on packages which may need to be compiled for your machine.
-This requires certain compilers to be present on your system, `clang` and `gcc`.
-The Apple-built [XCode](https://developer.apple.com/xcode/) tool will provide these for you, however it is a very large program.
+This requires certain compilers to be present on your system, such as `clang` and `gcc`.
+The Apple-developed [XCode](https://developer.apple.com/xcode/) tool will provide these for you, however it is a very large program.
 Instead, Apple provides a small subset of XCode tools for use in the command line.
 
-If you would like to have the full XCode IDE downloade it from the apple website.
+If you would like to have the full XCode IDE download it from the apple website.
+
 For the command line tools, run:
 
 ```sh
@@ -55,8 +56,6 @@ Download and install [Microsoft Visual Studio C++ build tools](https://visualstu
 
 If something goes wrong, [see here](https://wiki.python.org/moin/WindowsCompilers) for additional information.
 
-The following is optional, but recommended.
-
 The preferred way to download CellProfiler source code is using `git`.
 
 Instructions for installing Git [are here](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
@@ -74,9 +73,8 @@ To obtain these run:
 sudo apt install -y build-essential
 ```
 
-The following is optional, but recommended.
-
 The preferred way to download CellProfiler source code is using `git`.
+To install it:
 
 ```sh
 sudo apt update && sudo apt install -y git
@@ -133,9 +131,9 @@ To run CellProfiler:
 pixi run -e dev cp
 ```
 
-To install additional packages (e.g if you are using a CellProfiler plugin that requires extra packages), first find where your package is coming from.
+To install additional packages (e.g if you are using a CellProfiler plugin that requires extra packages), first find where your package is hosted.
 
-If it is available on Conda Forge (i.e. if the package installation instructions specify `conda install <package_name>`, then run:
+If it is available on Conda Forge (i.e. if the package installation instructions specify `conda install <package_name>`), then run:
 
 ```sh
 pixi add -e dev <package_name>
@@ -147,12 +145,12 @@ If there is another conda channel (i.e. not Conda Forge), you may add the conda 
 pixi workspace channel add <channel_name>
 ```
 
-If it is not available on Conda Forge, or any other Conda channel, but is available on PyPI (i.e the package installation instructions specify `pip install <package_name>`, then run:
+If it is not available on Conda Forge, or any other Conda channel, but is available on PyPI (i.e the package installation instructions specify `pip install <package_name>`), then run:
 
 ```sh
 pixi add -e dev --pypi <package_name>
 ```
 
-If the package is available as a wheel (pre-built binary), this should work just fine. If it is not (only `sdist`), it may require additional compile tools.
+If the package is available as a pre-built binary (a wheel), this should work just fine. If it is not (only `sdist`), and is not pure python (has C/C++ extensions) it may require additional compile tools.
 See the instructions available for the package you want to install.
 
