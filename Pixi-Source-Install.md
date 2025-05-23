@@ -9,8 +9,8 @@ It is always possible to install CellProfiler without using `pixi`. However, unl
 ## Initial Installations
 
 There are currently some installations you will need to do prior to using Pixi to install CellProfiler from sourrce.
-This is true regardless of using Pixi or any other package manager. In fact others require even more preliminary installations.
-In fact using other pakcagem manger would require even more installations.
+This is true regardless of using Pixi or any other package manager.
+In fact using other package mangers would require even more installations.
 
 ### Mac
 
