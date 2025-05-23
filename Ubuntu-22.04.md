@@ -1,6 +1,6 @@
 To the best of our understanding, the following instructions work on Ubuntu 22.04
 
-```
+```sh
 sudo apt update
 sudo apt -y upgrade
 sudo apt install -y make gcc build-essential libgtk-3-dev

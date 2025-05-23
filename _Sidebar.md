@@ -22,6 +22,7 @@
 - [[Conda|Conda-Installation]]
 - [[Arch Linux]]
 - [[Opensuse-Leap-15.4]]
+- [[Pixi Source Install]]
 
 ### Interfacing 
 - [[CellProfiler as a Python package|CellProfiler-as-a-Python-package]]
