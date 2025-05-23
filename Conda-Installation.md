@@ -1,6 +1,6 @@
 # CellProfiler 4
 
-In general, we advise users to install CellProfiler using `pip` instead of `conda`. Installation is Conda is largely untested across different environments.
+In general, we advise users to install CellProfiler using `pip` instead of `conda` (or better yet see the [pixi installation method](./Pixi-Source-Install.md)). Installation is Conda is largely untested across different environments.
 
 We have been told by users that the following yaml file works to install CellProfiler 4.2.4 as of August 2022.  
 
