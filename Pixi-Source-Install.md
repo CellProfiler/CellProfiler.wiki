@@ -111,7 +111,7 @@ The [CellProfiler 4 dev repo](https://github.com/gnodar01/cp-42x-dev) is a conso
 To download the source code, run:
 
 ```sh
-git clone git@github.com:gnodar01/cp-42x-dev.git
+git clone https://github.com/gnodar01/cp-42x-dev.git
 git submodule init
 git submodule update --remote
 ```
