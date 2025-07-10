@@ -1,4 +1,4 @@
-#Prior to the steps outlined below. All instances of '/opt/anaconda3/*' were removed including 'anaconda3/' and reinstalled. This served to revert conda to default environment
+# Prior to the steps outlined below. All instances of '/opt/anaconda3/*' were removed including 'anaconda3/' and reinstalled. This served to revert conda to default environment
 
 `cho@wm69b-5d7 Applications % /usr/sbin/softwareupdate --install-rosetta --agree-to-license  `
 By using the agreetolicense option, you are agreeing that you have run this tool with the license only option and have read and agreed to the terms.
