@@ -16,7 +16,7 @@ These instructions are for installing CellProfiler 4.0+, and < 5, which will run
 Downloading CellProfiler's libraries and dependencies
 -----------------------------------------------------
 
--   Download and install packages for **[Python 3.8](http://www.python.org/downloads/windows)** 64-bit on your machine (older versions of CellProfiler required Python 2.7)
+-   Download and install packages for **[Python 3.9](http://www.python.org/downloads/windows)** 64-bit on your machine (older versions of CellProfiler required Python 2.7)
     -   We recommend starting with a fresh install of Python.
     -   If using Windows do NOT use Python XY, as it only installs as 32 bit.
     -   When installing, it's a good idea to enable the "**Add python to path**" option
