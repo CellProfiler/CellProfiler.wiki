@@ -128,7 +128,7 @@ source ~/.zshrc
 export LDFLAGS="-L/opt/homebrew/opt/mysql@8.0/lib"    
 export CPPFLAGS="-I/opt/homebrew/opt/mysql@8.0/include" 
 export PKG_CONFIG_PATH="/opt/homebrew/opt/mysql@8.0/lib/pkgconfig"
-conda create --name cellprofiler_42 --force -y python=3.8 python.app scikit-learn==0.24.2 scikit-image==0.18.3 h5py==3.6.0 openjdk
+conda create --name cellprofiler_42 --force -y python=3.9 python.app scikit-learn==0.24.2 scikit-image==0.18.3 h5py==3.6.0 openjdk
 conda activate cellprofiler_42 
 pip install mysqlclient==1.4.6
 pip install cellprofiler
