@@ -16,10 +16,10 @@ Below are two sets of installation instructions for installation of CellProfiler
     brew update
     ```
 
-3. Install python 3.8
+3. Install python 3.9
     ```
-    brew install python@3.8
-    echo export PATH="/opt/homebrew/opt/python@3.8/bin:$PATH" >> ~/.zshrc
+    brew install python@3.9
+    echo export PATH="/opt/homebrew/opt/python@3.9/bin:$PATH" >> ~/.zshrc
     ```
     
 4. Install Java
@@ -74,9 +74,9 @@ These are instructions to install CellProfiler 4.2.5 and they may need to be mod
 
 1. Install conda using [Anaconda](https://www.anaconda.com/) or minimally with [miniconda](https://docs.conda.io/en/main/miniconda.html)
 
-2. Create a Python 3.8 environment with conda
+2. Create a Python 3.9 environment with conda
     ```
-    conda create --name cellprofiler -y python=3.8
+    conda create --name cellprofiler -y python=3.9
     ```
 
 3. Activate the conda environment
