@@ -45,7 +45,7 @@ Install [Python 3](https://www.python.org/)
 - If using a fresh installation of Xcode, you'll need to run `xcode-select --install` in your terminal:
 
 ```sh
-$ brew install python@3.8
+$ brew install python@3.9
 ```
 
 If CellProfiler will run in a Conda environment, the [`python.app`](https://anaconda.org/anaconda/python.app) package is required. To install it:
