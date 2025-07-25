@@ -75,7 +75,7 @@ The following is a list of command-line switches that may be useful in a cluster
 * **-p** Pipeline to run. This is the file location of the pipeline that controls the analysis. This can also be a measurements file containing a pipeline or a Batch_data.h5 file as output by the CreateBatchFiles module.
 * **-c** Run headless. This directs CellProfiler to run without a user interface.
 * **-r** Run in batch mode. This directs CellProfiler to run an analysis using the supplied pipeline
-* **-i** Set the default input directory. This is a file path to the root directory for image files and other configuration files needed by the pipeline. The default input directory is being deprecated and we anticipate that pipelines created by future versions of CellProfiler will generally not use it.
+* **-i** Set the default input directory. This is a file path to the root directory for image files and other configuration files needed by the pipeline. 
 * **-o** Set the default output directory. This is the file path to the directory used to store images and measurement data.
 * **--data-file** Provide the location to an alternate .csv file to LoadData. If this switch is present, this file is used instead of the one specified in the LoadData module.
 * **-f** Set the first image set for the job (starting at 1 for the first).
