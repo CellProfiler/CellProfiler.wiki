@@ -5,6 +5,7 @@ Below are a list of modules in CellProfiler with atypical behaviors. Lists are m
 - EditObjectsManually
 - IdentifyObjectsManually
 - FlipAndRotate
+- DefineGrid
 
 # Modules outside of the FileProcessing category with a file input or output [WIP]
 
