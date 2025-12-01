@@ -10,7 +10,7 @@
 - [[Release steps|CellProfiler-release-steps]]
 
 ### Installation 
-- [[Pixi Source Install]]
+- [Pixi - Recommended source installation](Pixi-Source-Install)
 - [[Linux|Source-installation-(Linux)]]
 - [MacOS M1-M2 source installation](Installation-of-CellProfiler-4-from-source-on-MacOS-M1-M2)
 - [[macOS and OS X|Source-installation-(OS-X-and-macOS)]]
