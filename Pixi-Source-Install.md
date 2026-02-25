@@ -2,7 +2,7 @@
 
 There are many python package managers.
 CellProfiler development is done using [Pixi](https://pixi.sh/latest/), because it is fast, it integrates with Conda Forge (i.e. `conda`, `mamba`, etc.) and PyPI (e.g. `pip`, `uv`, etc.), and it provides several conviniences.
-It is always possible to install CellProfiler without using `pixi`. However, unless you are deeply tied to another package manager, we highly recommend using `pixi` as the de-facto way to install CellProfiler from source.
+It is always possible to install CellProfiler without using `pixi`. However, unless you are deeply tied to another package manager, we highly recommend using `pixi` as the de-facto way to install CellProfiler from source. If you would like to use a GUI to manage `pixi` environments, including CellProfiler, one is [available](https://prefix.dev/blog/introducing-pixi-gui).
 
 [Installation of pixi](https://pixi.sh/latest/#installation) is easy, and comes in a single binary. If you have trouble, reference the [advanced section](https://pixi.sh/latest/advanced/installation/) of the Pixi docs.
 
