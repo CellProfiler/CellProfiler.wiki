@@ -115,6 +115,8 @@ git clone --recursive https://github.com/gnodar01/cp-42x-dev.git
 cd cp-42x-dev
 ```
 
+If building on Linux, the wx dependency is pinned to a particular Linux version (Ubuntu 24.04 as of August 2026); ensure you change the `pixi.toml` file to point to the wheel for your version of Linux. Linux wheels can be found at https://extras.wxpython.org/wxPython4/extras/linux/gtk3/
+
 To install the dependencies, navigate to the root of the directory downloaded above, and run:
 
 ```sh
